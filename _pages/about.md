@@ -59,7 +59,7 @@ redirect_from:
         </svg> Modeling
       </h2>
       <p class="research-pillar-question">Whose language can a model learn to represent?</p>
-      <p class="research-pillar-summary">Children and adults use language differently, and even familiar names and regional spellings can split into different numbers of tokens. I develop datasets, algorithms, and training methods to study how these differences affect what models learn.</p>
+      <p class="research-pillar-summary">People of different ages and linguistic backgrounds write the texts that language models learn from. Yet tokenization and training can favor some languages, dialects, and names over others. I develop datasets, algorithms, and training methods to understand and reduce these disparities.</p>
       <ul class="research-work" aria-label="Selected work on modeling">
         <li><a href="https://aclanthology.org/2024.emnlp-main.277/">KidLM</a><span>EMNLP 2024</span><a class="research-work-award" href="https://2024.emnlp.org/program/best_papers/" aria-label="KidLM: Best Resource Paper Award at EMNLP 2024"><i class="fas fa-trophy" aria-hidden="true"></i> Best Resource Paper</a></li>
         <li><a href="/LLM-structural-bias/">English (US) as Default</a><span>Preprint 2026</span></li>
@@ -79,8 +79,8 @@ redirect_from:
           <path d="M24 10h15m-15 7h9"/>
         </svg> Applications
       </h2>
-      <p class="research-pillar-question">How can AI applications adapt to different readers' needs?</p>
-      <p class="research-pillar-summary">A reader's goals, experience, and language shape what makes a summary useful. I build retrieval and generation methods that let readers choose the focus, length, and format while preserving the evidence and perspectives of the original authors.</p>
+      <p class="research-pillar-question">How can AI applications better serve diverse people?</p>
+      <p class="research-pillar-summary">People’s experiences, preferences, language, culture, and age shape how they create and use information. I develop retrieval and generation methods that draw on this context to select relevant evidence and tailor outputs to the needs of different audiences.</p>
       <ul class="research-work" aria-label="Selected work on applications">
         <li><a href="/OpinioRAG/">OpinioRAG</a><span>COLM 2025</span></li>
         <li><a href="/CineSubBench/">CineSubBench</a><span>Preprint 2026</span></li>
@@ -101,7 +101,7 @@ redirect_from:
         </svg> Responsible Evaluation
       </h2>
       <p class="research-pillar-question">What do benchmark scores miss about users and their contexts?</p>
-      <p class="research-pillar-summary">The people who create benchmarks may differ from those their scores are meant to represent. I audit that gap, evaluate AI judges across languages, and test how country labels and misleading chart designs affect model interpretations.</p>
+      <p class="research-pillar-summary">Benchmarks can obscure whose data, perspectives, and judgments define success. I audit gaps between benchmark contributors and intended users, evaluate AI judges across languages, and investigate how socioeconomic context and deceptive visualizations influence model behavior.</p>
       <ul class="research-work" aria-label="Selected work on evaluation">
         <li><a href="/WhoseBench/">WhoseBench</a><span>Preprint 2026</span></li>
         <li><a href="https://aclanthology.org/2025.emnlp-main.1472/">Fair Narratives</a><span>EMNLP 2025</span></li>
