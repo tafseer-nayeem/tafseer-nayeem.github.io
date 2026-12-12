@@ -318,7 +318,7 @@ a:hover {
 }
 
 .academic-home {
-  --model: #2957c8;
+  --model: #345c82;
   --application: #007764;
   --evaluation: #62458c;
 }
@@ -511,8 +511,8 @@ body:has(.academic-home) {
 
 .research-pillar {
   --accent: var(--model);
-  --tint: #f6f8ff;
-  --edge: #759afa;
+  --tint: #f5f9fc;
+  --edge: #86a9c5;
   margin-bottom: .875rem;
   padding: .85rem 1rem .9rem;
   border: 1px solid var(--site-card-border);
