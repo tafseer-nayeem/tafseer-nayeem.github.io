@@ -317,8 +317,57 @@ a:hover {
   color: #344255 !important;
 }
 
-.profile-hero .profile-framing strong {
-  color: var(--site-teal);
+.academic-home {
+  --model: #2957c8;
+  --application: #007764;
+  --evaluation: #62458c;
+}
+
+body:has(.academic-home) {
+  background: linear-gradient(155deg, #f2f7ff, #fff 32rem, #f6faf9);
+}
+
+.research-flow {
+  display: flex;
+  justify-content: space-between;
+  list-style: none;
+  margin: 1.1rem 0 !important;
+  padding: 0 !important;
+}
+
+.research-flow li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  line-height: 1.35;
+  width: 22%;
+  margin: 0;
+  color: var(--application);
+}
+
+.research-flow li:nth-child(2) { color: var(--model); }
+.research-flow li:nth-child(3) { color: var(--evaluation); }
+
+.research-flow li:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  left: 110%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: #8293a7;
+  font-size: 1.25rem;
+}
+
+.research-flow i { font-size: 1.04rem; margin-bottom: .28rem; }
+.research-flow strong { text-transform: uppercase; font-size: .83rem; }
+.research-flow span { color: var(--site-muted); text-align: center; font-size: .75rem; }
+
+@media (max-width: 540px) {
+  .research-flow span { font-size: 12px; max-width: 5em; }
+  .research-flow li:first-child span { max-width: 6em; }
+  .research-flow li { grid-template-rows: 23px 20px auto; }
+  .research-flow strong { font-size: 13px; }
+  .research-flow li:not(:last-child)::after { top: 30%; font-size: 16px; }
 }
 
 .profile-hero .profile-affiliation {
@@ -350,20 +399,24 @@ a:hover {
 }
 
 .profile-badges .badge-fellow {
-  border-color: rgba(47, 125, 116, 0.26);
-  background: rgba(47, 125, 116, 0.08);
-  color: var(--site-teal);
+  border-color: #cfe5df;
+  background: linear-gradient(115deg, #f1faf7, #fcfefd);
+  color: #116a59;
 }
 
 .profile-badges .badge-award {
-  border-color: rgba(164, 111, 24, 0.28);
-  background: var(--site-gold-soft);
-  color: #76500f;
+  border-color: #ece1c6;
+  background: linear-gradient(115deg, #fff9eb, #fffefa);
+  color: #764f0b;
+  transition: border-color .18s, box-shadow .18s;
 }
 
+.profile-badges i { font-size: .87rem; }
+.profile-badges .fa-trophy { color: #b4790a; }
 .profile-badges a:hover,
 .profile-badges a:focus-visible {
-  text-decoration: underline !important;
+  border-color: #cf9a35;
+  box-shadow: 0 3px 9px #91630d1c;
 }
 
 @media (max-width: 540px) {
@@ -457,31 +510,37 @@ a:hover {
 }
 
 .research-pillar {
-  margin-bottom: 0.875rem;
-  padding: 0.85rem 1rem 0.9rem;
+  --accent: var(--model);
+  --tint: #f6f8ff;
+  --edge: #759afa;
+  margin-bottom: .875rem;
+  padding: .85rem 1rem .9rem;
   border: 1px solid var(--site-card-border);
-  border-left: 3px solid var(--site-blue);
+  border-left: 4px solid var(--edge);
   border-radius: 7px;
-  background: #fff;
+  background: linear-gradient(115deg, var(--tint), #fff 76%);
   box-shadow: var(--site-card-shadow);
-  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+  transition: border-color .18s, box-shadow .18s, transform .18s;
+}
+
+.research-pillar-applications {
+  --accent: var(--application);
+  --tint: #f3fbf8;
+  --edge: #48b8a2;
+}
+
+.research-pillar-evaluation {
+  --accent: var(--evaluation);
+  --tint: #faf7ff;
+  --edge: #a38bbc;
 }
 
 .research-pillar:hover,
 .research-pillar:focus-within {
-  border-top-color: #c7d4df;
-  border-right-color: #c7d4df;
-  border-bottom-color: #c7d4df;
+  border-color: var(--edge);
+  border-left-color: var(--accent);
   box-shadow: var(--site-card-shadow-hover);
-  transform: translateY(-1px);
-}
-
-.research-pillar-applications {
-  border-left-color: var(--site-teal);
-}
-
-.research-pillar-evaluation {
-  border-left-color: var(--site-gold);
+  transform: translateY(-2px);
 }
 
 .research-pillar-body {
@@ -491,35 +550,23 @@ a:hover {
 .research-pillar .research-pillar-title {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
-  margin: 0 0 0.4rem !important;
-  color: var(--site-ink) !important;
-  font-size: 1.25rem !important;
+  gap: .55rem;
+  margin: 0 0 .4rem !important;
+  color: var(--accent) !important;
+  font-size: 1.28rem !important;
   line-height: 1.24;
   border: 0 !important;
 }
 
-.research-pillar-title i {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 1.75rem;
-  width: 1.75rem;
-  height: 1.75rem;
-  border-radius: 5px;
-  background: rgba(36, 107, 146, 0.09);
-  color: var(--site-blue);
-  font-size: 0.76rem;
-}
-
-.research-pillar-applications .research-pillar-title i {
-  background: rgba(47, 125, 116, 0.1);
-  color: var(--site-teal);
-}
-
-.research-pillar-evaluation .research-pillar-title i {
-  background: rgba(164, 111, 24, 0.11);
-  color: var(--site-gold);
+.research-pillar-title svg {
+  flex: none;
+  width: 2.25rem;
+  height: 1.875rem;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
 }
 
 .research-pillar-question {
@@ -562,17 +609,23 @@ a:hover {
 }
 
 .research-work a {
+  color: var(--accent);
   font-weight: 750;
   text-decoration: none;
+  border-radius: 3px;
+  transition: background-color .16s, box-shadow .16s;
 }
 
-.research-work a:hover {
+.research-work a:hover,
+.research-work a:focus-visible {
+  background: white;
+  box-shadow: 0 0 0 3px white;
   text-decoration: underline;
 }
 
 .research-work a:focus-visible {
-  outline: 2px solid var(--site-blue);
-  outline-offset: 2px;
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .research-work span {
@@ -590,21 +643,15 @@ a:hover {
   font-size: 0.84em;
 }
 
-.research-vision {
-  margin: 1.5rem 0;
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }
 
-.research-vision h2 {
-  font-size: 1.28rem;
-  margin: 0 0 0.45rem;
-  border: 0;
-  padding: 0;
-}
-
-.research-vision p {
-  font-size: 0.94rem;
-  line-height: 1.6;
-  margin: 0;
+@media (prefers-reduced-motion: reduce) {
+  .academic-home .research-pillar, .academic-home a {
+    transition: none;
+    transform: none;
+  }
 }
 
 .news-section {

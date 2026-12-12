@@ -19,8 +19,15 @@ redirect_from:
   </p>
 
   <p class="profile-framing">
-    People produce the language data that models learn from. Tokenization turns that data into units models use to predict what comes next. My research follows this path from <strong>who</strong> creates information to <strong>whom</strong> AI systems serve, and asks how we can evaluate the outcomes.
+    People write reviews, share images, and make judgments that become part of the data AI models learn from. My user-centric research asks who contributes these data, what perspectives they reflect, how models learn from them, and whom these systems ultimately serve.
   </p>
+
+  <ol class="research-flow" aria-label="My user-centric research framework">
+    <li><i class="fas fa-user-edit" aria-hidden="true"></i><strong>Who</strong><span>Data contributors</span></li>
+    <li><i class="fas fa-layer-group" aria-hidden="true"></i><strong>What</strong><span>Input data</span></li>
+    <li><i class="fas fa-project-diagram" aria-hidden="true"></i><strong>How</strong><span>Model learning</span></li>
+    <li><i class="fas fa-users" aria-hidden="true"></i><strong>Whom</strong><span>Intended users</span></li>
+  </ol>
 
   <p class="profile-affiliation">
     I am a final-year PhD Candidate in <a href="https://www.ualberta.ca/computing-science/index.html">Computing Science</a> at the <a href="https://www.ualberta.ca/index.html">University of Alberta</a>, advised by <a href="https://webdocs.cs.ualberta.ca/~drafiei/">Prof. Davood Rafiei</a>.
@@ -44,7 +51,13 @@ redirect_from:
 <section class="research-agenda" aria-label="Research agenda">
   <article class="research-pillar research-pillar-modeling" aria-labelledby="modeling-title">
     <div class="research-pillar-body">
-      <h2 class="research-pillar-title" id="modeling-title"><i class="fas fa-project-diagram" aria-hidden="true"></i> Modeling</h2>
+      <h2 class="research-pillar-title" id="modeling-title">
+        <svg viewBox="0 0 48 40" aria-hidden="true">
+          <path d="M9 11v6l15 6 15-6v-6M24 11v12m0 0-12 10m12-10 12 10"/>
+          <g fill="white"><rect x="3" y="3" width="12" height="8" rx="2"/><rect x="18" y="3" width="12" height="8" rx="2"/><rect x="33" y="3" width="12" height="8" rx="2"/><circle cx="12" cy="33" r="4"/><circle cx="36" cy="33" r="4"/></g>
+          <circle cx="24" cy="23" r="4" fill="currentColor"/>
+        </svg> Modeling
+      </h2>
       <p class="research-pillar-question">Whose language can a model learn to represent?</p>
       <p class="research-pillar-summary">Children and adults use language differently, and even familiar names and regional spellings can split into different numbers of tokens. I develop datasets, algorithms, and training methods to study how these differences affect what models learn.</p>
       <ul class="research-work" aria-label="Selected work on modeling">
@@ -59,7 +72,13 @@ redirect_from:
 
   <article class="research-pillar research-pillar-applications" aria-labelledby="applications-title">
     <div class="research-pillar-body">
-      <h2 class="research-pillar-title" id="applications-title"><i class="fas fa-book-reader" aria-hidden="true"></i> Applications</h2>
+      <h2 class="research-pillar-title" id="applications-title">
+        <svg viewBox="0 0 48 40" aria-hidden="true">
+          <circle cx="10" cy="20" r="5" fill="white"/><path d="M2 36v-2a8 7 0 0 1 16 0v2Z"/>
+          <path fill="white" d="M23 3h18q4 0 4 4v13q0 4-4 4H29l-8 6v-6q-3 0-3-4V8q0-5 5-5Z"/>
+          <path d="M24 10h15m-15 7h9"/>
+        </svg> Applications
+      </h2>
       <p class="research-pillar-question">How can AI applications adapt to different readers' needs?</p>
       <p class="research-pillar-summary">A reader's goals, experience, and language shape what makes a summary useful. I build retrieval and generation methods that let readers choose the focus, length, and format while preserving the evidence and perspectives of the original authors.</p>
       <ul class="research-work" aria-label="Selected work on applications">
@@ -74,7 +93,13 @@ redirect_from:
 
   <article class="research-pillar research-pillar-evaluation" aria-labelledby="evaluation-title">
     <div class="research-pillar-body">
-      <h2 class="research-pillar-title" id="evaluation-title"><i class="fas fa-clipboard-check" aria-hidden="true"></i> Responsible Evaluation</h2>
+      <h2 class="research-pillar-title" id="evaluation-title">
+        <svg viewBox="0 0 48 40" aria-hidden="true">
+          <rect x="5" y="4" width="29" height="31" rx="4" fill="white"/>
+          <path stroke-width="4" d="M12 26v-8m7 8V11m7 15V15"/>
+          <circle cx="34" cy="27" r="10" fill="white"/><path d="m29 27 4 4 6-8"/>
+        </svg> Responsible Evaluation
+      </h2>
       <p class="research-pillar-question">What do benchmark scores miss about users and their contexts?</p>
       <p class="research-pillar-summary">The people who create benchmarks may differ from those their scores are meant to represent. I audit that gap, evaluate AI judges across languages, and test how country labels and misleading chart designs affect model interpretations.</p>
       <ul class="research-work" aria-label="Selected work on evaluation">
@@ -85,11 +110,6 @@ redirect_from:
       </ul>
     </div>
   </article>
-</section>
-
-<section class="research-vision" aria-labelledby="vision-title">
-  <h2 id="vision-title">Research Vision</h2>
-  <p>My goal is to build language models that adapt to the preferences people express without making assumptions about their identity. One question guides my next steps: can we change the reading level, language variety, or format of an explanation while preserving the evidence and disagreements that matter to the reader?</p>
 </section>
 
 <section class="home-section news-section" aria-labelledby="news-title">
