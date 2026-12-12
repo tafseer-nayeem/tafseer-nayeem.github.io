@@ -27,10 +27,10 @@ redirect_from:
   </p>
 
   <div class="profile-badges" aria-label="Selected awards and recognitions">
-    <span class="badge badge-fellow">Huawei PhD Fellow</span>
-    <a class="badge badge-award" href="https://2024.emnlp.org/program/best_papers/">EMNLP 2024 Best Resource Paper</a>
-    <a class="badge badge-award" href="http://coling2018.org/coling-2018-best-papers/">COLING 2018 Area Chair Favorite</a>
-    <a class="badge badge-award" href="https://ieeevis.org/year/2025/info/awards/best-paper-awards">IEEE VIS 2025 Best Short Paper</a>
+    <span class="badge badge-fellow"><i class="fas fa-award" aria-hidden="true"></i>Huawei PhD Fellow</span>
+    <a class="badge badge-award" href="https://ieeevis.org/year/2025/info/awards/best-paper-awards"><i class="fas fa-trophy" aria-hidden="true"></i>IEEE VIS 2025 Best Short Paper</a>
+    <a class="badge badge-award" href="https://2024.emnlp.org/program/best_papers/"><i class="fas fa-trophy" aria-hidden="true"></i>EMNLP 2024 Best Resource Paper</a>
+    <a class="badge badge-award" href="http://coling2018.org/coling-2018-best-papers/"><i class="fas fa-trophy" aria-hidden="true"></i>COLING 2018 Area Chair Favorite</a>
   </div>
 
   <nav class="profile-actions" aria-label="Homepage quick links">
@@ -44,9 +44,9 @@ redirect_from:
 <section class="research-agenda" aria-label="Research agenda">
   <article class="research-pillar research-pillar-modeling" aria-labelledby="modeling-title">
     <div class="research-pillar-body">
-      <h2 class="research-pillar-title" id="modeling-title"><i class="fas fa-layer-group" aria-hidden="true"></i> Modeling</h2>
+      <h2 class="research-pillar-title" id="modeling-title"><i class="fas fa-project-diagram" aria-hidden="true"></i> Modeling</h2>
       <p class="research-pillar-question">Whose language can a model learn to represent?</p>
-      <p class="research-pillar-summary">People of different ages, dialects, and languages produce the text models learn from, but tokenization and training do not support every name or variety equally. I develop data resources, algorithms, and training methods to understand and reduce those gaps.</p>
+      <p class="research-pillar-summary">Children and adults use language differently, and even familiar names and regional spellings can split into different numbers of tokens. I develop datasets, algorithms, and training methods to study how these differences affect what models learn.</p>
       <ul class="research-work" aria-label="Selected work on modeling">
         <li><a href="https://aclanthology.org/2024.emnlp-main.277/">KidLM</a><span>EMNLP 2024</span><a class="research-work-award" href="https://2024.emnlp.org/program/best_papers/" aria-label="KidLM: Best Resource Paper Award at EMNLP 2024"><i class="fas fa-trophy" aria-hidden="true"></i> Best Resource Paper</a></li>
         <li><a href="/LLM-structural-bias/">English (US) as Default</a><span>Preprint 2026</span></li>
@@ -59,9 +59,9 @@ redirect_from:
 
   <article class="research-pillar research-pillar-applications" aria-labelledby="applications-title">
     <div class="research-pillar-body">
-      <h2 class="research-pillar-title" id="applications-title"><i class="fas fa-comments" aria-hidden="true"></i> Applications</h2>
-      <p class="research-pillar-question">How can AI applications better serve diverse people?</p>
-      <p class="research-pillar-summary">People create and use information in different ways, shaped by their experience, preferences, language, culture, and age. I use that context to select evidence, design outputs, and evaluate whether applications serve their intended audiences.</p>
+      <h2 class="research-pillar-title" id="applications-title"><i class="fas fa-book-reader" aria-hidden="true"></i> Applications</h2>
+      <p class="research-pillar-question">How can AI applications adapt to different readers' needs?</p>
+      <p class="research-pillar-summary">A reader's goals, experience, and language shape what makes a summary useful. I build retrieval and generation methods that let readers choose the focus, length, and format while preserving the evidence and perspectives of the original authors.</p>
       <ul class="research-work" aria-label="Selected work on applications">
         <li><a href="/OpinioRAG/">OpinioRAG</a><span>COLM 2025</span></li>
         <li><a href="/CineSubBench/">CineSubBench</a><span>Preprint 2026</span></li>
@@ -74,9 +74,9 @@ redirect_from:
 
   <article class="research-pillar research-pillar-evaluation" aria-labelledby="evaluation-title">
     <div class="research-pillar-body">
-      <h2 class="research-pillar-title" id="evaluation-title"><i class="fas fa-balance-scale" aria-hidden="true"></i> Responsible Evaluation</h2>
+      <h2 class="research-pillar-title" id="evaluation-title"><i class="fas fa-clipboard-check" aria-hidden="true"></i> Responsible Evaluation</h2>
       <p class="research-pillar-question">What do benchmark scores miss about users and their contexts?</p>
-      <p class="research-pillar-summary">Benchmarks can hide whose data and judgments define success. I audit their source and target users, build multilingual evaluations of model judges, and test how country income and deceptive chart designs affect model outputs and users' interpretations.</p>
+      <p class="research-pillar-summary">The people who create benchmarks may differ from those their scores are meant to represent. I audit that gap, evaluate AI judges across languages, and test how country labels and misleading chart designs affect model interpretations.</p>
       <ul class="research-work" aria-label="Selected work on evaluation">
         <li><a href="/WhoseBench/">WhoseBench</a><span>Preprint 2026</span></li>
         <li><a href="https://aclanthology.org/2025.emnlp-main.1472/">Fair Narratives</a><span>EMNLP 2025</span></li>
@@ -85,6 +85,11 @@ redirect_from:
       </ul>
     </div>
   </article>
+</section>
+
+<section class="research-vision" aria-labelledby="vision-title">
+  <h2 id="vision-title">Research Vision</h2>
+  <p>My goal is to build language models that adapt to the preferences people express without making assumptions about their identity. One question guides my next steps: can we change the reading level, language variety, or format of an explanation while preserving the evidence and disagreements that matter to the reader?</p>
 </section>
 
 <section class="home-section news-section" aria-labelledby="news-title">

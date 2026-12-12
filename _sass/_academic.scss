@@ -5,7 +5,7 @@
 :root {
   --site-ink: #1e2633;
   --site-muted: #566372;
-  --site-soft: #f6f8fb;
+  --site-soft: #fcfcfb;
   --site-card: #ffffff;
   --site-rule: #dfe7ef;
   --site-blue: #246b92;
@@ -13,10 +13,10 @@
   --site-teal: #2f7d74;
   --site-gold: #a46f18;
   --site-gold-soft: #fff7e8;
-  --site-card-surface: linear-gradient(135deg, #ffffff 0%, #f8fbfd 100%);
-  --site-card-border: #d7e1eb;
-  --site-card-shadow: 0 10px 26px rgba(32, 45, 62, 0.08), 0 1px 2px rgba(32, 45, 62, 0.04);
-  --site-card-shadow-hover: 0 16px 36px rgba(32, 45, 62, 0.12), 0 2px 4px rgba(32, 45, 62, 0.05);
+  --site-card-surface: linear-gradient(135deg, #fff, #fcfdfe);
+  --site-card-border: #e1e6ea;
+  --site-card-shadow: 0 3px 10px rgba(32, 45, 62, 0.045);
+  --site-card-shadow-hover: 0 6px 16px rgba(32, 45, 62, 0.075);
   --site-shadow: var(--site-card-shadow-hover);
 }
 
@@ -91,7 +91,7 @@ a:hover {
 }
 
 #main {
-  max-width: 1220px;
+  max-width: 1280px;
   margin-top: 2rem;
 }
 
@@ -326,19 +326,21 @@ a:hover {
 }
 
 .profile-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.42rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 30rem;
+  gap: 0.35rem 0.6rem;
   margin: 0.15rem 0 0.95rem;
 }
 
 .profile-badges .badge {
   display: inline-flex;
+  gap: 0.45rem;
   align-items: center;
   min-height: 1.55rem;
   padding: 0.22rem 0.5rem;
   border: 1px solid var(--site-rule);
-  border-radius: 999px;
+  border-radius: 5px;
   background: #fff;
   color: var(--site-muted);
   font-size: 0.74rem;
@@ -357,6 +359,18 @@ a:hover {
   border-color: rgba(164, 111, 24, 0.28);
   background: var(--site-gold-soft);
   color: #76500f;
+}
+
+.profile-badges a:hover,
+.profile-badges a:focus-visible {
+  text-decoration: underline !important;
+}
+
+@media (max-width: 540px) {
+  .profile-badges {
+    grid-template-columns: 1fr;
+    width: fit-content;
+  }
 }
 
 .profile-actions {
@@ -445,7 +459,7 @@ a:hover {
 .research-pillar {
   margin-bottom: 0.875rem;
   padding: 0.85rem 1rem 0.9rem;
-  border: 1px solid var(--site-rule);
+  border: 1px solid var(--site-card-border);
   border-left: 3px solid var(--site-blue);
   border-radius: 7px;
   background: #fff;
@@ -458,7 +472,7 @@ a:hover {
   border-top-color: #c7d4df;
   border-right-color: #c7d4df;
   border-bottom-color: #c7d4df;
-  box-shadow: 0 8px 22px rgba(32, 45, 62, 0.07);
+  box-shadow: var(--site-card-shadow-hover);
   transform: translateY(-1px);
 }
 
@@ -512,7 +526,7 @@ a:hover {
   margin: 0 0 0.24rem !important;
   color: #344255 !important;
   font-size: 0.94rem !important;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.4;
 }
 
@@ -574,6 +588,23 @@ a:hover {
 
 .research-work-award i {
   font-size: 0.84em;
+}
+
+.research-vision {
+  margin: 1.5rem 0;
+}
+
+.research-vision h2 {
+  font-size: 1.28rem;
+  margin: 0 0 0.45rem;
+  border: 0;
+  padding: 0;
+}
+
+.research-vision p {
+  font-size: 0.94rem;
+  line-height: 1.6;
+  margin: 0;
 }
 
 .news-section {
@@ -1613,7 +1644,29 @@ outline:3px solid #93c5fd; outline-offset:3px; border-radius:10px;
   position: relative;
 }
 
+.pub-years {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  margin: 0.45rem 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.pub-years a {
+  padding: 0.35rem 0;
+  color: var(--site-blue);
+  text-decoration: none;
+}
+
+.pub-years a:hover,
+.pub-years a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .pub-year{
+  scroll-margin-top: 5rem;
   margin: 32px 0 12px;
   font-size: 1.55rem;
   font-weight: 650;

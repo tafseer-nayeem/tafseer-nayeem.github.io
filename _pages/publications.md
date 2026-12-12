@@ -18,11 +18,20 @@ author_profile: true
   </div>
 </div>
 
+<nav class="pub-years" aria-label="Jump to publication year">
+  <a href="#preprints">Preprints</a>
+  <a href="#year-2026">2026</a>
+  <a href="#year-2025">2025</a>
+  <a href="#year-2024">2024</a>
+  <a href="#year-2023">2023</a>
+  <a href="#earlier-years">Earlier years</a>
+</nav>
+
 <p class="pub-note"><span class="eq">*</span> Equal contribution</p>
 
 
 
-<h2 class="pub-year">Preprints &amp; Working Papers</h2>
+<h2 class="pub-year" id="preprints">Preprints &amp; Working Papers</h2>
 
 <div class="pub-item">
   <div class="pub-left">
@@ -150,7 +159,7 @@ author_profile: true
   </div>
 </div>
 
-<h2 class="pub-year">2026</h2>
+<h2 class="pub-year" id="year-2026">2026</h2>
 
 <div class="pub-item">
   <div class="pub-left">
@@ -333,7 +342,7 @@ author_profile: true
   </div>
 </div>
 
-<h2 class="pub-year">2025</h2>
+<h2 class="pub-year" id="year-2025">2025</h2>
 
 <div class="pub-item">
   <div class="pub-left">
@@ -597,7 +606,7 @@ author_profile: true
   </div>
 </div>
 
-<h2 class="pub-year">2024</h2>
+<h2 class="pub-year" id="year-2024">2024</h2>
 
 <div class="pub-item">
   <div class="pub-left">
@@ -745,7 +754,7 @@ author_profile: true
   </div>
 </div>
 
-<h2 class="pub-year">2023</h2>
+<h2 class="pub-year" id="year-2023">2023</h2>
 
 <div class="pub-item">
   <div class="pub-left">
@@ -843,7 +852,7 @@ author_profile: true
   </div>
 </div>
 
-<h2 class="pub-year">2021</h2>
+<h2 class="pub-year" id="earlier-years">2021</h2>
 
 <div class="pub-item">
   <div class="pub-left">
