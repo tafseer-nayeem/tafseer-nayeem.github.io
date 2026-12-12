@@ -19,7 +19,7 @@ redirect_from:
   </p>
 
   <p class="profile-framing">
-    People write reviews, share images, and make judgments that become part of the data AI models learn from. My user-centric research asks who contributes these data, what perspectives they reflect, how models learn from them, and whom these systems ultimately serve.
+    People write articles, messages, and reviews, share images, and make judgments that become part of the data AI models learn from. My user-centric research asks who contributes the data, what perspectives they reflect, how models learn from them, and whom these systems ultimately serve.
   </p>
 
   <ol class="research-flow" aria-label="My user-centric research framework">
