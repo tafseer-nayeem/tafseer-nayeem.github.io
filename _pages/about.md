@@ -80,7 +80,7 @@ redirect_from:
         </svg> Applications
       </h2>
       <p class="research-pillar-question">How can AI applications better serve diverse people?</p>
-      <p class="research-pillar-summary">People’s experiences, preferences, language, culture, and age shape how they create and use information. I develop retrieval and generation methods that use this context to select relevant evidence, adapt content and format, and assess cultural and age appropriateness for different audiences.</p>
+      <p class="research-pillar-summary">People’s experiences, preferences, language, culture, and age shape how they create and use information. I develop retrieval and generation methods that use this context to select relevant evidence, adapt content and format, and assess cultural and age appropriateness to meet the needs of different audiences.</p>
       <ul class="research-work" aria-label="Selected work on applications">
         <li><a href="/OpinioRAG/">OpinioRAG</a><span>COLM 2025</span></li>
         <li><a href="/CineSubBench/">CineSubBench</a><span>Preprint 2026</span></li>
