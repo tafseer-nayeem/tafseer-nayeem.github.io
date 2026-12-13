@@ -101,7 +101,7 @@ redirect_from:
         </svg> Responsible Evaluation
       </h2>
       <p class="research-pillar-question">What do benchmark scores miss about users and their contexts?</p>
-      <p class="research-pillar-summary">Benchmarks can obscure whose data, perspectives, and judgments define success. I audit gaps between benchmark contributors and intended users, evaluate AI judges across languages, and investigate how socioeconomic context and deceptive visualizations influence model behavior.</p>
+      <p class="research-pillar-summary">Benchmarks can obscure whose data, perspectives, and judgments define success. I audit gaps between benchmark contributors and intended users, evaluate AI judges across languages, and investigate how socioeconomic context and deceptive visualizations influence model behavior and human interpretation.</p>
       <ul class="research-work" aria-label="Selected work on evaluation">
         <li><a href="/WhoseBench/">WhoseBench</a><span>Preprint 2026</span></li>
         <li><a href="https://aclanthology.org/2025.emnlp-main.1472/">Fair Narratives</a><span>EMNLP 2025</span></li>
