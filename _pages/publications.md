@@ -20,6 +20,7 @@ author_profile: true
 
 <nav class="pub-years" aria-label="Jump to publication year">
   <a href="#preprints">Preprints</a>
+  <a href="#year-2027">2027</a>
   <a href="#year-2026">2026</a>
   <a href="#year-2025">2025</a>
   <a href="#year-2024">2024</a>
@@ -41,43 +42,18 @@ author_profile: true
            loading="lazy" decoding="async"
            sizes="(max-width: 640px) calc(100vw - 48px), 132px">
     </a>
-    <span class="conf-badge-blue">ICLR 2027</span>
+    <span class="conf-badge-blue pub-preprint-badge">arXiv</span>
   </div>
   <div class="pub-right">
     <h3 class="pub-title">
       <a href="https://arxiv.org/abs/2610.19268">Whose Data, Whose Benchmark? A User-Centric Framework for Auditing Evaluation Resources</a>
     </h3>
-    <div class="pub-meta">ICLR 2027</div>
+    <div class="pub-meta">Preprint (2026)</div>
     <div class="pub-authors"><span class="me">Mir Tafseer Nayeem</span> and Davood Rafiei</div>
     <div class="pub-links">
       <a href="https://arxiv.org/abs/2610.19268">Paper</a>
       <a href="/WhoseBench/">Website</a>
       <a href="https://github.com/tafseer-nayeem/WhoseBench">Code</a>
-    </div>
-  </div>
-</div>
-
-<div class="pub-item">
-  <div class="pub-left">
-    <a href="https://arxiv.org/abs/2604.04204" aria-label="LLM structural bias paper" class="thumb-wrap">
-      <img src="/images/publication/LLM-Structural-Bias-Preprint2026.webp" srcset="/images/publication/thumbs/LLM-Structural-Bias-Preprint2026-320.webp 320w, /images/publication/LLM-Structural-Bias-Preprint2026.webp 720w" width="720" height="319"
-           alt="Structural bias study overview across the LLM pipeline"
-           loading="lazy" decoding="async"
-           sizes="(max-width: 640px) calc(100vw - 48px), 132px">
-    </a>
-    <span class="conf-badge-blue pub-preprint-badge">arXiv</span>
-  </div>
-  <div class="pub-right">
-    <h3 class="pub-title">
-      <a href="https://arxiv.org/abs/2604.04204">How Does &quot;English (US)&quot; Become the Default? Triangulating Structural Bias Towards American English Across the LLM Pipeline</a>
-    </h3>
-    <div class="pub-meta">Preprint (2026)</div>
-    <div class="pub-authors"><span class="me">Mir Tafseer Nayeem</span> and Davood Rafiei</div>
-    <div class="pub-links">
-      <a href="https://arxiv.org/abs/2604.04204">Paper</a>
-      <a href="/LLM-structural-bias/">Website</a>
-      <a href="https://github.com/tafseer-nayeem/LLM-structural-bias/">Code</a>
-      <a href="https://huggingface.co/datasets/tafseer-nayeem/ame-bre-structural-bias">Dataset</a>
     </div>
   </div>
 </div>
@@ -155,6 +131,33 @@ author_profile: true
       <a href="https://arxiv.org/abs/2607.22600">Paper</a>
       <a href="https://github.com/vis-nlp/visDeception">Code</a>
       <a href="https://github.com/vis-nlp/visDeception/tree/main/ExtendedBenchmark/Benchmark">Dataset</a>
+    </div>
+  </div>
+</div>
+
+<h2 class="pub-year" id="year-2027">2027</h2>
+
+<div class="pub-item">
+  <div class="pub-left">
+    <a href="https://arxiv.org/abs/2604.04204" aria-label="LLM structural bias paper" class="thumb-wrap">
+      <img src="/images/publication/LLM-Structural-Bias-Preprint2026.webp" srcset="/images/publication/thumbs/LLM-Structural-Bias-Preprint2026-320.webp 320w, /images/publication/LLM-Structural-Bias-Preprint2026.webp 720w" width="720" height="319"
+           alt="Structural bias study overview across the LLM pipeline"
+           loading="lazy" decoding="async"
+           sizes="(max-width: 640px) calc(100vw - 48px), 132px">
+    </a>
+    <span class="conf-badge-blue pub-iclr-badge">ICLR 2027</span>
+  </div>
+  <div class="pub-right">
+    <h3 class="pub-title">
+      <a href="https://arxiv.org/abs/2604.04204">How Does &quot;English (US)&quot; Become the Default? Triangulating Structural Bias Across the LLM Pipeline</a>
+    </h3>
+    <div class="pub-meta">Accepted at <b>ICLR 2027</b></div>
+    <div class="pub-authors"><span class="me">Mir Tafseer Nayeem</span> and Davood Rafiei</div>
+    <div class="pub-links">
+      <a href="https://arxiv.org/abs/2604.04204">Paper</a>
+      <a href="/LLM-structural-bias/">Website</a>
+      <a href="https://github.com/tafseer-nayeem/LLM-structural-bias/">Code</a>
+      <a href="https://huggingface.co/datasets/tafseer-nayeem/ame-bre-structural-bias">Dataset</a>
     </div>
   </div>
 </div>

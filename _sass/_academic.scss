@@ -1333,6 +1333,10 @@ body:has(.academic-home) {
   filter: saturate(1.05);
 }
 
+.pub-iclr-badge {
+  --badge-blue: #91365f;
+}
+
 .pub-preprint-badge {
   --badge-blue: #31434b;
   min-width: 78px;

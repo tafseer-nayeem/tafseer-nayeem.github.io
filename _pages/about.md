@@ -119,6 +119,10 @@ redirect_from:
 
   <ol class="news-list">
     <li>
+      <time datetime="2026-12">Dec 2026</time>
+      <p>Two papers accepted at <a href="https://iclr.cc/Conferences/2027/index.html">ICLR 2027</a>.</p>
+    </li>
+    <li>
       <time datetime="2026-09">Sep 2026</time>
       <p>Papers at <a href="https://aclanthology.org/2026.emnlp-industry.165/">EMNLP</a>, <a href="https://aclanthology.org/2026.aacl-short.36/">AACL</a>, and <a href="https://neurips.cc/virtual/2026/loc/sydney/164999">NeurIPS</a> (Workshop).</p>
     </li>
