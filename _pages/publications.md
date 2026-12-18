@@ -41,13 +41,13 @@ author_profile: true
            loading="lazy" decoding="async"
            sizes="(max-width: 640px) calc(100vw - 48px), 132px">
     </a>
-    <span class="conf-badge-blue pub-preprint-badge">arXiv</span>
+    <span class="conf-badge-blue">ICLR 2027</span>
   </div>
   <div class="pub-right">
     <h3 class="pub-title">
       <a href="https://arxiv.org/abs/2610.19268">Whose Data, Whose Benchmark? A User-Centric Framework for Auditing Evaluation Resources</a>
     </h3>
-    <div class="pub-meta">Preprint (2026)</div>
+    <div class="pub-meta">ICLR 2027</div>
     <div class="pub-authors"><span class="me">Mir Tafseer Nayeem</span> and Davood Rafiei</div>
     <div class="pub-links">
       <a href="https://arxiv.org/abs/2610.19268">Paper</a>

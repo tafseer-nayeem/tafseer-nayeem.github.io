@@ -62,7 +62,7 @@ redirect_from:
       <p class="research-pillar-summary">People of different ages and linguistic backgrounds write the texts that language models learn from. Yet tokenization and training can favor some languages, dialects, and names over others. I develop datasets, algorithms, and training methods to systematically understand and reduce these disparities at scale.</p>
       <ul class="research-work" aria-label="Selected work on modeling">
         <li><a href="https://aclanthology.org/2024.emnlp-main.277/">KidLM</a><span>EMNLP 2024</span><a class="research-work-award" href="https://2024.emnlp.org/program/best_papers/" aria-label="KidLM: Best Resource Paper Award at EMNLP 2024"><i class="fas fa-trophy" aria-hidden="true"></i> Best Resource Paper</a></li>
-        <li><a href="/LLM-structural-bias/">English (US) as Default</a><span>Preprint 2026</span></li>
+        <li><a href="/LLM-structural-bias/">English (US) as Default</a><span>ICLR 2027</span></li>
         <li><a href="/NameTrace/">NameTrace</a><span>Preprint 2026</span></li>
         <li><a href="https://arxiv.org/abs/2510.09947">STRR</a><span>NeurIPS 2025 Workshop</span></li>
         <li><a href="https://aclanthology.org/2026.eacl-long.394/">Stop Taking Tokenizers for Granted</a><span>EACL 2026</span></li>
