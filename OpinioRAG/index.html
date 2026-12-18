@@ -59,10 +59,11 @@
   <div class="navbar-menu" id="section-navigation">
     <div class="navbar-start section-tabs">
       <a class="navbar-item" href="#overview">Overview</a>
-      <a class="navbar-item" href="#introduction">Introduction</a>
+
       <a class="navbar-item" href="#framework">Framework</a>
       <a class="navbar-item" href="#dataset">Dataset</a>
       <a class="navbar-item" href="#verification">Verification</a>
+      <a class="navbar-item" href="#results">Results</a>
       <a class="navbar-item" href="#BibTeX">Citation</a>
     </div>
   </div>
@@ -225,136 +226,63 @@
 </section>
 
 
-<div class="container is-max-desktop" style="padding:0 20px"><section hidden class="lab" data-max="" data-options='{"Is it affordable?":[["Evidence","“The shuttle was free”"],["Highlight","Guests report no shuttle fee."]],"Is it punctual?":[["Evidence","“we waited 40 minutes”"],["Highlight","One guest reported a 40-minute wait."]]}'><h2>Two questions, one set of hotel reviews</h2><small>Illustrative example, not a model prediction. “The shuttle was free, but we waited 40 minutes.”</small></section></div>
-<section class="section" id="overview">
-  <div class="container has-text-centered">
-    <figure class="image" style="display:inline-block; max-width: 720px; width: 100%;">
-      <img src="./static/images/OpinioRAG-framework.png"
-           alt="OpinioRAG Framework"
-           loading="lazy"
-           style="width:100%; height:auto;"/>
-      <figcaption style="margin-top: 0.5rem; color: #666;">OpinioRAG Framework</figcaption>
-    </figure>
-  </div>
-</section>
-
-
-<section class="section" id="introduction">
-  <div class="container" style="margin-bottom: 2vh;">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Introduction</h2>
-        <div class="content has-text-justified">
-          <p>
-            We study the problem of generating <b>opinion highlights</b> from large volumes of user reviews—often exceeding thousands per entity—where existing methods either fail to scale or produce generic, one-size-fits-all summaries that overlook users’ personalized information needs. Consumers typically seek context-specific insights tailored to their preferences (e.g., <em>room cleanliness</em>, <em>public transport proximity</em>, <em>fitness facilities</em>, or <em>pet-friendly policies</em>), but current approaches lack the flexibility to generate such query-specific summaries, limiting their usefulness in real-world decision-making.
-          </p>
-          <p>
-            To address this gap, we introduce <b>OpinioRAG</b>, a scalable, training-free framework that combines RAG-based evidence retrieval with large language models to generate accurate and user-centric summaries from long-form reviews. We further propose novel <b>reference-free verification metrics</b> tailored for sentiment-rich domains, enabling fine-grained and context-sensitive evaluation of factual consistency. To support research in this area, we contribute <b>OpinioBank</b>, the first large-scale dataset pairing expert summaries with thousands of user reviews and manually annotated queries. Through extensive experiments, we identify key challenges, provide actionable insights, and position OpinioRAG as a robust framework for structured, personalized opinion summarization at scale.
-          </p>
-        </div>
-      </div>
+<section id="overview" class="section">
+  <div class="opinion-story">
+    <div class="opinion-stats">
+      <div><strong>500</strong> hotels</div>
+      <div><strong>5,975</strong> annotated queries</div>
+      <div><strong>207K</strong> tokens per hotel on average</div>
     </div>
+    <h2>What would you want to know before booking?</h2>
+    <p>A rooftop pool can be a selling point and still be too small. OpinioRAG searches guest reviews for each topic a traveler cares about, then writes short highlights grouped into pros and cons.</p>
+    <section hidden class="lab" data-options='{"Rooftop pool":[["Expert · Pro","A pool, whirlpool and grilling area on the roof overlook the Strip."],["Llama 3.1 8B · Pro","Guests praise the rooftop pool."]],"Pool size":[["Expert · Con","The pool holds only 30 people."],["Llama 3.1 8B · Con","The pool is spacious enough and well cared for."]],"Pool bar":[["Expert · Con","Guests cannot order drinks by the pool."],["Llama 3.1 8B · Con","There is no bar by the pool."]],"Shuttle service":[["Expert · Pro","A free shuttle goes downtown and to shops and outlets."],["Llama 3.1 8B · Pro","The hotel offers free rides to several destinations."]]}'>
+      <h2>Polo Towers Suites, Las Vegas</h2>
+      <small>Selected highlights, paraphrased from <a href="https://arxiv.org/html/2509.00285v1#A9">Appendix I, Table 10</a>. BM25 retrieved ten guest review sentences per query. The expert summary is a reference, not an input.</small>
+    </section>
+    <p class="insight"><b>Where the distinction matters:</b> For pool size, the model puts a favorable comment under cons. It covers the right topic but misses the expert’s concern about capacity.</p>
   </div>
 </section>
 
 <section class="section" id="framework">
-  <div class="container" style="margin-bottom: 2vh;">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">OpinioRAG Framework</h2>
-        <div class="content has-text-justified">
-          <p>
-            <b>OpinioRAG</b> is a scalable, training-free framework that combines the <b>attributability and scalability</b> of retrieval-augmented methods with the <b>coherence and fluency</b> of large language models. Built on the <b>OpinioBank</b> dataset, it generates user-centric opinion highlights from thousands of reviews, structured around specific user queries.
-          </p>
-          <p>
-            The framework operates in two sequential stages: 
-            <b>(1) Retriever</b> — extracts relevant review sentences as evidence for each query, reducing noise while maintaining comprehensive coverage; and 
-            <b>(2) Synthesizer</b> — uses LLMs to generate concise, structured, query-specific highlights in a key-point style. 
-            This design enables <b>controllability</b> (query-focused outputs), <b>scalability</b> (handling large corpora efficiently), <b>modularity</b> (plug-and-play retrievers and LLMs), and <b>verifiability</b> (fine-grained factual alignment through structured evidence).
-          </p>
-        </div>
-      </div>
-    </div>
+  <div class="opinion-story">
+    <h2>From guest reviews to opinion highlights</h2>
+    <p><b>Retrieve.</b> For each query, such as “pool size,” BM25 ranks sentences by keyword match or a dense retriever ranks them by semantic similarity. The experiments keep the top five or ten sentences per query.</p>
+    <figure>
+      <a href="./static/images/OpinioRAG-framework.png"><img src="./static/images/OpinioRAG-framework.png" alt="OpinioRAG retrieves guest review sentences by topic, synthesizes highlights and checks them against the retrieved evidence." loading="lazy"></a>
+    </figure>
+    <p><b>Synthesize.</b> A language model turns the retrieved sentences into concise key points in a structured JSON response. Each query gets its own highlight, so a specific concern need not compete with the most popular topic in a hotel’s reviews. Neither stage requires task-specific training.</p>
   </div>
 </section>
 
 <section class="section" id="dataset">
-  <div class="container" style="margin-bottom: 2vh;">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">OpinioBank Dataset</h2>
-        <div class="content has-text-justified">
-          <p>
-            <b>OpinioBank</b> is a large-scale, high-quality dataset designed to support <b>user-centric opinion summarization</b> from extensive long-form reviews, such as those targeted by the <b>OpinioRAG</b> framework. 
-            Unlike existing datasets focusing on short-form or synthetic review–summary pairs, OpinioBank contains entities with <b>over a thousand user reviews each</b>, paired with unbiased expert reviews and <b>manually annotated queries</b>. 
-            This makes it the <b>first benchmark of its kind</b> for advancing model development and evaluation on noisy, repetitive, and stylistically diverse inputs. 
-            For details, see our <a href="https://arxiv.org/abs/2509.00285" target="_blank">COLM 2025 paper</a>.
-          </p>
-
-          <p align="center" style="margin-top: 1em;">
-            <a href="https://huggingface.co/datasets/tafseer-nayeem/OpinioBank" target="_blank" style="text-decoration: none;">
-              <span style="display: inline-flex; align-items: center; background-color: #f5f5f5; padding: 8px 16px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
-                <img src="../NameTrace/static/images/huggingface-logo.svg" alt="Hugging Face Logo" style="height: 28px; margin-right: 10px;">
-                <span style="font-size: 1.1em; font-weight: 600; color: #333;">View on Hugging Face</span>
-              </span>
-            </a>
-          </p>
-
-          <h3 class="title is-4" style="margin-top: 2em;">Data Collection Pipeline</h3>
-
-          <p>
-            <b>Data Sources</b><br>
-            <b>User Reviews:</b> Collected from <b>TripAdvisor</b>, which provides reviews on average three times longer than other platforms—ideal for studying long-form summarization with book-length inputs exceeding 100K tokens.<br>
-            <b>Expert Reviews:</b> Collected from <b>Oyster</b>, which provides professional hotel reviews written after on-site inspections and multi-source evaluations, ensuring high factual quality.
-          </p>
-
-          <p>
-            <b>Data Preparation</b><br>
-            We paired entities across platforms using unique identifiers (e.g., addresses, postal codes) and crawled both user and expert reviews. 
-            Using a predefined list of gold query terms (e.g., <em>room</em>, <em>location</em>, <em>ocean views</em>), we manually annotated sentences to ensure query diversity and granularity. 
-            Queries without matches were removed to maintain alignment quality. 
-            Metadata from both review text (ratings, helpful votes, date) and reviewer profiles (number of reviews, cities visited, helpful votes) were integrated to support analyses of credibility and temporal trends. 
-            A summary of the dataset statistics is provided below.
-          </p>
-
-          <p align="center">
-            <img src="./static/images/OpinioBank-stats.png" alt="OpinioBank Dataset Statistics" width="700" title="OpinioBank Dataset Statistics">
-          </p>
-
-          <p style="text-align: center; font-style: italic;">
-            The full dataset and accompanying metadata are available through the Hugging Face link above.
-          </p>
-        </div>
-      </div>
-    </div>
+  <div class="opinion-story">
+    <h2>OpinioBank: linking guests and experts</h2>
+    <p>We matched hotels on TripAdvisor and Oyster. For each hotel, guest reviews supply the evidence and an expert’s pros and cons provide a reference summary. The average hotel has roughly 1,500 reviews.</p>
+    <p>We manually assigned a query to each expert highlight, distinguishing broad topics like “room” from specific features like “room coffeemakers.” We kept queries that also appeared in guest reviews.</p>
+    <details>
+      <summary>Dataset statistics and reviewer metadata</summary>
+      <p>OpinioBank includes review dates, ratings and helpful votes, alongside reviewer activity such as the number of reviews and cities visited.</p>
+      <img src="./static/images/OpinioBank-stats.png" alt="OpinioBank statistics for hotel reviews, sentences, tokens and queries" loading="lazy">
+    </details>
+    <a href="https://huggingface.co/datasets/tafseer-nayeem/OpinioBank">Explore OpinioBank on Hugging Face</a>
   </div>
 </section>
+
+
 
 
 <section class="section" id="verification">
   <div class="container" style="margin-bottom: 2vh;">
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
-        <h2 class="title is-3">Structured Verification Module</h2>
-        <div class="content has-text-justified">
-          <p>
-            We introduce a <b>novel, reference-free, and modular verification module</b> that systematically evaluates whether LLM-generated highlights are <i>faithfully grounded</i> in the retrieved user review evidence. 
-            This is achieved by decomposing both the retrieved sentences and the generated highlights into 
-            <b>Aspect–Opinion–Sentiment (AOS)</b> triplets of the form 
-            <code>aspect:opinion:sentiment</code>. 
-            This structured decomposition enables fine-grained, interpretable alignment between evidence and generated text.
-          </p>
-          <p>
-            The verification relies on three complementary metrics designed for sentiment-rich domains, capturing different facets of factual consistency:
-          </p>
+        <h2 class="title is-3">Does the evidence support the highlight?</h2>
+        <div class="content">
+          <p>Expert summaries are useful for comparison, but they may differ from guest experiences. Our reference-free verification module compares each highlight directly with the retrieved sentences. It extracts triples such as <b>pool · small · negative</b> and asks three questions:</p>
           <ul>
-            <li><b>Aspect Relevance (AR):</b> checks whether key aspects mentioned in the evidence are preserved in the highlight.</li>
-            <li><b>Sentiment Factuality (SF):</b> verifies that the sentiment polarity of the highlight matches the dominant non-neutral sentiment expressed in the evidence.</li>
-            <li><b>Opinion Faithfulness (OF):</b> assesses whether the expressed opinion terms match—or semantically align with—those in the evidence for the same aspect and sentiment.</li>
+            <li><b>Aspect relevance:</b> Does the highlight address the most frequent aspect in the evidence?</li>
+            <li><b>Sentiment factuality:</b> Does it reflect the dominant positive or negative sentiment about that aspect?</li>
+            <li><b>Opinion faithfulness:</b> For the same aspect and sentiment, does it express a similar opinion? A small pool and a dirty pool are both drawbacks, but they are different claims.</li>
           </ul>
-          <p>
-            Together, these metrics enable <b>fine-grained, interpretable, and reference-free evaluation</b>, making the verification module easily extensible to stronger AOS extractors in the future.
-          </p>
         </div>
 
         <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 1em;">
@@ -378,7 +306,23 @@
 
 
 
-  <section class="closing"><h2>The reader chooses the question. The reviews supply the evidence.</h2></section>
+<section class="section" id="results">
+  <div class="opinion-story">
+    <h2>Which retriever works better?</h2>
+    <p>It depends on what we measure. BM25 generally scored higher against expert wording, while the LLM judge generally preferred dense retrieval. Both approaches struggled more with drawbacks than benefits.</p>
+    <table>
+      <caption>Evidence alignment at ten sentences per query, averaged across six models (%)</caption>
+      <thead><tr><th scope="col">Metric</th><th scope="col">BM25</th><th scope="col">Dense</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Aspect relevance</th><td><strong>77.81</strong></td><td>75.68</td></tr>
+        <tr><th scope="row">Sentiment factuality</th><td>87.51</td><td><strong>88.50</strong></td></tr>
+        <tr><th scope="row">Opinion faithfulness</th><td>79.71</td><td><strong>80.47</strong></td></tr>
+      </tbody>
+    </table>
+    <small>Table 4. Bold indicates the higher average for each metric. Tables 2 and 3 report the reference-based and judge evaluations.</small>
+    <p class="insight">BM25 more often preserved the main aspect of the retrieved evidence. Dense retrieval had a slight edge in preserving the sentiment and the opinion expressed about that aspect.</p>
+  </div>
+</section>
 <section class="section" id="BibTeX">
   <div class="container is-max-desktop content">
     <h2 class="title is-3 has-text-centered">BibTeX</h2>
