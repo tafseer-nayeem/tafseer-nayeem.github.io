@@ -1,3 +1,9 @@
+html {scroll-padding-top:calc(var(--nav-height, 76px) + 8px)}
+.study section[id],.study div[id] {scroll-margin-top:0}
+.study :focus-visible {outline:2px solid var(--secondary);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+ html {scroll-behavior:auto}
+}
 .study { --blue:var(--accent); --blue-dark:var(--accent); --teal:var(--accent); --wash:color-mix(in srgb,var(--accent) 5%,white); --line:color-mix(in srgb,var(--accent) 18%,white); color:#222735; }
 .study .site-nav,.study .navbar {background:white; border-bottom:1px solid var(--line); position:sticky;top:0;z-index:10}
 .study .wordmark,.study .section-label,.study .project-label,.study .navbar-item {color:var(--accent);letter-spacing:0}
@@ -56,8 +62,8 @@
  .study .token-row {grid-template-columns:1fr 1fr;gap:4px}
  .study .token-row strong {grid-column:1/-1}
  .study .token-row select {padding:7px 3px;font-size:13px}
- .study #retention .token-row:first-child {position:sticky;top:108px;background:white;z-index:2}
- .study section[id] {scroll-margin-top:60px}
+ .study #retention .token-row:first-child {position:sticky;top:var(--nav-height, 76px);background:white;z-index:2}
+
 
 
  .study .hero h1 {font-size:32px}
@@ -71,7 +77,9 @@
  .study .meter {font-size:12px}
 }
 .token-row { display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px;align-items:center;font-size:14px;overflow-wrap:anywhere;margin:6px 0 }
-.token-row span {background:linear-gradient(to right,#d8dbff var(--score),#f5f5fb var(--score));padding:5px 8px;font-variant-numeric:tabular-nums}
+.token-row span {background:linear-gradient(to right,#cce9e8 var(--score),#f5f5fb var(--score));padding:5px 8px;font-variant-numeric:tabular-nums}
+.study .navbar-burger {border:0;background:transparent}
+.study .navbar-burger:hover {background:var(--wash)}
 .token-row select {width:100%;min-width:0}
 .study .hero .authors + .affiliation {margin-bottom:4px}
 .study #results {padding-bottom:16px}

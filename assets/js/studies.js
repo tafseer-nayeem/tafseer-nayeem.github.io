@@ -60,15 +60,22 @@ document.querySelectorAll('pre code').forEach(code => {
 const sections = [...document.querySelectorAll('.nav-links a, .section-tabs a')]
   .map(link => [link, document.getElementById(link.hash.slice(1))])
   .filter(([,section]) => section);
+const nav = document.querySelector('nav');
+let navHeight = nav.offsetHeight;
 function markSection() {
   const bottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-  const current = sections.filter(([,section]) => bottom || section.getBoundingClientRect().top <= 155).pop();
+  const current = sections.filter(([,section]) => bottom || section.getBoundingClientRect().top <= navHeight + 24).pop();
   for (const item of sections) {
     if (item === current) item[0].setAttribute('aria-current','location');
     else item[0].removeAttribute('aria-current');
   }
 }
 window.addEventListener('scroll', markSection, {passive:true});
+new ResizeObserver(() => {
+  navHeight = nav.offsetHeight;
+  document.documentElement.style.setProperty('--nav-height', navHeight + 'px');
+  markSection();
+}).observe(nav);
 markSection();
 
 // Dotted coastlines: paired scanline intersections from Natural Earth 1:110m land.
