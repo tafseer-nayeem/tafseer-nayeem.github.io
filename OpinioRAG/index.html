@@ -96,7 +96,7 @@
 
           <div class="is-size-5 publication-authors">
             <span class="author-block"><img class="institution" src="../images/edu/uofa.webp" alt="University of Alberta"></span><br>
-            <span class="venue">COLM 2025</span>
+            <a class="venue" href="https://colmweb.org/2025/" target="_blank" rel="noopener noreferrer" title="Conference on Language Modeling (opens in a new tab)">COLM 2025<span aria-hidden="true">&#8599;</span></a>
           </div>
 
           <!-- MY COMMENTS START
@@ -237,9 +237,9 @@
     <p>A rooftop pool can be a selling point and still be too small. OpinioRAG searches guest reviews for each topic a traveler cares about, then writes short highlights grouped into pros and cons.</p>
     <section hidden class="lab" data-options='{"Rooftop pool":[["Expert · Pro","A pool, whirlpool and grilling area on the roof overlook the Strip."],["Llama 3.1 8B · Pro","Guests praise the rooftop pool."]],"Pool size":[["Expert · Con","The pool holds only 30 people."],["Llama 3.1 8B · Con","The pool is spacious enough and well cared for."]],"Pool bar":[["Expert · Con","Guests cannot order drinks by the pool."],["Llama 3.1 8B · Con","There is no bar by the pool."]],"Shuttle service":[["Expert · Pro","A free shuttle goes downtown and to shops and outlets."],["Llama 3.1 8B · Pro","The hotel offers free rides to several destinations."]]}'>
       <h2>Polo Towers Suites, Las Vegas</h2>
-      <small>Selected highlights, paraphrased from <a href="https://arxiv.org/html/2509.00285v1#A9">Appendix I, Table 10</a>. BM25 retrieved ten guest review sentences per query. The expert summary is a reference, not an input.</small>
+      <small>Selected highlights, paraphrased from <a href="https://arxiv.org/html/2509.00285v1#A9">Appendix I, Table 10</a>. BM25 retrieved ten guest review sentences per query. We compared the generated highlights with an expert’s summary.</small>
     </section>
-    <p class="insight"><b>Where the distinction matters:</b> For pool size, the model puts a favorable comment under cons. It covers the right topic but misses the expert’s concern about capacity.</p>
+    <p class="insight"><b>Pool size:</b> The expert flags a capacity of just 30 people. The model praises the size of the pool, then lists that praise under cons. A traveler looking for drawbacks could easily miss the capacity limit.</p>
   </div>
 </section>
 
@@ -250,14 +250,14 @@
     <figure>
       <a href="./static/images/OpinioRAG-framework.png"><img src="./static/images/OpinioRAG-framework.png" alt="OpinioRAG retrieves guest review sentences by topic, synthesizes highlights and checks them against the retrieved evidence." loading="lazy"></a>
     </figure>
-    <p><b>Synthesize.</b> A language model turns the retrieved sentences into concise key points in a structured JSON response. Each query gets its own highlight, so a specific concern need not compete with the most popular topic in a hotel’s reviews. Neither stage requires task-specific training.</p>
+    <p><b>Synthesize.</b> A language model writes a short highlight for each query and returns the results in JSON. A detail like pool capacity gets its own entry even if most guests talk about the view. Both stages work without task-specific training.</p>
   </div>
 </section>
 
 <section class="section" id="dataset">
   <div class="opinion-story">
     <h2>OpinioBank: linking guests and experts</h2>
-    <p>We matched hotels on TripAdvisor and Oyster. For each hotel, guest reviews supply the evidence and an expert’s pros and cons provide a reference summary. The average hotel has roughly 1,500 reviews.</p>
+    <p>For each hotel, we linked roughly 1,500 guest reviews on average from TripAdvisor to an Oyster expert’s list of pros and cons. The guest reviews supply the evidence, and the expert’s list gives us a way to evaluate the highlights.</p>
     <p>We manually assigned a query to each expert highlight, distinguishing broad topics like “room” from specific features like “room coffeemakers.” We kept queries that also appeared in guest reviews.</p>
     <details>
       <summary>Dataset statistics and reviewer metadata</summary>
@@ -320,7 +320,7 @@
       </tbody>
     </table>
     <small>Table 4. Bold indicates the higher average for each metric. Tables 2 and 3 report the reference-based and judge evaluations.</small>
-    <p class="insight">BM25 more often preserved the main aspect of the retrieved evidence. Dense retrieval had a slight edge in preserving the sentiment and the opinion expressed about that aspect.</p>
+    <p class="insight">The choice of retriever depends on what readers need. BM25 more often kept the highlight on the main topic. Dense retrieval had a slight edge in capturing how guests felt and what they liked or disliked.</p>
   </div>
 </section>
 <section class="section" id="BibTeX">

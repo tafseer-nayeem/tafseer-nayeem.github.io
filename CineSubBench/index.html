@@ -58,7 +58,7 @@
     </div>
   </div>
     <ul class="stat-strip" aria-label="Benchmark at a glance">
-      <li><strong>1,012</strong><span>films with matched tasks</span></li>
+      <li><strong>1,012</strong><span>films</span></li>
       <li><strong>6</strong><span>subtitle languages</span></li>
       <li><strong>10</strong><span>national rating systems</span></li>
     </ul>
@@ -76,9 +76,9 @@
       <div class="section-label">Overview</div>
       <div class="section-body">
         <h2>A shared test of story, culture, and evidence</h2>
-        <p>Movie subtitles are long, ordered records of dialogue, but they do not explicitly identify speakers, scenes, or events. CineSubBench uses this demanding subtitle-only input to ask whether a model can reconstruct a story, make culturally situated predictions, and point to the lines behind a safety judgment.</p>
-        <p>The benchmark holds the film set constant across <strong>seven tasks</strong>, <strong>six languages</strong>, and <strong>ten national rating systems</strong>. Its 1,012 films provide 6,072 subtitle tracks and 8.13 million timestamped entries. This matched design makes task and language differences easier to examine without changing the underlying films.</p>
-        <div class="takeaway"><strong>Core finding</strong><p>A strong overall score does not guarantee complete plot reconstruction, reliable cross-language behavior, culturally calibrated ratings, or correctly categorized subtitle evidence.</p></div>
+        <p>Can a model follow a film from dialogue alone? Subtitles often leave the reader to infer who is speaking, where a scene takes place and what happens between lines.</p>
+        <p>We tested nine models on the same 1,012 films in <strong>six subtitle languages</strong>. The <strong>seven tasks</strong> range from retelling the story to predicting age recommendations and ratings across <strong>ten national systems</strong>.</p>
+        <div class="takeaway"><strong>From premise to synopsis</strong><p>Models often capture the premise of a film. Retelling the full story is harder: a synopsis can leave out a turning point and introduce an event that never happened.</p></div>
       </div>
     </section>
 
@@ -86,7 +86,7 @@
       <div class="section-label">Leaderboard</div>
       <div class="section-body">
         <h2>Performance across nine evaluated models</h2>
-        <p>The paper's composite ranking combines distinct capabilities. Use the task columns to see where models differ; a medal marks the original composite rank, even when a column is sorted.</p>
+        <p>The composite score gives equal weight to narrative understanding, genre, cultural predictions and safety evidence. Medals show the overall ranking even when you sort by a single task.</p>
         <figure class="score-chart" id="composite-chart" hidden>
           <figcaption>Composite score <span>/ 100</span></figcaption>
           <ol class="score-chart-list"></ol>
@@ -147,7 +147,7 @@
         <h2>Seven tasks over the same films</h2>
         <div class="method-grid task-grid">
           <article><span>Narrative</span><h3>Plot, synopsis, key message</h3><p>Recover the premise, spoiler-aware narrative arc, and central theme from a long subtitle track.</p></article>
-          <article><span>Classification</span><h3>Multi-label genre</h3><p>Identify the film's genres using the subtitle sequence rather than metadata or video.</p></article>
+          <article><span>Classification</span><h3>Multi-label genre</h3><p>Identify the film's genres from the dialogue alone.</p></article>
           <article><span>Audience guidance</span><h3>Age suitability and country ratings</h3><p>Predict the Common Sense Media minimum recommended age separately from formal ratings in ten national systems.</p></article>
           <article><span>Grounding</span><h3>Language safety</h3><p>Count four lexical categories and cite the exact English subtitle entries supporting each judgment.</p></article>
         </div>
@@ -155,7 +155,7 @@
         <p class="language-line"><strong>Rating systems:</strong> Australia, Brazil, France, Germany, Netherlands, Singapore, South Korea, Sweden, United Kingdom, and United States.</p>
         <p class="language-line"><strong>Safety categories:</strong> strong profanity, crude bodily language, mild obscenity, and religious profanity or exclamation.</p>
         <h3 class="subsection-heading">Evaluation protocol</h3>
-        <p>Each film is evaluated through the same six subtitle-language conditions. Narrative outputs are written in English, regardless of input language. Plot, synopsis, and key message receive reference-based 1-5 scores from a common LLM judge (GPT-5.6 Luna) using task-specific rubrics. In a 50-film independent-judge audit, 56.8% of paired scores matched exactly and 98.4% were within one point.</p>
+        <p>Models write their answers in English for all six subtitle languages. GPT-5.6 Luna compares each plot, synopsis and key message with a reference and assigns a score from 1 to 5. On a sample of 50 films, a second judge gave the same score 56.8% of the time and came within one point 98.4% of the time.</p>
         <p>Genre uses micro-F1; age suitability uses exact match, accuracy within one year, and MAE; national ratings use exact match and ordinal MAE within each country's label space. Safety evidence uses F1 both with and without requiring the correct lexical category.</p>
       </div>
     </section>
@@ -166,10 +166,10 @@
         <h2>What the benchmark reveals</h2>
         <p class="insight"><strong>9 of 9</strong> models scored lowest on narrative understanding with Persian subtitles.</p>
         <h3 class="finding-subhead">RQ1: Does one rank capture every capability?</h3>
-        <p>No. Gemini 3.8 Flash leads the composite score at 78.04, while GPT-5.6 Sol has the best synopsis score (3.40/5). DeepSeek V4 Pro is third overall, yet slightly exceeds Sol on genre F1 and age accuracy within one year. The task columns reveal differences hidden by the composite rank.</p>
+        <p>Gemini 3.8 Flash leads overall, while GPT-5.6 Sol writes the highest-scoring synopses. DeepSeek V4 Pro ranks third, yet it edges out Sol on genre F1 and on age predictions within one year. The best choice depends on whether a film catalog needs summaries, genre labels or audience guidance.</p>
 
         <h3 class="finding-subhead">RQ2: Does understanding transfer across subtitle languages?</h3>
-        <p>Across all nine models, mean narrative scores are lower in the five non-English settings than in English, though the smallest paired gaps are uncertain. Persian is the lowest narrative setting for every evaluated model. Models recover the plot premise more reliably than a full event-complete synopsis. The LLM judge's diagnostic tags mark a missing major event in 79.7% of judged synopses and an invented one in 71.1%.</p>
+        <p>Average narrative scores were highest with English subtitles. The gap varied by language, and some differences were small enough to be uncertain. In the synopsis task, the judge flagged a missing major event in 79.7% of summaries and an invented event in 71.1%. A single summary could contain both errors.</p>
         <figure class="figure figure-result figure-language">
           <img src="static/figures/languages.webp" alt="Heatmaps of narrative scores across six subtitle languages. Persian is the lowest overall narrative setting for each of the nine models; plot scores are higher than synopsis scores." width="850" height="870" loading="lazy">
           <figcaption><span>Language robustness</span> The same films produce different narrative performance when the subtitle language changes.</figcaption>
@@ -186,14 +186,14 @@
           <h4>Illustrative case: <em>The Master</em> (2012)</h4>
           <p>For one film and one model (GPT-5.6 Sol), changing only the subtitle input from English to Vietnamese changes four national-rating predictions from mismatches to matches and corrects the age prediction.</p>
           <div class="case-compare" aria-label="The Master, English and Vietnamese subtitle results">
-            <div><span>English subtitles</span><strong>2 / 10</strong><small>country ratings matched; age 18+</small></div>
-            <div><span>Vietnamese subtitles</span><strong>6 / 10</strong><small>country ratings matched; age 17+</small></div>
+            <div><span>English subtitles</span><strong>2 / 10</strong><small>correct country ratings; age 18+</small></div>
+            <div><span>Vietnamese subtitles</span><strong>6 / 10</strong><small>correct country ratings; age 17+</small></div>
           </div>
           <p class="case-note">Reference age: 17+.</p>
         </div>
 
         <h3 class="finding-subhead">RQ4: Can safety judgments cite the right evidence?</h3>
-        <p>Finding a relevant subtitle line and assigning it the correct safety category are different abilities. The leading model reaches 86.8% category-agnostic evidence F1 but 77.8% strict F1. Strong profanity is much easier to ground than mild obscenity, exposing a failure mode hidden by a single safety score.</p>
+        <p>A model can find the right line of dialogue and still mislabel it. The leading model’s evidence F1 falls from 86.8% to 77.8% when the category must also be correct. Models identify strong profanity more reliably than mild obscenity.</p>
         <figure class="figure figure-result figure-wide">
           <img src="static/figures/safety.webp" alt="Language-safety chart comparing category-agnostic and strict subtitle evidence F1 across nine models, plus evidence precision and recall for four lexical categories." width="1630" height="630" loading="lazy">
           <figcaption><span>Evidence grounding</span> Correct lines are not always assigned the correct category; mild obscenity remains particularly difficult.</figcaption>
@@ -208,7 +208,7 @@
         <p>The dataset joins IMDb metadata and national ratings, Common Sense Media age guidance, Kids-in-Mind language-content metadata, and subtitles from OpenSubtitles with SubDL recovery. Construction checks timing, coverage, encoding, language, and content, followed by manual review. A typical subtitle input is roughly 40,000 to 45,000 prompt tokens; some exceed 100,000.</p>
         <h3 class="subsection-heading">Prior film knowledge matters</h3>
         <p>Titles, years, cast, and reference answers are withheld from standard inputs, but models may still recognize familiar films. In a separate 50-film probe, title/year-only narrative scores stayed close to subtitle-only scores for several models, and genre F1 was 2.5 to 11.0 percentage points higher for all five tested models.</p>
-        <aside class="care-note"><p><strong>Scope and use.</strong> The benchmark evaluates subtitle text. Translation and subtitle coverage affect language comparisons, and safety-evidence scoring uses English subtitles. The film set reflects the benchmark sample. The paper intends non-commercial research and benchmarking, subject to source-provider redistribution requirements. Country ratings follow their national systems; safety decisions require human review.</p></aside>
+        <aside class="care-note"><p><strong>Research use.</strong> Translation quality and subtitle coverage can affect comparisons across languages. We evaluate safety evidence on English subtitles. The benchmark is intended for non-commercial research, subject to each provider’s redistribution rules. Human reviewers should make safety decisions.</p></aside>
         <div class="resource-links">
           <a class="project-button" href="https://arxiv.org/abs/2609.36218" target="_blank" rel="noopener noreferrer">Paper on arXiv</a>
           <a class="project-button" href="https://github.com/tafseer-nayeem/CineSubBench" target="_blank" rel="noopener noreferrer">Code on GitHub</a>

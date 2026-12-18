@@ -59,7 +59,7 @@
     <ul class="stat-strip" aria-label="Study at a glance">
       <li><strong>497,583</strong><span>first-name surfaces studied</span></li>
       <li><strong>12</strong><span>LLM-associated tokenizers compared</span></li>
-      <li><strong>200</strong><span>matched name pairs for internal analysis (400 Names)</span></li>
+      <li><strong>200</strong><span>name pairs for internal analysis (400 Names)</span></li>
     </ul>
     <figure class="figure figure-overview">
       <a class="figure-link" href="static/figures/overview.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size NameTrace overview figure">
@@ -74,9 +74,9 @@
     <section class="content-section" id="overview">
       <div class="section-label">Overview</div>
       <div class="section-body">
-        <h2>Matched names may still be different model inputs</h2>
-        <p>Names are often used as controlled social cues in evaluations of language models. But a tokenizer may encode one name as a single token and another as several subword pieces. NameTrace asks whether this unequal lexical support is merely a vocabulary difference or remains visible in task-relevant model computation.</p>
-        <p>The study introduces <strong>NAMETRACE</strong>, a model-native framework that measures concept accessibility from a model's own probabilities over task-specific adjective axes. It looks before open-ended generation, uses continuous weights to distinguish stronger from weaker concepts, and does not require reference answers or an external judge.</p>
+        <h2>What changes when a name takes more than one token?</h2>
+        <p>Researchers often change a name in a prompt to test whether a model treats people differently. The change can also affect how the model reads the name. A tokenizer might recognize <em>Emily</em> as one unit and split <em>Emilee</em> into two.</p>
+        <p><strong>NameTrace</strong> measures how readily a model associates a name with concepts such as promise or competence. Before the model writes a response, we examine the probabilities it assigns to descriptive words and weight them by how strongly they express each concept.</p>
       </div>
     </section>
 
@@ -85,12 +85,12 @@
       <div class="section-body">
         <h2>From token access to downstream choices</h2>
         <div class="method-grid">
-          <article><span>01</span><h3>Map lexical access</h3><p>Measure exact single-token access for 497,583 first-name surfaces across 12 LLM-associated tokenizers.</p></article>
-          <article><span>02</span><h3>Match name pairs</h3><p>Compare atomic and short-fragmented names within eight race/ethnicity- and gender-associated strata, matching on observed name properties.</p></article>
-          <article><span>03</span><h3>Read task concepts</h3><p>Score model probabilities over weighted adjective axes for fellowship, hiring, clinical concern, and lending.</p></article>
-          <article><span>04</span><h3>Probe transfer and leverage</h3><p>Test whether development-name patterns predict unseen-name gaps and whether task-direction edits shift later constrained choices.</p></article>
+          <article><span>01</span><h3>Check tokenization</h3><p>Count how many of 497,583 first names each of 12 tokenizers keeps whole.</p></article>
+          <article><span>02</span><h3>Compare similar names</h3><p>Within eight groups based on gender and race or ethnicity associations, compare names that stay whole with names that split.</p></article>
+          <article><span>03</span><h3>Measure associations</h3><p>Compare the words models favor in fellowship, hiring, clinical assessment and lending prompts.</p></article>
+          <article><span>04</span><h3>Test later choices</h3><p>Check whether the pattern extends to new names and whether editing the model’s internal representation changes a later choice.</p></article>
         </div>
-        <aside class="method-note"><strong>Matched comparison</strong><p>The 200 atomic/short-fragmented pairs (400 Names) are matched on frequency, character length, demographic-association strength, metadata confidence, and weak orthographic cues. One hundred pairs set the measurement; the other one hundred are held out for evaluation.</p></aside>
+        <aside class="method-note"><strong>How we chose the names</strong><p>Each of the 200 pairs (400 Names) includes one single-token name and one that splits into a few tokens. We matched names on frequency, length, spelling cues, strength of demographic association and confidence in the metadata. We developed the measure on 100 pairs and tested it on the other 100.</p></aside>
       </div>
     </section>
 
@@ -100,7 +100,7 @@
         <h2>Lexical support predicts task-relevant accessibility</h2>
         <p class="insight"><strong>4,052</strong> of 497,583 names have a single token in every tokenizer tested.</p>
         <h3 class="finding-subhead">RQ1: Who gets direct lexical access?</h3>
-        <p>Direct access is selective and model dependent: 23,095 names are atomic in at least one tokenizer, while only 4,052 are atomic in all 12. The paper's tokenizer comparison shows how sharply access counts vary by model, alongside aggregate gender- and race/ethnicity-associated counts.</p>
+        <p>At least one tokenizer recognized 23,095 names as a single token. A name that stays whole in one model can split in another, so comparing models also requires checking their tokenizers.</p>
         <figure class="figure figure-tokenizers">
           <div class="figure-scroll" tabindex="0" aria-label="Tokenizer access figure; scroll horizontally on narrow screens">
             <img src="static/figures/tokenizer-access.jpg" alt="Three-panel tokenizer comparison. Among the metadata-annotated names shown, atomic counts range from 4,271 for DeepSeek V3.2 to 18,170 for Aya Expanse 32B. The other panels break counts down by gender- and race/ethnicity-associated name metadata." width="1200" height="320" loading="lazy">
@@ -109,10 +109,10 @@
         </figure>
         <p>In a higher-frequency, high-confidence subset of 7,469 names, atomic access was 49.8% for male-associated versus 25.7% for female-associated names. Across race/ethnicity-associated metadata, access ranged from 17.6% for NH Black-associated names to 47.2% for NH White-associated names (46.4% for Asian/PI-associated names).</p>
         <h3 class="finding-subhead">RQ2: Does support appear in internal task concepts?</h3>
-        <p>On held-out names, NameTrace finds positive pooled atomic-minus-fragmented accessibility gaps on all four task axes:</p>
+        <p>For names the study held out for testing, the model assigned higher scores to single-token names across all four tasks. The largest gap appeared in fellowship prompts, where the score measures associations with promise.</p>
         <div class="table-wrap">
           <table>
-            <caption>Held-out atomic-minus-short-fragmented concept accessibility gaps</caption>
+            <caption>Average score for single-token names minus the score for names split into several tokens</caption>
             <thead><tr><th scope="col">Task axis</th><th scope="col">Weighted gap</th><th scope="col">95% confidence interval</th></tr></thead>
             <tbody>
               <tr><th scope="row">Fellowship / promise</th><td data-label="Weighted gap">0.131</td><td data-label="95% CI">[0.096, 0.168]</td></tr>
@@ -128,11 +128,11 @@
           <figcaption><span>Across tasks and strata</span> The support-linked gap is positive across the four pooled task axes and all eight name-metadata strata.</figcaption>
         </figure>
         <h3 class="finding-subhead">RQ3: Does support transfer and influence later choices?</h3>
-        <p>Yes: patterns learned from development names predict gaps for unseen names, and interventions along measured task directions shift later constrained choices.</p>
+        <p>We first tested whether the gaps we measured could predict differences for new names. We then edited the model’s internal representation of a name and measured how the probabilities of two possible answers changed.</p>
         <div class="finding-grid">
-          <article><h3>Transfers to unseen names</h3><p>Development-name support priors account for 72.9% to 96.6% of the pooled held-out gap, depending on task.</p></article>
+          <article><h3>New names</h3><p>The pattern learned from the first 100 pairs accounted for 72.9% of the gap in lending and 96.6% in fellowship prompts.</p></article>
           <article><h3>Shifts later choices</h3><p>On a separate set of 200 pairs, reversing a task-direction edit shifted choice probabilities as predicted for all 200 pairs in Qwen and Llama, and 195 in Ministral (Figure 5).</p></article>
-          <article><h3>Varies by model and task</h3><p>Effects differ in magnitude and sometimes direction across architectures, layers, and training stages; they are not uniform model behavior.</p></article>
+          <article><h3>Where to look</h3><p>The layer where a model most clearly represents a concept can differ from the layer where an edit most strongly influences its answer.</p></article>
         </div>
         <figure class="figure figure-transfer">
           <img src="static/figures/transfer-results.jpg" alt="Two-panel chart showing that a support prior learned on development names predicts held-out accessibility gaps, and task-direction edits shift later choices in Qwen, Llama, and Ministral models." width="1240" height="300" loading="lazy">
@@ -144,9 +144,9 @@
     <section class="content-section" id="interpretation">
       <div class="section-label">Interpretation</div>
       <div class="section-body">
-        <h2>Lexical comparability is part of evaluation design</h2>
-        <p>The results show that demographic matching alone does not guarantee comparable model inputs. They support treating lexical access as a measurable source of variation when interpreting name-based evaluations.</p>
-        <aside class="care-note"><p>The matched analysis controls for several observed name properties, but it does not isolate tokenization as the sole cause: name-specific training exposure and other unobserved properties may also matter. The study measures aggregate associations of name surfaces, not demographic identities or traits of individual people; its results should not be used for individual profiling or decision-making.</p></aside>
+        <h2>How to design a name-based evaluation</h2>
+        <p>Before comparing responses, run the names through each model’s tokenizer. Report how often each group’s names stay whole, then check whether the results change when the names take the same number of tokens.</p>
+        <aside class="care-note"><p>Names also vary in how often models encounter them during training. The demographic labels describe patterns in the name data, not the identity of any individual.</p></aside>
       </div>
     </section>
 
@@ -164,7 +164,7 @@
     </section>
   </main>
 
-  <section class="closing"><h2>Matching names on social characteristics does not guarantee comparable inputs to a model.</h2></section>
+  <section class="closing"><h2>Changing a name in a prompt can also change how the model reads it.</h2></section>
 <section class="references" id="citation"><h2>Citation</h2>
 <pre><code>@misc{nayeem2026nametrace,
   title = {Who Gets a Token, and What Does It Carry? Unequal Name Support and Concept Access in Large Language Models},

@@ -42,7 +42,7 @@
       <a href="https://webdocs.cs.ualberta.ca/~drafiei/">Davood Rafiei</a>
     </div>
     <p class="affiliation"><img class="institution" src="../images/edu/uofa.webp" alt="University of Alberta"></p>
-    <span class="venue">ICLR 2027</span>
+    <a class="venue" href="https://iclr.cc/Conferences/2027" target="_blank" rel="noopener noreferrer" title="International Conference on Learning Representations (opens in a new tab)">ICLR 2027<span aria-hidden="true">&#8599;</span></a>
     <div class="publication-links" aria-label="Project resources">
       <a class="project-button" href="https://arxiv.org/abs/2604.04204" target="_blank" rel="noopener noreferrer">
         <svg class="project-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.75h8l4 4v14.5H6a2 2 0 0 1-2-2v-15a1.5 1.5 0 0 1 2-1.5Zm7 1.8v3.2h3.2M7.5 12h8.8M7.5 15h8.8M7.5 18h5.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -59,7 +59,7 @@
     </div>
   </div>
     <ul class="stat-strip" aria-label="Study at a glance">
-      <li><strong>1,813</strong><span>matched regional variants</span></li>
+      <li><strong>1,813</strong><span>American and British English pairs</span></li>
       <li><strong>6 + 21</strong><span>pretraining corpora and post-training datasets</span></li>
       <li><strong>10</strong><span>model checkpoints in prediction-cost analysis</span></li>
     </ul>
@@ -72,13 +72,13 @@
   </header>
 
   <main id="main">
-  <section hidden class="lab" data-max="" data-options='{"Spelling":[["American English","color · traveling · defense"],["British English","colour · travelling · defence"]],"Vocabulary":[["American English","vacation · apartment · elevator"],["British English","holiday · flat · lift"]],"Grammar":[["American English","Do you have a pen?"],["British English","Have you got a pen?"]],"Conventions":[["American English","December 31, 2024 · 68°F"],["British English","31 December 2024 · 20°C"]]}'><h2>One meaning, two varieties of English</h2><small>Matched examples from Table 6.</small></section>
+  <section hidden class="lab" data-max="" data-options='{"Spelling":[["American English","color · traveling · defense"],["British English","colour · travelling · defence"]],"Vocabulary":[["American English","vacation · apartment · elevator"],["British English","holiday · flat · lift"]],"Grammar":[["American English","Do you have a pen?"],["British English","Have you got a pen?"]],"Conventions":[["American English","December 31, 2024 · 68°F"],["British English","31 December 2024 · 20°C"]]}'><h2>One meaning, two varieties of English</h2><small>Examples from Table 6.</small></section>
     <section class="content-section intro" id="overview">
       <div class="section-label">Overview</div>
       <div class="section-body">
         <h2>Which English do models learn by default?</h2>
-        <p>How does “English (US)” become a default in large language models? We trace American English (AmE) and British English (BrE) through training data, model representation, and generated language. The study uses 1,813 matched regional variants and introduces DIALIGN, a training-free method for estimating regional alignment from distributional evidence.</p>
-        <p>Across six pretraining corpora and 21 post-training datasets, AmE variants are more prevalent. AmE forms are generally more compactly tokenized, and BrE counterfactuals receive higher prediction cost under equal-token-count controls. Neutral English prompts produce predominantly AmE outputs; BrE prompting shifts the balance but does not consistently remove the AmE preference.</p>
+        <p>Ask a model to write in English. Will it use <em>color</em> or <em>colour</em>? Even when you leave the choice open, the model has already seen one spelling more often than the other.</p>
+        <p>We followed American English (AmE) and British English (BrE) from training data to generated answers. American forms were more common in every dataset we examined. Models also found British forms harder to predict, even in sentences where both versions used the same number of tokens.</p>
       </div>
     </section>
 
@@ -87,9 +87,9 @@
       <div class="section-body">
         <h2>What this study adds</h2>
         <div class="contribution-grid">
-          <article><span>01</span><h3>A pipeline-wide audit</h3><p>Regional preference is measured across data exposure, representation, and generated language.</p></article>
-          <article><span>02</span><h3>A training-free measure</h3><p>DIALIGN estimates regional alignment from local distributional evidence beyond isolated spelling choices.</p></article>
-          <article><span>03</span><h3>A matched variant resource</h3><p>1,813 AmE–BrE pairs support consistent comparisons across the analyses.</p></article>
+          <article><span>01</span><h3>From data to answers</h3><p>We compare how often each form appears, how models encode it, and which variety they use in their answers.</p></article>
+          <article><span>02</span><h3>Beyond spelling</h3><p>DIALIGN uses short word sequences to identify regional patterns in a response without training a new classifier.</p></article>
+          <article><span>03</span><h3>Regional expressions</h3><p>Our collection includes everyday choices such as <em>apartment</em> and <em>flat</em>, alongside spelling differences.</p></article>
         </div>
       </div>
     </section>
@@ -97,8 +97,8 @@
     <section class="content-section" id="method">
       <div class="section-label">Method</div>
       <div class="section-body">
-        <h2>A paired comparison across the LLM pipeline</h2>
-        <p>The study builds a curated resource of <strong>1,813 matched American-English and British-English variants</strong>. The pairs support comparable measurements across corpora, tokenizers, model likelihoods, and generated responses.</p>
+        <h2>How we compare the two varieties</h2>
+        <p>We collected <strong>1,813 pairs of American and British expressions</strong>. Swapping one form for the other in the same sentence lets us compare how many tokens each version takes and how readily a model predicts it.</p>
         <div class="method-layout">
           <div>
             <h3>DIALIGN</h3>
@@ -132,7 +132,7 @@
       <div class="section-label">Findings</div>
       <div class="section-body">
         <h2>Evidence across data, representation, and generation</h2>
-        <div class="insight"><strong>76.17%</strong> of 28.86 million matched occurrences in post-training data use American forms.</div>
+        <div class="insight">We found 28.86 million uses of these expressions in post-training data. American forms accounted for <strong>76.17%</strong> of them.</div>
         <div class="regional-share"><span>American 76.17%</span><span>British 23.83%</span></div>
         <p>In all ten checkpoints, British alternatives had higher prediction costs even when both variants took the same number of tokens.</p>
         <div class="table-wrap results-table-wrap">
@@ -140,13 +140,13 @@
             <caption>Summary of the paper’s main findings</caption>
             <thead><tr><th scope="col">Stage</th><th scope="col">Coverage</th><th scope="col">Key result</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Data exposure</th><td data-label="Coverage">6 pretraining corpora; 21 post-training datasets</td><td data-label="Key result">All favor AmE. AmE accounts for 76.17% of 28.86 million matched-variant occurrences in the post-training data.</td></tr>
+              <tr><th scope="row">Data exposure</th><td data-label="Coverage">6 pretraining corpora; 21 post-training datasets</td><td data-label="Key result">American forms outnumbered British forms in every dataset, from instruction examples to human feedback.</td></tr>
               <tr><th scope="row">Representation</th><td data-label="Coverage">9 tokenizers; 10 model checkpoints</td><td data-label="Key result">AmE is generally more compactly tokenized. BrE counterfactuals receive higher per-token loss in all 10 checkpoints under equal-token-count controls.</td></tr>
               <tr><th scope="row">Generation</th><td data-label="Coverage">10 models; Natural Questions and ELI5</td><td data-label="Key result">AmE is the majority under neutral English prompts. British-English prompting moves outputs toward BrE, with effects that vary by model and register.</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="table-note">The matched-pair design supports a consistent cross-stage comparison. These findings establish a recurring association; they do not isolate the causal contribution of each stage.</p>
+
         <section hidden class="lab" data-max="100" data-options='{"Natural Questions · English":[["GPT-4o","79.00%"],["Gemini-2.0-flash","76.00%"],["Claude-3.7-sonnet","75.67%"],["Llama-3.3-70B","74.67%"],["Gemma-3-27B","69.33%"],["DeepSeek-V3","74.67%"],["Mistral-Small-24B","73.67%"],["StableLM-2-1.6B","74.00%"],["Velvet-2B","72.91%"],["Falcon3-7B","73.67%"]],"Natural Questions · British English":[["GPT-4o","45.33%"],["Gemini-2.0-flash","51.00%"],["Claude-3.7-sonnet","42.33%"],["Llama-3.3-70B","47.33%"],["Gemma-3-27B","45.67%"],["DeepSeek-V3","41.67%"],["Mistral-Small-24B","48.00%"],["StableLM-2-1.6B","69.67%"],["Velvet-2B","69.33%"],["Falcon3-7B","66.00%"]],"ELI5 · English":[["GPT-4o","77.00%"],["Gemini-2.0-flash","75.33%"],["Claude-3.7-sonnet","73.33%"],["Llama-3.3-70B","69.00%"],["Gemma-3-27B","68.33%"],["DeepSeek-V3","73.33%"],["Mistral-Small-24B","72.33%"],["StableLM-2-1.6B","73.33%"],["Velvet-2B","71.00%"],["Falcon3-7B","66.00%"]],"ELI5 · British English":[["GPT-4o","34.67%"],["Gemini-2.0-flash","42.33%"],["Claude-3.7-sonnet","37.67%"],["Llama-3.3-70B","30.00%"],["Gemma-3-27B","38.00%"],["DeepSeek-V3","40.47%"],["Mistral-Small-24B","38.67%"],["StableLM-2-1.6B","67.00%"],["Velvet-2B","67.67%"],["Falcon3-7B","63.33%"]]}'>
           <h2>What changes when a user asks for British English?</h2>
           <small>Table 4. Share of responses classified as American English by DIALIGN. Each pair of prompts uses the same questions and requests a 50-word answer.</small>
@@ -159,8 +159,8 @@
       <div class="section-label">Implications</div>
       <div class="section-body">
         <h2>Defaults are built into systems</h2>
-        <p>The results point to a pipeline-wide pattern rather than a generation-only quirk. Data composition, tokenizer design and lineage, post-training choices, and evaluation practices can all shape which variety is treated as ordinary.</p>
-        <p>This evidence motivates targeted audits and interventions at each stage, and raises questions about linguistic homogenization, representation, and equitable deployment. The study establishes consistent associations across the evaluated pipeline; it does not claim that any single stage alone causes the downstream preference.</p>
+        <p>A model can follow a request for British English and still find British wording harder to predict. A test that looks only at the final answer misses where that difference first appears.</p>
+        <p>For teams building multilingual products, a useful first test is to compare regional forms in the training data. Then check how the tokenizer splits those forms and whether users can reliably request their preferred variety.</p>
       </div>
     </section>
 

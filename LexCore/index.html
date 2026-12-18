@@ -26,7 +26,7 @@
   <p class="subtitle">Rethinking Multilingual LLMs through Foundational Learner Vocabulary</p>
   <div class="authors"><a href="https://tafseer-nayeem.github.io/">Mir Tafseer Nayeem</a> and <a href="https://webdocs.cs.ualberta.ca/~drafiei/">Davood Rafiei</a></div>
   <p class="affiliation"><img class="institution" src="../images/edu/uofa.webp" alt="University of Alberta"></p>
-  <span class="venue">ICLR 2027</span>
+  <a class="venue" href="https://iclr.cc/Conferences/2027" target="_blank" rel="noopener noreferrer" title="International Conference on Learning Representations (opens in a new tab)">ICLR 2027<span aria-hidden="true">&#8599;</span></a>
   <div class="publication-links"><a class="project-button" href="#coverage">Compare tokenizers</a><a class="project-button" href="#results">LIFT results</a></div>
   </div>
   <ul class="stat-strip">
@@ -45,7 +45,7 @@
       <p>A word can be familiar to a beginner and still take several tokens to write. LexCore pairs foundational vocabulary in 105 languages with English counterparts. It lets us ask which of those words a model can access directly and which it must assemble from pieces.</p>
       <figure class="figure figure-pipeline">
         <a class="figure-link" href="../images/publication/lexcore-overview.webp"><img src="../images/publication/lexcore-overview.webp" width="1488" height="788" alt="LexCore study: tokenization, bilingual retrieval, budgeted vocabulary injection and downstream tests"></a>
-        <figcaption><span>Figure 1</span> From studying how tokenizers split words to testing whether adding them back helps.</figcaption>
+        <figcaption><span>Figure 1</span> LexCore identifies learner words that tokenizers split. LIFT selects which ones to add to the vocabulary.</figcaption>
       </figure>
     </div>
   </section>
@@ -67,19 +67,19 @@
     <div class="section-body">
       <h2>Which words should get a new token?</h2>
       <p>In bilingual retrieval, the correct translation typically ranked lower as the target word split into more pieces. The association was strongest for lower-resource languages. Summing the embeddings of the pieces gave the most consistent results among the composition methods tested.</p>
-      <p><strong>LIFT</strong> extends an existing tokenizer under a fixed budget. Instead of simply saving as many tokens as possible overall, it maximizes the smallest proportional reduction in fragmentation burden across languages.</p>
+      <p><strong>LIFT</strong> gives priority to languages that would otherwise see the smallest gains. With a limited number of new tokens, it chooses words to maximize the percentage reduction in extra pieces for the language that benefits least.</p>
       <p class="insight">Can a tokenizer cover more learner words without a larger vocabulary? With the same 30,000 slots and the same training corpus, standard BPE covered <strong>7.32%</strong> of learner words. Reserving 5,000 slots for LexCore raised coverage to <strong>55.61%</strong> (Table 4).</p>
       <div class="contribution-grid">
         <article><span>01</span><h3>Measure</h3><p>Find fragmented learner words and count the extra pieces each language needs.</p></article>
-        <article><span>02</span><h3>Allocate</h3><p>Select a shared vocabulary that gives the least improved language the largest possible relative gain.</p></article>
+        <article><span>02</span><h3>Allocate</h3><p>Compare candidate words by how much they reduce splitting in each language.</p></article>
         <article><span>03</span><h3>Adapt</h3><p>Initialize new embeddings from their constituent pieces, then continue pretraining and evaluate on 12 languages.</p></article>
       </div>
     </div>
   </section>
   <section id="results">
     <section hidden class="lab" data-max="100" data-scales="100,100,50,10" data-options='{"Information parity (%)":[["Original","72.1"],["CPT","74.6"],["CPT + LIFT-3K","75.9"],["CPT + LIFT-5K","75.4"]],"QA (%)":[["Original","46.1"],["CPT","48.1"],["CPT + LIFT-3K","48.9"],["CPT + LIFT-5K","48.6"]],"Translation (chrF)":[["Original","36.3"],["CPT","39.3"],["CPT + LIFT-3K","40.1"],["CPT + LIFT-5K","39.7"]],"Words / second":[["Original","7.70"],["CPT","7.80"],["CPT + LIFT-3K","7.95"],["CPT + LIFT-5K","7.75"]]}'><h2>What changes after continued pretraining?</h2><small>Table 5 · Gemma-3 4B. Adapted variants receive the same 2 billion tokens of continued pretraining (CPT). Higher is better.</small></section>
-    <p>With the same training budget, adding 3,000 tokens improved information parity from <strong>74.6% to 75.9%</strong> over CPT alone. Average translation quality rose from 39.3 to 40.1 chrF. The model decoded fewer tokens per second but produced more words per second.</p>
-    <p>With an additional billion training tokens, LIFT-5K reached 76.3% parity, 49.2% QA accuracy and 40.5 chrF. That run used a larger budget than the comparison above.</p>
+    <p>With the same amount of training, adding 3,000 tokens raised information parity from <strong>74.6% to 75.9%</strong> and translation quality from 39.3 to 40.1 chrF. The model processed fewer tokens per second yet wrote more words per second because each word took fewer pieces.</p>
+    <p>Adding more vocabulary alone brought smaller gains. With an extra billion training tokens, however, LIFT-5K achieved the best results among the Gemma-3 variants for parity (76.3%), question answering (49.2%) and translation (40.5 chrF).</p>
   </section>
   <section class="closing"><h2>The words people learn first offer a practical starting point for deciding which words a multilingual model should keep whole.</h2></section>
   <section class="references" id="citation"><h2>Citation</h2>

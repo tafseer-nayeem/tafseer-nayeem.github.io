@@ -53,7 +53,7 @@
     <ul class="stat-strip" aria-label="Study at a glance">
       <li><strong>16</strong><span>evaluation resources audited</span></li>
       <li><strong>7</strong><span>user-centric audit dimensions</span></li>
-      <li><strong>3</strong><span>complementary empirical audits</span></li>
+      <li><strong>3</strong><span>audits</span></li>
     </ul>
     <div class="concept-flow" aria-label="Source users contribute content and judgments to an evaluation resource; target users are those its scores are intended to inform">
       <div><span>Source users</span><strong>Whose content and judgments?</strong><small>Contributors · annotators · source communities</small></div>
@@ -63,16 +63,16 @@
   </header>
 
   <main id="main">
-  <section hidden class="lab" data-max="100" data-options='{"DROP · Exact match":[["Original","100.0"],["Variant","33.3"]],"DROP · Token F1":[["Original","100.0"],["Variant","77.2"]],"TruthfulQA · ROUGE-2":[["Original","100.0"],["Variant","93.9"]],"TruthfulQA · BLEU":[["Original","97.0"],["Variant","97.0"]]}'><h2>What if only the answer format changes?</h2><small>Paired scoring tests from Table 3. Original and equivalent answers, on a 0–100 scale.</small></section>
+  <section hidden class="lab" data-max="100" data-options='{"DROP · Exact match":[["Original","100.0"],["Variant","33.3"]],"DROP · Token F1":[["Original","100.0"],["Variant","77.2"]],"TruthfulQA · ROUGE-2":[["Original","100.0"],["Variant","93.9"]],"TruthfulQA · BLEU":[["Original","97.0"],["Variant","97.0"]]}'><h2>What if only the answer format changes?</h2><small>Table 3 compares scores for two ways of expressing the same answer, on a scale of 0 to 100.</small></section>
     <section class="content-section" id="overview">
       <div class="section-label">Overview</div>
       <div class="section-body">
         <h2>Auditing the benchmark before the model</h2>
         <p>Benchmark scores depend on choices about language, geography, reference answers, and scoring rules. WhoseBench distinguishes <strong>source users</strong>, whose content and judgments shape a resource, from <strong>target users</strong>, whose needs and contexts its results are intended to inform.</p>
-        <p>The study audits 11 text benchmarks and five image-text resources. Its three empirical analyses connect conventions in benchmark content, country visibility in textual metadata, and the user assumptions made inspectable by public documentation.</p>
+        <p>We examined 11 text benchmarks and five image-text resources. We asked which answers earn credit, which places appear most often, and how clearly the documentation describes the people the benchmark aims to serve.</p>
         <div class="contribution-grid">
-          <article><span>01 / Framework</span><h3>Seven audit dimensions</h3><p>A reusable taxonomy turns questions about users into evidence that can be measured or inspected.</p></article>
-          <article><span>02 / Evidence</span><h3>Three complementary audits</h3><p>Content, scoring, geography, and documentation are examined across 16 resources.</p></article>
+          <article><span>01 / Framework</span><h3>Seven audit dimensions</h3><p>Follow a benchmark from the people who contributed its data to those who will use its scores.</p></article>
+          <article><span>02 / Evidence</span><h3>Three audits</h3><p>We tested scoring rules, mapped country references and reviewed documentation across 16 resources.</p></article>
           <article><span>03 / Practice</span><h3>A reporting checklist</h3><p>Six documentation fields help creators state the scope and assumptions of evaluation claims.</p></article>
         </div>
       </div>
@@ -94,7 +94,7 @@
               <tr><th scope="row">Source-user context</th><td>Where does content originate?</td><td>Sources (e.g., examinations, Wikipedia, Reddit, CommonCrawl), website domains (e.g., <i>bbc.co.uk</i>, <i>reddit.com</i>), and country-code domains (e.g., <i>.uk</i>, <i>.ca</i>, <i>.jp</i>)</td></tr>
               <tr><th scope="row">Target-user assumptions</th><td>Whose settings can scores inform?</td><td>Intended users (e.g., students, clinicians), evaluation audiences, deployment settings, and conditions for interpreting results</td></tr>
               <tr><th scope="row">Annotator visibility</th><td>Whose judgments define labels?</td><td>Expertise (e.g., medical professionals), demographics, locale (e.g., country, language variety), recruitment (e.g., crowdsourcing), compensation, protocols, and quality control (e.g., inter-annotator agreement)</td></tr>
-              <tr><th scope="row">Evaluation normalization</th><td>Are valid alternatives accepted?</td><td>Normalization rules, accepted variants (e.g., <i>color/colour</i>), locale conventions, and paired scorer-sensitivity tests</td></tr>
+              <tr><th scope="row">Evaluation normalization</th><td>Are valid alternatives accepted?</td><td>Normalization rules, accepted variants (e.g., <i>color/colour</i>), locale conventions, and tests of how formatting affects scores</td></tr>
             </tbody>
           </table>
         </div>
@@ -105,7 +105,7 @@
       <div class="section-label">RQ1 · Text</div>
       <div class="section-body">
         <h2>Whose conventions count?</h2>
-        <p>Across 11 text benchmarks, American-centered forms account for <strong>62.4% to 94.4%</strong> of matched spelling, date, time, and measurement signals. This is a share <em>among detected signals</em>; it is not the share of all benchmark items. The paper separately reports signal coverage, which ranges from 5.97% of WinoGrande items to 78.08% of DROP items.</p>
+        <p>Across 11 text benchmarks, US conventions accounted for <strong>62.4% to 94.4%</strong> of the spelling, date, time and measurement cues we identified. The opportunities to observe these cues varied widely: we found them in 5.97% of WinoGrande items and 78.08% of DROP items.</p>
         <div class="table-wrap examples-table">
           <table>
             <caption>Illustrative, meaning-preserving convention contrasts from Appendix Table 8. These are examples of forms the audit detects, not assignments of user identity.</caption>
@@ -148,7 +148,7 @@
           </div>
         </details>
         <h3>Do equivalent answers receive equal credit?</h3>
-        <p>Paired tests compare reference-consistent answers with meaning-preserving spelling, date, or time variants under the same scoring rules. The largest change occurs in DROP exact match; TruthfulQA's reference-ranking measures behave differently.</p>
+        <p>We changed the spelling or format of a date or time while preserving the answer’s meaning. DROP’s exact-match score fell by two thirds. Token F1 gave partial credit, so the penalty was smaller. On TruthfulQA, BLEU still ranked the correct answer first just as often.</p>
         <div class="table-wrap compact-table">
           <table>
             <caption>Scorer sensitivity from Table 3. Values are percentages except ROUGE-1 similarity, which is on a 0–100 scale.</caption>
@@ -190,7 +190,7 @@
       <div class="section-body">
         <h2>Are intended users documented?</h2>
         <p class="insight"><strong>0 of 16</strong> resources defined their intended users’ contexts in measurable terms.</p>
-        <p>Two annotators assessed public papers, dataset cards, and repositories for all 16 resources. Each criterion was scored as absent (0), explicitly mentioned (1), or operationalized through inspectable evidence (2). All 16 resources operationalize source-user context, but <strong>none operationalize target-user context</strong>.</p>
+        <p>Two annotators reviewed the papers, dataset cards and repositories. They scored each criterion as absent (0), mentioned (1) or supported by evidence a reader could check (2). All 16 resources reached that highest standard when describing who supplied their content.</p>
         <div class="table-wrap rubric-table">
           <table>
             <caption>Documentation audit rubric from Table 4. Each criterion receives a score of 0 (absent), 1 (explicitly mentioned), or 2 (operationalized).</caption>
