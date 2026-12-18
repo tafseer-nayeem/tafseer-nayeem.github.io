@@ -147,6 +147,11 @@
           </table>
         </div>
         <p class="table-note">The matched-pair design supports a consistent cross-stage comparison. These findings establish a recurring association; they do not isolate the causal contribution of each stage.</p>
+        <section hidden class="lab" data-max="100" data-options='{"Natural Questions · English":[["GPT-4o","79.00%"],["Gemini-2.0-flash","76.00%"],["Claude-3.7-sonnet","75.67%"],["Llama-3.3-70B","74.67%"],["Gemma-3-27B","69.33%"],["DeepSeek-V3","74.67%"],["Mistral-Small-24B","73.67%"],["StableLM-2-1.6B","74.00%"],["Velvet-2B","72.91%"],["Falcon3-7B","73.67%"]],"Natural Questions · British English":[["GPT-4o","45.33%"],["Gemini-2.0-flash","51.00%"],["Claude-3.7-sonnet","42.33%"],["Llama-3.3-70B","47.33%"],["Gemma-3-27B","45.67%"],["DeepSeek-V3","41.67%"],["Mistral-Small-24B","48.00%"],["StableLM-2-1.6B","69.67%"],["Velvet-2B","69.33%"],["Falcon3-7B","66.00%"]],"ELI5 · English":[["GPT-4o","77.00%"],["Gemini-2.0-flash","75.33%"],["Claude-3.7-sonnet","73.33%"],["Llama-3.3-70B","69.00%"],["Gemma-3-27B","68.33%"],["DeepSeek-V3","73.33%"],["Mistral-Small-24B","72.33%"],["StableLM-2-1.6B","73.33%"],["Velvet-2B","71.00%"],["Falcon3-7B","66.00%"]],"ELI5 · British English":[["GPT-4o","34.67%"],["Gemini-2.0-flash","42.33%"],["Claude-3.7-sonnet","37.67%"],["Llama-3.3-70B","30.00%"],["Gemma-3-27B","38.00%"],["DeepSeek-V3","40.47%"],["Mistral-Small-24B","38.67%"],["StableLM-2-1.6B","67.00%"],["Velvet-2B","67.67%"],["Falcon3-7B","63.33%"]]}'>
+          <h2>What changes when a user asks for British English?</h2>
+          <small>Table 4. Share of responses classified as American English by DIALIGN. Each pair of prompts uses the same questions and requests a 50-word answer.</small>
+        </section>
+        <p>On Natural Questions, asking for British English reduced the American English share from 79.00% to 45.33% for GPT-4o, but only from 74.00% to 69.67% for StableLM. The same instruction gave users very different control over the language of the response.</p>
       </div>
     </section>
 
@@ -167,9 +172,9 @@
         <p><a href="https://arxiv.org/abs/2604.04204" target="_blank" rel="noopener noreferrer">How Does “English (US)” Become the Default? Triangulating Structural Bias Across the LLM Pipeline.</a></p>
       </div>
       <pre><code>@inproceedings{nayeem2027englishdefault,
-  title = {How Does ``English (US)'' Become the Default? Triangulating Structural Bias Across the LLM Pipeline},
+  title = {How Does ``{English (US)}'' Become the Default? Triangulating Structural Bias Across the {LLM} Pipeline},
   author = {Nayeem, Mir Tafseer and Rafiei, Davood},
-  booktitle = {International Conference on Learning Representations},
+  booktitle = {The Fifteenth International Conference on Learning Representations},
   year = {2027},
   eprint = {2604.04204},
   archivePrefix = {arXiv},

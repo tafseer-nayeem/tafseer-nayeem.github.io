@@ -176,7 +176,8 @@
         </figure>
 
         <h3 class="finding-subhead">RQ3: Are age and country ratings calibrated?</h3>
-        <p>Near-match age accuracy can hide different directions of error. In the ten national systems, raw accuracy must be compared with each country's label distribution: France has 31.6% mean model exact match against a 72.0% majority baseline, while Brazil shows meaningful gains over a much lower baseline.</p>
+        <p class="insight">Gemini 3.8 Flash and GPT-5.6 Sol came within one year of the recommended age in 81.4% and 78.8% of predictions. Yet Gemini set the age too low <strong>50.6%</strong> of the time, while Sol set it too high <strong>48.3%</strong> of the time (Figure 4).</p>
+        <p>In the ten national systems, raw accuracy must be compared with each country's label distribution: France has 31.6% mean model exact match against a 72.0% majority baseline, while Brazil shows meaningful gains over a much lower baseline.</p>
         <figure class="figure figure-result figure-wide">
           <img src="static/figures/ratings.webp" alt="Age prediction errors vary in magnitude and direction across models. Country-rating exact-match heatmap shows sharp differences among ten national systems and their majority baselines." width="1630" height="1240" loading="lazy">
           <figcaption><span>Cultural calibration</span> Similar age accuracy can mask opposing errors; country-rating results need local baselines.</figcaption>

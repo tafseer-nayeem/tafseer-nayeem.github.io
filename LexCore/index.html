@@ -68,6 +68,7 @@
       <h2>Which words should get a new token?</h2>
       <p>In bilingual retrieval, the correct translation typically ranked lower as the target word split into more pieces. The association was strongest for lower-resource languages. Summing the embeddings of the pieces gave the most consistent results among the composition methods tested.</p>
       <p><strong>LIFT</strong> extends an existing tokenizer under a fixed budget. Instead of simply saving as many tokens as possible overall, it maximizes the smallest proportional reduction in fragmentation burden across languages.</p>
+      <p class="insight">Can a tokenizer cover more learner words without a larger vocabulary? With the same 30,000 slots and the same training corpus, standard BPE covered <strong>7.32%</strong> of learner words. Reserving 5,000 slots for LexCore raised coverage to <strong>55.61%</strong> (Table 4).</p>
       <div class="contribution-grid">
         <article><span>01</span><h3>Measure</h3><p>Find fragmented learner words and count the extra pieces each language needs.</p></article>
         <article><span>02</span><h3>Allocate</h3><p>Select a shared vocabulary that gives the least improved language the largest possible relative gain.</p></article>
@@ -85,7 +86,7 @@
     <pre><code>@inproceedings{nayeem2027lexcore,
   title = {Back to the Roots? Rethinking Multilingual {LLMs} through Foundational Learner Vocabulary},
   author = {Nayeem, Mir Tafseer and Rafiei, Davood},
-  booktitle = {International Conference on Learning Representations},
+  booktitle = {The Fifteenth International Conference on Learning Representations},
   year = {2027}
 }</code></pre>
   </section>
