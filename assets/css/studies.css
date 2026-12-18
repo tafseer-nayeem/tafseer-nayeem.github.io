@@ -93,32 +93,18 @@ html {scroll-padding-top:calc(var(--nav-height, 76px) + 8px)}
 .study .hero h1 em {font-style:normal;color:var(--secondary)}
 .study .hero .subtitle {text-wrap:balance;max-width:690px;margin-inline:auto}
 .study .institution {width:114px;height:auto;vertical-align:middle;mix-blend-mode:multiply}
-.study .hero a.venue {
-  display:flex;
-  align-items:center;
-  gap:9px;
+.study .hero .venue {
+  display:block;
   width:fit-content;
-  margin:12px auto 18px;
-  padding:7px 17px;
-  border-radius:24px;
+  margin:10px auto 16px;
+  padding:4px 13px;
+  border-radius:16px;
   background:#106565;
-  color:white;
-  font:700 17px/1.5 system-ui,sans-serif;
-  text-decoration:none;
-  box-shadow:0 2px 4px #14233321;
+  color:#fff;
+  font:650 14px/20px system-ui,sans-serif;
+  letter-spacing:0;
 }
-.study.opinion .hero a.venue {background:#963e31}
-.study .venue span {font:20px/1 system-ui,sans-serif}
-.study .hero a.venue:is(:hover,:focus-visible) {
-  background:var(--accent);
-  box-shadow:0 3px 9px #14233330;
-}
-.study .hero a.venue:focus-visible {outline:3px solid var(--accent);outline-offset:3px}
-@media(prefers-reduced-motion:no-preference){
-  .study .hero a.venue {transition:background-color .18s,box-shadow .18s}
-  .study .venue span {transition:transform .18s}
-  .study .venue:is(:hover,:focus-visible) span {transform:translate(2px,-2px)}
-}
+.study.opinion .hero .venue {background:#733044}
 .study .mast-copy .publication-links {margin-bottom:0}
 .study .stat-strip {margin-top:0}
 .study .stat-strip strong,.study .section-label,.study .meter b {color:var(--secondary)}

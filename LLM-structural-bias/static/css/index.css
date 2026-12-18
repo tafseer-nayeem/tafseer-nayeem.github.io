@@ -160,3 +160,82 @@ main { padding-top: 1rem; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* Structural bias study. The base styles above are shared with LexCore. */
+.english .stat-strip {grid-template-columns:repeat(6,1fr);max-width:995px}
+.english .stat-strip li {display:flex;padding:4px 6px;text-align:center;align-items:center;gap:3px}
+.english .section-body {min-width:0}
+.english .section-label {font-size:12px}
+.english summary {cursor:pointer;color:var(--accent);font-weight:650}
+.english details[open] summary {margin-bottom:16px}
+.english .stages {display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0}
+.stages a {padding:12px 0;color:#34445a;font-size:14px;text-decoration:none;border-top:3px solid var(--accent)}
+.stages a:hover {border-color:var(--secondary);color:var(--secondary)}
+.stages b,.lineage b {display:block;font-size:16px;color:var(--accent);margin-bottom:4px}
+.stages a:nth-child(2),.stages a:nth-child(2) b {border-color:#0a6a6b;color:#0a6a6b}
+.stages a:last-child,.stages a:last-child b {border-color:var(--secondary);color:var(--secondary)}
+.dimensions {display:grid;grid-template-columns:150px 1fr;gap:12px 20px;font-size:15px}
+.dimensions dt {font-weight:700;color:var(--accent)}
+.dimensions dd {margin:0}
+.english .loss {margin:22px 0 0;font-size:14px;font-variant-numeric:tabular-nums}
+.loss figcaption {flex-wrap:wrap;margin-bottom:10px}
+.loss>div {display:grid;grid-template-columns:88px 54px 96px 1fr;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.loss span:nth-child(2) {color:var(--accent)}
+.loss span:nth-child(3) {color:var(--secondary)}
+.loss-head {font-weight:650}
+.loss i {position:relative;height:2px;margin:0 8px;background:linear-gradient(to right,transparent var(--start),#7790a7 var(--start) var(--end),transparent var(--end))}
+.loss i:before,.loss i:after {content:"";position:absolute;top:-4px;border-radius:50%;width:10px;height:10px;left:var(--start);background:var(--accent)}
+.loss i:after {left:var(--end);background:var(--secondary)}
+#regional-chart {margin:24px 0}
+#regional-chart .controls {display:flex;flex-wrap:wrap;gap:12px}
+.controls label {flex:1 1 auto;font-size:13px;font-weight:bold;color:var(--accent)}
+.controls select {display:block;width:100%;margin-top:5px;padding:9px 6px;font:500 14px system-ui;border:1px solid #aebccc;border-radius:5px;background:white;color:var(--accent);cursor:pointer}
+#regional-chart ul {list-style:none;margin:12px 0;padding:0;font:14px system-ui;font-variant-numeric:tabular-nums}
+#regional-chart li {display:grid;grid-template-columns:22px 177px 1fr 60px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+#regional-chart li:hover {background:var(--wash)}
+#regional-chart li>img {width:22px;box-shadow:0 0 0 1px #0001}
+#regional-chart li span {display:flex;align-items:center;gap:8px}
+#regional-chart span img {width:20px;height:20px;object-fit:contain}
+#regional-chart li div {background:#e6ebf1}
+#regional-chart li i {display:block;height:12px;background:var(--accent)}
+#regional-chart li:hover i {background:var(--secondary)}
+#regional-chart li b {text-align:right}
+#regional-chart small {color:var(--muted)}
+@media(prefers-reduced-motion:no-preference){#regional-chart i {transition:width .25s}}
+.lineage {list-style:none;padding:0 0 0 18px;margin:26px 0 0;counter-reset:step}
+.lineage li {position:relative;counter-increment:step;padding:0 0 24px 34px;font-size:15px;border-left:2px solid #afbdce}
+.lineage li:last-child {border-color:transparent;padding-bottom:0}
+.lineage li:before {content:counter(step);position:absolute;left:-18px;width:34px;text-align:center;background:var(--accent);color:white;border-radius:50%;font:bold 15px/34px system-ui}
+.lineage li:nth-child(3):before,.lineage li:nth-child(4):before {background:#0a6a6b}
+.lineage li:last-child:before {background:var(--secondary)}
+.impact {display:grid;grid-template-columns:1fr 1fr;gap:20px 26px;margin:28px 0 36px}
+.impact article {padding:16px 0 0 34px;border-top:1px solid var(--line)}
+.impact img {float:left;margin-left:-34px}
+.impact h3 {font-size:17px;color:var(--accent);line-height:1.35;margin:0 0 6px}
+.impact p {font-size:15px;color:#435160;margin:0}
+@media(max-width:960px){
+ .english .site-nav {flex-direction:column;gap:2px}
+ .english .nav-links {flex-wrap:wrap;justify-content:center}
+ .english .content-section {grid-template-columns:minmax(0,1fr);gap:8px}
+ .english .section-body {max-width:none}
+}
+@media(max-width:760px){
+ .english .stat-strip {grid-template-columns:repeat(3,1fr)}
+ .english .stat-strip li {justify-content:flex-start}
+ .english .stat-strip li:not(:nth-child(3n+1)) {border-left:1px solid var(--line)}
+ .english .impact,.english .stages,.english .dimensions {grid-template-columns:1fr;gap:4px}
+ .impact article,.dimensions dd {margin-bottom:12px}
+ .loss>div {font-size:12px;grid-template-columns:68px 38px 76px 1fr;gap:3px}
+ .loss i:before,.loss i:after {width:6px;height:6px;top:-2px}
+ #regional-chart li {grid-template-columns:22px 1fr 58px;gap:7px}
+ #regional-chart li div {grid-column:1/-1;grid-row:2}
+ #regional-chart li i {height:7px}
+ .controls label {flex-basis:100%}
+}
+
+.english .hero h1 em {white-space:nowrap}
+.english .skip-link:focus {z-index:11}
+@media(max-width:520px){
+ .english .hero h1 em {display:block}
+ .english .hero h1 {font-size:28px}
+}

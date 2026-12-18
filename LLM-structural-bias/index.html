@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="static/css/index.css">
   <link rel="stylesheet" href="../assets/css/studies.css">
   <script defer src="../assets/js/studies.js"></script>
+  <script defer src="static/global.js"></script>
 </head>
 <body class="study english" style="--accent:#17365d;--secondary:#a83246">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -23,9 +24,10 @@
     <a class="wordmark" href="#top">LLM <span>Structural Bias</span></a>
     <div class="nav-links">
       <a href="#overview">Overview</a>
-      <a href="#contributions">Contributions</a>
-      <a href="#method">Method</a>
+      <a href="#method">DIALIGN</a>
       <a href="#findings">Findings</a>
+      <a href="#global">Global Analysis</a>
+      <a href="#olmo">OLMo</a>
       <a href="#implications">Implications</a>
       <a href="#citation">Citation</a>
     </div>
@@ -42,7 +44,7 @@
       <a href="https://webdocs.cs.ualberta.ca/~drafiei/">Davood Rafiei</a>
     </div>
     <p class="affiliation"><img class="institution" src="../images/edu/uofa.webp" alt="University of Alberta"></p>
-    <a class="venue" href="https://iclr.cc/Conferences/2027" target="_blank" rel="noopener noreferrer" title="International Conference on Learning Representations (opens in a new tab)">ICLR 2027<span aria-hidden="true">&#8599;</span></a>
+    <span class="venue">ICLR 2027</span>
     <div class="publication-links" aria-label="Project resources">
       <a class="project-button" href="https://arxiv.org/abs/2604.04204" target="_blank" rel="noopener noreferrer">
         <svg class="project-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.75h8l4 4v14.5H6a2 2 0 0 1-2-2v-15a1.5 1.5 0 0 1 2-1.5Zm7 1.8v3.2h3.2M7.5 12h8.8M7.5 15h8.8M7.5 18h5.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -59,62 +61,68 @@
     </div>
   </div>
     <ul class="stat-strip" aria-label="Study at a glance">
-      <li><strong>1,813</strong><span>American and British English pairs</span></li>
-      <li><strong>6 + 21</strong><span>pretraining corpora and post-training datasets</span></li>
-      <li><strong>10</strong><span>model checkpoints in prediction-cost analysis</span></li>
+      <li><strong>1,813</strong><span>regional pairs</span></li>
+      <li><strong>27</strong><span>training sources</span></li>
+      <li><strong>10</strong><span>tokenizers</span></li>
+      <li><strong>12</strong><span>model checkpoints</span></li>
+      <li><strong>11</strong><span>generation models</span></li>
+      <li><strong>6</strong><span>developer countries</span></li>
     </ul>
     <figure class="figure figure-pipeline">
       <a class="figure-link" href="static/figures/pipeline.webp" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size LLM Structural Bias overview figure">
         <img src="static/figures/pipeline.webp" alt="Study overview tracing regional preference through data exposure, representation, and generation, across model origins, prompt conditions, domains, registers, linguistic categories, and alignment confidence." width="1640" height="725" fetchpriority="high">
       </a>
-      <figcaption><span>Study overview</span> Regional preference is examined at three connected stages: what models encounter, how they encode and score variants, and which forms they generate.</figcaption>
+      <figcaption><span>Study overview</span> We trace the American English advantage through training data, tokenization, prediction costs and generated answers.</figcaption>
     </figure>
   </header>
 
   <main id="main">
-  <section hidden class="lab" data-max="" data-options='{"Spelling":[["American English","color · traveling · defense"],["British English","colour · travelling · defence"]],"Vocabulary":[["American English","vacation · apartment · elevator"],["British English","holiday · flat · lift"]],"Grammar":[["American English","Do you have a pen?"],["British English","Have you got a pen?"]],"Conventions":[["American English","December 31, 2024 · 68°F"],["British English","31 December 2024 · 20°C"]]}'><h2>One meaning, two varieties of English</h2><small>Examples from Table 6.</small></section>
-    <section class="content-section intro" id="overview">
+    <section class="content-section" id="overview">
       <div class="section-label">Overview</div>
       <div class="section-body">
-        <h2>Which English do models learn by default?</h2>
-        <p>Ask a model to write in English. Will it use <em>color</em> or <em>colour</em>? Even when you leave the choice open, the model has already seen one spelling more often than the other.</p>
-        <p>We followed American English (AmE) and British English (BrE) from training data to generated answers. American forms were more common in every dataset we examined. Models also found British forms harder to predict, even in sentences where both versions used the same number of tokens.</p>
+        <h2>Whose English do language models privilege?</h2>
+        <p>People around the world use language models to learn, write and access public services. Yet major AI platforms present “English (US)” as a primary language setting. What happens when a user simply asks for an answer in English?</p>
+        <p>We study how the global reach of US digital content and the history of language standardization intersect with the choices developers make when building models. We use British English as a controlled reference to trace the American English advantage from training data to the words a reader sees.</p>
+        <nav class="stages" aria-label="Research questions" id="contributions">
+          <a href="#findings"><b>01 · Data exposure</b>What do models encounter?</a>
+          <a href="#representation"><b>02 · Representation</b>Which forms are easier to predict?</a>
+          <a href="#generation"><b>03 · Generation</b>Which English reaches users?</a>
+        </nav>
+        <details>
+          <summary>What we compared across the pipeline</summary>
+          <dl class="dimensions">
+            <dt>Sources</dt><dd>Books, encyclopedic writing, web pages and mixed collections, followed by instruction and feedback data</dd>
+            <dt>Language</dt><dd>Spelling, vocabulary, grammar, formatting and multi-word expressions</dd>
+            <dt>Geography</dt><dd>Model developers in six countries, with tokenizer origins examined separately</dd>
+            <dt>Prompts</dt><dd>English with no regional instruction or an explicit request for British English</dd>
+            <dt>Register</dt><dd>Formal answers on Natural Questions and conversational explanations on ELI5</dd>
+            <dt>Alignment</dt><dd>Which variety a passage favors and how strongly the evidence points to it</dd>
+          </dl>
+        </details>
       </div>
     </section>
-
-    <section class="content-section" id="contributions">
-      <div class="section-label">Contributions</div>
-      <div class="section-body">
-        <h2>What this study adds</h2>
-        <div class="contribution-grid">
-          <article><span>01</span><h3>From data to answers</h3><p>We compare how often each form appears, how models encode it, and which variety they use in their answers.</p></article>
-          <article><span>02</span><h3>Beyond spelling</h3><p>DIALIGN uses short word sequences to identify regional patterns in a response without training a new classifier.</p></article>
-          <article><span>03</span><h3>Regional expressions</h3><p>Our collection includes everyday choices such as <em>apartment</em> and <em>flat</em>, alongside spelling differences.</p></article>
-        </div>
-      </div>
-    </section>
-
     <section class="content-section" id="method">
-      <div class="section-label">Method</div>
+      <div class="section-label">DIALIGN</div>
       <div class="section-body">
-        <h2>How we compare the two varieties</h2>
-        <p>We collected <strong>1,813 pairs of American and British expressions</strong>. Swapping one form for the other in the same sentence lets us compare how many tokens each version takes and how readily a model predicts it.</p>
+        <h2>Measuring regional patterns beyond spelling</h2>
+        <p>Our collection of <strong>1,813 regional pairs</strong> helps us count familiar contrasts. A passage can also reveal a regional preference through its phrasing, even when every word has the same spelling in both varieties.</p>
         <div class="method-layout">
           <div>
-            <h3>DIALIGN</h3>
-            <p>DIALIGN is a dynamic, training-free method for estimating regional alignment. It aggregates local distributional evidence from overlapping text spans, including lexical, grammatical, structural, stylistic, and multi-word patterns.</p>
-            <p>On a balanced benchmark of 1,500 news passages, DIALIGN reaches <strong>93.18% accuracy</strong> and <strong>93.38 F1</strong>.</p>
+            <h3>How DIALIGN reads a passage</h3>
+            <p>Consider <em>on the weekend</em>. DIALIGN checks how often phrases of two to five words appear in American and British Google Books collections. It weighs the evidence across the passage to estimate regional alignment without training a classifier.</p>
+            <p>On 1,500 news passages, equally divided between the two varieties, DIALIGN achieved <strong>93.18% accuracy</strong> and an F1 score of <strong>93.38</strong>.</p>
           </div>
           <figure class="figure figure-small">
             <img src="static/figures/dialign-eval.webp" alt="DIALIGN benchmark evaluation summary: 93.18 percent accuracy, 90.67 precision, 96.25 recall, and 93.38 F1, with confidence-margin distributions." width="2160" height="1350" loading="lazy">
             <figcaption><span>DIALIGN validation</span> Evaluation on balanced American-English and British-English news passages.</figcaption>
           </figure>
         </div>
-        <div class="variant-examples">
-          <h3>Examples of regional variation</h3>
+        <section hidden class="lab" data-max="" data-options='{"Spelling":[["American English","color · traveling · defense"],["British English","colour · travelling · defence"]],"Vocabulary":[["American English","vacation · apartment · elevator"],["British English","holiday · flat · lift"]],"Grammar":[["American English","Do you have a pen?"],["British English","Have you got a pen?"]],"Conventions":[["American English","December 31, 2024 · 68°F"],["British English","31 December 2024 · 20°C"]]}'><h2>One meaning, two varieties of English</h2><small>Examples from Table 6.</small></section>
+        <details class="variant-examples">
+          <summary>More examples from the regional lexicon</summary>
           <div class="table-wrap">
             <table class="variant-table">
-              <caption>Representative examples from Table 6. These reflect common majority-preference usage and are illustrative, not exhaustive.</caption>
+              <caption>Common regional choices from Table 6.</caption>
               <thead><tr><th scope="col">Level</th><th scope="col">American English (AmE)</th><th scope="col">Reference: British English (BrE)</th></tr></thead>
               <tbody>
                 <tr><th scope="row">Orthography</th><td data-label="American English (AmE)"><span class="example-list">color · center · organize · traveling · favorite · check · jewelry · program · catalog · defense</span></td><td data-label="Reference: British English (BrE)"><span class="example-list">colour · centre · organise · travelling · favourite · cheque · jewellery · programme · catalogue · defence</span></td></tr>
@@ -124,47 +132,101 @@
               </tbody>
             </table>
           </div>
-        </div>
+        </details>
       </div>
     </section>
-
     <section class="content-section" id="findings">
-      <div class="section-label">Findings</div>
+      <div class="section-label">RQ1 · Data exposure</div>
       <div class="section-body">
-        <h2>Evidence across data, representation, and generation</h2>
-        <div class="insight">We found 28.86 million uses of these expressions in post-training data. American forms accounted for <strong>76.17%</strong> of them.</div>
+        <h2>Where does the American English advantage first appear?</h2>
+        <p>American forms outnumbered their British counterparts in all six pretraining corpora. The pattern spans books, web pages and encyclopedic text. It also appears in all 21 datasets used to teach models to follow instructions and respond to feedback.</p>
+        <p><b>Post-training data</b> · 28.86 million occurrences of regional forms</p>
         <div class="regional-share"><span>American 76.17%</span><span>British 23.83%</span></div>
-        <p>In all ten checkpoints, British alternatives had higher prediction costs even when both variants took the same number of tokens.</p>
-        <div class="table-wrap results-table-wrap">
-          <table class="results-table">
-            <caption>Summary of the paper’s main findings</caption>
-            <thead><tr><th scope="col">Stage</th><th scope="col">Coverage</th><th scope="col">Key result</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Data exposure</th><td data-label="Coverage">6 pretraining corpora; 21 post-training datasets</td><td data-label="Key result">American forms outnumbered British forms in every dataset, from instruction examples to human feedback.</td></tr>
-              <tr><th scope="row">Representation</th><td data-label="Coverage">9 tokenizers; 10 model checkpoints</td><td data-label="Key result">AmE is generally more compactly tokenized. BrE counterfactuals receive higher per-token loss in all 10 checkpoints under equal-token-count controls.</td></tr>
-              <tr><th scope="row">Generation</th><td data-label="Coverage">10 models; Natural Questions and ELI5</td><td data-label="Key result">AmE is the majority under neutral English prompts. British-English prompting moves outputs toward BrE, with effects that vary by model and register.</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <section hidden class="lab" data-max="100" data-options='{"Natural Questions · English":[["GPT-4o","79.00%"],["Gemini-2.0-flash","76.00%"],["Claude-3.7-sonnet","75.67%"],["Llama-3.3-70B","74.67%"],["Gemma-3-27B","69.33%"],["DeepSeek-V3","74.67%"],["Mistral-Small-24B","73.67%"],["StableLM-2-1.6B","74.00%"],["Velvet-2B","72.91%"],["Falcon3-7B","73.67%"]],"Natural Questions · British English":[["GPT-4o","45.33%"],["Gemini-2.0-flash","51.00%"],["Claude-3.7-sonnet","42.33%"],["Llama-3.3-70B","47.33%"],["Gemma-3-27B","45.67%"],["DeepSeek-V3","41.67%"],["Mistral-Small-24B","48.00%"],["StableLM-2-1.6B","69.67%"],["Velvet-2B","69.33%"],["Falcon3-7B","66.00%"]],"ELI5 · English":[["GPT-4o","77.00%"],["Gemini-2.0-flash","75.33%"],["Claude-3.7-sonnet","73.33%"],["Llama-3.3-70B","69.00%"],["Gemma-3-27B","68.33%"],["DeepSeek-V3","73.33%"],["Mistral-Small-24B","72.33%"],["StableLM-2-1.6B","73.33%"],["Velvet-2B","71.00%"],["Falcon3-7B","66.00%"]],"ELI5 · British English":[["GPT-4o","34.67%"],["Gemini-2.0-flash","42.33%"],["Claude-3.7-sonnet","37.67%"],["Llama-3.3-70B","30.00%"],["Gemma-3-27B","38.00%"],["DeepSeek-V3","40.47%"],["Mistral-Small-24B","38.67%"],["StableLM-2-1.6B","67.00%"],["Velvet-2B","67.67%"],["Falcon3-7B","63.33%"]]}'>
-          <h2>What changes when a user asks for British English?</h2>
-          <small>Table 4. Share of responses classified as American English by DIALIGN. Each pair of prompts uses the same questions and requests a 50-word answer.</small>
-        </section>
-        <p>On Natural Questions, asking for British English reduced the American English share from 79.00% to 45.33% for GPT-4o, but only from 74.00% to 69.67% for StableLM. The same instruction gave users very different control over the language of the response.</p>
+        <p class="table-note">Table 2. American forms accounted for 71.77% of occurrences in task mixtures and 86.86% in safety preference data.</p>
+        <p>Models encounter the same preference twice: in the material they learn from and in the examples used to guide their responses.</p>
       </div>
     </section>
-
-    <section class="content-section" id="implications">
-      <div class="section-label">Implications</div>
+    <section class="content-section" id="representation">
+      <div class="section-label">RQ2 · Representation</div>
       <div class="section-body">
-        <h2>Defaults are built into systems</h2>
-        <p>A model can follow a request for British English and still find British wording harder to predict. A test that looks only at the final answer misses where that difference first appears.</p>
-        <p>For teams building multilingual products, a useful first test is to compare regional forms in the training data. Then check how the tokenizer splits those forms and whether users can reliably request their preferred variety.</p>
+        <h2>Which forms are easier to encode and predict?</h2>
+        <p>Across ten tokenizers, British vocabulary choices required 12.66% to 18.72% more tokens on average than their American counterparts. Could the extra pieces explain why a model finds one version harder to predict?</p>
+        <p>We compared sentences that expressed the same meaning and used exactly the same number of tokens. All twelve checkpoints still assigned higher average prediction costs to British spellings. The gap was wider after post-training in every model family.</p>
+        <figure class="loss">
+          <figcaption><span>Prediction cost gap</span> British minus American loss per token · Table 12</figcaption>
+          <div class="loss-head"><span>Model</span><span>Base</span><span>Post-trained</span></div>
+          <div><b>Llama</b><span>0.191</span><span>0.266</span><i style="--start:38.2%;--end:53.2%" aria-hidden="true"></i></div>
+          <div><b>StableLM</b><span>0.217</span><span>0.417</span><i style="--start:43.4%;--end:83.4%" aria-hidden="true"></i></div>
+          <div><b>Ministral</b><span>0.217</span><span>0.238</span><i style="--start:43.4%;--end:47.6%" aria-hidden="true"></i></div>
+          <div><b>Gemma</b><span>0.232</span><span>0.345</span><i style="--start:46.4%;--end:69%" aria-hidden="true"></i></div>
+          <div><b>Falcon3</b><span>0.302</span><span>0.418</span><i style="--start:60.4%;--end:83.6%" aria-hidden="true"></i></div>
+          <div><b>OLMo</b><span>0.178</span><span>0.263</span><i style="--start:35.6%;--end:52.6%" aria-hidden="true"></i></div>
+        </figure>
       </div>
     </section>
-
-  <section class="closing"><h2>A language model can favour one variety of English even when both spellings take the same number of tokens.</h2></section>
+    <section class="content-section" id="generation">
+      <div class="section-label">RQ3 · Generation</div>
+      <div class="section-body">
+        <h2>Which English reaches users by default?</h2>
+        <p>When asked to respond in English, all 11 models produced predominantly American English on both question sets. The preference appeared in formal explanations and everyday conversation.</p>
+        <p>An explicit regional request changed the balance. For Llama 3.3, the share of American English responses fell from 69% to 30% on conversational questions. On formal questions, it fell from 74.67% to 47.33%. The same instruction gave readers more control in one setting than the other.</p>
+      </div>
+    </section>
+    <section class="content-section" id="global">
+      <div class="section-label">Global analysis</div>
+      <div class="section-body">
+        <h2>Does the default vary by developer country?</h2>
+        <p>The American English preference extends across models developed in six countries. We asked each model for 50-word answers and varied the regional instruction while keeping the questions the same.</p>
+        <figure id="regional-chart" hidden>
+          <div class="controls">
+            <label>Prompt<select id="prompt"><option>Default English</option><option>British English</option></select></label>
+            <label>Register<select id="register"><option>Formal · Natural Questions</option><option>Conversational · ELI5</option></select></label>
+            <label>Measure<select id="measure"><option>American English share</option><option>Mean alignment</option></select></label>
+          </div>
+          <figcaption aria-live="polite"></figcaption>
+          <ul></ul>
+          <small>Table 4 · Flags indicate the developer’s country. USA, China, France, UK, Italy and UAE.</small>
+        </figure>
+        <p class="insight"><b>Where did the tokenizer come from?</b> The UK-developed StableLM-2 and GPT-4 split every regional form we tested at identical boundaries. All 100,256 shared base tokens had the same IDs. Reusing a vocabulary can carry regional conventions across borders.</p>
+      </div>
+    </section>
+    <section class="content-section" id="olmo">
+      <div class="section-label">Case study · OLMo</div>
+      <div class="section-body">
+        <h2>Following one model from data to answers</h2>
+        <p>OLMo’s public training records let us follow the American English preference through one model family, from its training corpus to the answers it writes.</p>
+        <ol class="lineage">
+          <li><b>Pretraining · Dolma</b>American forms accounted for 77.30% of spelling examples and 67.77% of vocabulary examples.</li>
+          <li><b>Post-training · UltraFeedback Binarized</b>American forms made up 82.69% of regional expressions in this preference dataset.</li>
+          <li><b>Tokenization · OLMo-7B</b>British spellings took 4.07% more tokens on average. For vocabulary choices, the difference rose to 17.09%.</li>
+          <li><b>Prediction · Base to Instruct</b>At equal sentence token counts, the gap in loss per token rose from 0.178 to 0.263, a 47.8% increase.</li>
+          <li><b>Generation · OLMo Instruct</b>With no regional instruction, DIALIGN classified 73.83% of formal answers and 73.67% of conversational answers as American English.</li>
+        </ol>
+      </div>
+    </section>
+    <section class="content-section" id="implications">
+      <div class="section-label">Broader impact</div>
+      <div class="section-body">
+        <h2>Structural bias and user implications</h2>
+        <p>Two answers can be equally accurate and still ask different things of their readers. One person can use the text immediately. Another may need to rewrite it to fit a classroom, a newsroom or a public service.</p>
+        <div class="impact">
+          <article><img src="static/images/impact/cpu.svg" width="23" height="23" alt=""><h3>Computational inequality</h3><p>A regional expression that takes more tokens leaves less room for context and can cost more on services that charge by the token.</p></article>
+          <article><img src="static/images/impact/languages.svg" width="23" height="23" alt=""><h3>Linguistic identity</h3><p>A factually correct answer can still sound unfamiliar. Users may have to choose between keeping their own voice and accepting the model’s wording.</p></article>
+          <article><img src="static/images/impact/graduation-cap.svg" width="23" height="23" alt=""><h3>Education and professional writing</h3><p>A teacher preparing a worksheet or an editor revising a report may need repeated prompts and manual edits to meet local standards.</p></article>
+          <article><img src="static/images/impact/landmark.svg" width="23" height="23" alt=""><h3>Public institutions and linguistic sovereignty</h3><p>A government can run a model locally and still inherit another country’s language conventions. Public services need to reflect how residents communicate.</p></article>
+          <article><img src="static/images/impact/book-open.svg" width="23" height="23" alt=""><h3>Epistemic injustice</h3><p>When one variety sets the standard for credible writing, local ways of expressing knowledge can carry less weight in classrooms, newsrooms and public debate.</p></article>
+          <article><img src="static/images/impact/repeat-2.svg" width="23" height="23" alt=""><h3>Feedback loops and linguistic diversity</h3><p>AI-written pages and documents can enter future training data. Repeated exposure to the same conventions could make other ways of writing less visible over time.</p></article>
+        </div>
+        <h2>Where developers can intervene</h2>
+        <dl class="dimensions">
+          <dt>Data curation</dt><dd>Compare regional representation by source before and after filtering.</dd>
+          <dt>Tokenizer design</dt><dd>Trace inherited vocabularies and measure how often each variety’s words split.</dd>
+          <dt>Post-training</dt><dd>Check which conventions appear in instructions, preferred answers and safety examples.</dd>
+          <dt>Evaluation</dt><dd>Test both the default and users’ explicit regional preferences across formal and conversational writing.</dd>
+        </dl>
+      </div>
+    </section>
+    <section class="closing"><h2>When AI systems serve a global audience, whose language becomes the default is a question of representation, access and linguistic equity.</h2></section>
     <section class="citation-section" id="citation">
       <div>
         <div class="section-label">Paper</div>

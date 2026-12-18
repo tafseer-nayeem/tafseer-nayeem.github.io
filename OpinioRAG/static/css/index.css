@@ -80,14 +80,7 @@ section[id] { scroll-margin-top: 4.5rem; }
     font-weight: bolder;
 }
 
-.publication-authors {
-}
-
-.publication-authors a {
-   color: hsl(204, 86%, 53%) !important;
-}
-
-.publication-authors a:hover {
+.publication-authors .author-block a:hover {
     text-decoration: underline;
 }
 
