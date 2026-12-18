@@ -179,7 +179,7 @@ main { padding-top: 1rem; }
 .dimensions dd {margin:0}
 .english .loss {margin:22px 0 0;font-size:14px;font-variant-numeric:tabular-nums}
 .loss figcaption {flex-wrap:wrap;margin-bottom:10px}
-.loss>div {display:grid;grid-template-columns:88px 54px 96px 1fr;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.loss>div {display:grid;grid-template-columns:114px 54px 96px 1fr;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
 .loss span:nth-child(2) {color:var(--accent)}
 .loss span:nth-child(3) {color:var(--secondary)}
 .loss-head {font-weight:650}
@@ -195,7 +195,10 @@ main { padding-top: 1rem; }
 #regional-chart li:hover {background:var(--wash)}
 #regional-chart li>img {width:22px;box-shadow:0 0 0 1px #0001}
 #regional-chart li span {display:flex;align-items:center;gap:8px}
-#regional-chart span img {width:20px;height:20px;object-fit:contain}
+.model-ref {white-space:nowrap;font-weight:600}
+.model-mark {margin-right:6px;vertical-align:middle}
+.model-ref .model-mark {width:1em;height:1em;vertical-align:-.14em}
+#regional-chart span img,.model-mark {width:20px;height:20px;object-fit:contain}
 #regional-chart li div {background:#e6ebf1}
 #regional-chart li i {display:block;height:12px;background:var(--accent)}
 #regional-chart li:hover i {background:var(--secondary)}
@@ -225,7 +228,8 @@ main { padding-top: 1rem; }
  .english .stat-strip li:not(:nth-child(3n+1)) {border-left:1px solid var(--line)}
  .english .impact,.english .stages,.english .dimensions {grid-template-columns:1fr;gap:4px}
  .impact article,.dimensions dd {margin-bottom:12px}
- .loss>div {font-size:12px;grid-template-columns:68px 38px 76px 1fr;gap:3px}
+ .loss>div {font-size:12px;grid-template-columns:91px 38px 76px 1fr;gap:3px}
+ .loss .model-mark {width:16px;height:16px;margin-right:4px}
  .loss i:before,.loss i:after {width:6px;height:6px;top:-2px}
  #regional-chart li {grid-template-columns:22px 1fr 58px;gap:7px}
  #regional-chart li div {grid-column:1/-1;grid-row:2}

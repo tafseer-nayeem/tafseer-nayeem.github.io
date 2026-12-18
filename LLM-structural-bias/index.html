@@ -155,12 +155,12 @@
         <figure class="loss">
           <figcaption><span>Prediction cost gap</span> British minus American loss per token · Table 12</figcaption>
           <div class="loss-head"><span>Model</span><span>Base</span><span>Post-trained</span></div>
-          <div><b>Llama</b><span>0.191</span><span>0.266</span><i style="--start:38.2%;--end:53.2%" aria-hidden="true"></i></div>
-          <div><b>StableLM</b><span>0.217</span><span>0.417</span><i style="--start:43.4%;--end:83.4%" aria-hidden="true"></i></div>
-          <div><b>Ministral</b><span>0.217</span><span>0.238</span><i style="--start:43.4%;--end:47.6%" aria-hidden="true"></i></div>
-          <div><b>Gemma</b><span>0.232</span><span>0.345</span><i style="--start:46.4%;--end:69%" aria-hidden="true"></i></div>
-          <div><b>Falcon3</b><span>0.302</span><span>0.418</span><i style="--start:60.4%;--end:83.6%" aria-hidden="true"></i></div>
-          <div><b>OLMo</b><span>0.178</span><span>0.263</span><i style="--start:35.6%;--end:52.6%" aria-hidden="true"></i></div>
+          <div><b><img class="model-mark" src="../CineSubBench/static/images/models/meta-color.svg" alt="">Llama</b><span>0.191</span><span>0.266</span><i style="--start:38.2%;--end:53.2%" aria-hidden="true"></i></div>
+          <div><b><img class="model-mark" src="static/images/models/Stability-AI.png" alt="">StableLM</b><span>0.217</span><span>0.417</span><i style="--start:43.4%;--end:83.4%" aria-hidden="true"></i></div>
+          <div><b><img class="model-mark" src="../CineSubBench/static/images/models/mistral-color.svg" alt="">Ministral</b><span>0.217</span><span>0.238</span><i style="--start:43.4%;--end:47.6%" aria-hidden="true"></i></div>
+          <div><b><img class="model-mark" src="static/images/models/gemma.svg" alt="">Gemma</b><span>0.232</span><span>0.345</span><i style="--start:46.4%;--end:69%" aria-hidden="true"></i></div>
+          <div><b><img class="model-mark" src="static/images/models/tii.jpeg" alt="">Falcon3</b><span>0.302</span><span>0.418</span><i style="--start:60.4%;--end:83.6%" aria-hidden="true"></i></div>
+          <div><b><img class="model-mark" src="static/images/models/allenai.png" alt="">OLMo</b><span>0.178</span><span>0.263</span><i style="--start:35.6%;--end:52.6%" aria-hidden="true"></i></div>
         </figure>
       </div>
     </section>
@@ -169,7 +169,7 @@
       <div class="section-body">
         <h2>Which English reaches users by default?</h2>
         <p>When asked to respond in English, all 11 models produced predominantly American English on both question sets. The preference appeared in formal explanations and everyday conversation.</p>
-        <p>An explicit regional request changed the balance. For Llama 3.3, the share of American English responses fell from 69% to 30% on conversational questions. On formal questions, it fell from 74.67% to 47.33%. The same instruction gave readers more control in one setting than the other.</p>
+        <p>An explicit regional request changed the balance. For <span class="model-ref"><img class="model-mark" src="../CineSubBench/static/images/models/meta-color.svg" alt="">Llama 3.3</span>, the share of American English responses fell from 69% to 30% on conversational questions. On formal questions, it fell from 74.67% to 47.33%. The same instruction gave readers more control in one setting than the other.</p>
       </div>
     </section>
     <section class="content-section" id="global">
@@ -187,11 +187,11 @@
           <ul></ul>
           <small>Table 4 · Flags indicate the developer’s country. USA, China, France, UK, Italy and UAE.</small>
         </figure>
-        <p class="insight"><b>Where did the tokenizer come from?</b> The UK-developed StableLM-2 and GPT-4 split every regional form we tested at identical boundaries. All 100,256 shared base tokens had the same IDs. Reusing a vocabulary can carry regional conventions across borders.</p>
+        <p class="insight"><b>Where did the tokenizer come from?</b> The UK-developed <span class="model-ref"><img class="model-mark" src="static/images/models/Stability-AI.png" alt="">StableLM-2</span> and <span class="model-ref"><img class="model-mark" src="../CineSubBench/static/images/models/openai.png" alt="">GPT-4</span> split every regional form we tested at identical boundaries. All 100,256 shared base tokens had the same IDs. Reusing a vocabulary can carry regional conventions across borders.</p>
       </div>
     </section>
     <section class="content-section" id="olmo">
-      <div class="section-label">Case study · OLMo</div>
+      <div class="section-label">Case study · <img class="model-mark" src="static/images/models/allenai.png" alt="">OLMo</div>
       <div class="section-body">
         <h2>Following one model from data to answers</h2>
         <p>OLMo’s public training records let us follow the American English preference through one model family, from its training corpus to the answers it writes.</p>
@@ -226,7 +226,6 @@
         </dl>
       </div>
     </section>
-    <section class="closing"><h2>When AI systems serve a global audience, whose language becomes the default is a question of representation, access and linguistic equity.</h2></section>
     <section class="citation-section" id="citation">
       <div>
         <div class="section-label">Paper</div>

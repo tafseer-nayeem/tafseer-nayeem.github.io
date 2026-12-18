@@ -15,7 +15,7 @@ html {scroll-padding-top:calc(var(--nav-height, 76px) + 8px)}
 .study .figure-link img {width:100%;height:auto}
 .study .hero h1 {text-wrap:balance}
 
-.study .hero h1,.study .section-body h2,.study .section h2,.study .closing h2 {font-family:Georgia,serif;letter-spacing:0;line-height:1.12;color:#192333}
+.study .hero h1,.study .section-body h2,.study .section h2 {font-family:Georgia,serif;letter-spacing:0;line-height:1.12;color:#192333}
 .study .hero h1 {font-size:46px;max-width:810px}
 .study .hero .subtitle {font-size:20px;line-height:1.35;color:var(--accent)}
 
@@ -41,8 +41,6 @@ html {scroll-padding-top:calc(var(--nav-height, 76px) + 8px)}
 .comparison div {padding:16px;background:var(--wash);font-size:18px}
 .comparison div+div {background:white}
 .comparison b {display:block;color:var(--accent);font-size:13px;margin-bottom:4px}
-.study .closing {margin:32px auto 0;padding:32px 22px;text-align:center;background:var(--accent);color:white}
-.study .closing h2 {color:inherit;font-size:26px;max-width:780px;margin:auto}
 .study .references {max-width:850px;margin:38px auto;padding:0 20px}
 .study .references pre,.study #BibTeX pre {white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:var(--wash);color:#263449;padding:16px}
 .study .copy-ref {display:block;margin:10px 0}
