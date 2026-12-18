@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Back to the Roots? Rethinking Multilingual LLMs through Foundational Learner Vocabulary | ICLR 2027</title>
+  <meta name="description" content="Explore LexCore across 105 languages and LIFT, a method for extending multilingual tokenizers with foundational learner words.">
+  <link rel="icon" href="../images/site-logo.png">
+  <link rel="stylesheet" href="../LLM-structural-bias/static/css/index.css">
+  <link rel="stylesheet" href="../assets/css/studies.css">
+  <script defer src="../assets/js/studies.js"></script>
+  <script defer src="retention.js"></script>
+</head>
+<body class="study lex" style="--accent:#302b72;--secondary:#00797f">
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Page sections">
+  <a class="wordmark" href="#top">LexCore <span>+ LIFT</span></a>
+  <div class="nav-links">
+    <a href="#lexicon">LexCore</a><a href="#coverage">Coverage</a><a href="#lift">LIFT</a><a href="#results">Results</a><a href="#citation">Citation</a>
+  </div>
+</nav>
+<header class="hero" id="top">
+  <div class="illustration" aria-hidden="true"></div>
+  <div class="mast-copy">
+  <h1>Back to the <em>Roots?</em></h1>
+  <p class="subtitle">Rethinking Multilingual LLMs through Foundational Learner Vocabulary</p>
+  <div class="authors"><a href="https://tafseer-nayeem.github.io/">Mir Tafseer Nayeem</a> and <a href="https://webdocs.cs.ualberta.ca/~drafiei/">Davood Rafiei</a></div>
+  <p class="affiliation"><img class="institution" src="../images/edu/uofa.webp" alt="University of Alberta"></p>
+  <span class="venue">ICLR 2027</span>
+  <div class="publication-links"><a class="project-button" href="#coverage">Compare tokenizers</a><a class="project-button" href="#results">LIFT results</a></div>
+  </div>
+  <ul class="stat-strip">
+    <li><strong>105</strong><span>languages in LexCore</span></li>
+    <li><strong>53</strong><span>languages in the tokenizer audit</span></li>
+    <li><strong>10</strong><span>tokenizers evaluated</span></li>
+    <li><strong>12</strong><span>downstream languages</span></li>
+    <li><strong>86.2%</strong><span>of the non-English-speaking population covered</span></li>
+  </ul>
+</header>
+<main id="main">
+  <section class="content-section" id="lexicon">
+    <div class="section-label">LexCore</div>
+    <div class="section-body">
+      <h2>Do models keep a learner’s first words intact?</h2>
+      <p>A word can be familiar to a beginner and still take several tokens to write. LexCore pairs foundational vocabulary in 105 languages with English counterparts. It lets us ask which of those words a model can access directly and which it must assemble from pieces.</p>
+      <figure class="figure figure-pipeline">
+        <a class="figure-link" href="../images/publication/lexcore-overview.webp"><img src="../images/publication/lexcore-overview.webp" width="1488" height="788" alt="LexCore study: tokenization, bilingual retrieval, budgeted vocabulary injection and downstream tests"></a>
+        <figcaption><span>Figure 1</span> From studying how tokenizers split words to testing whether adding them back helps.</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="coverage" class="lab">
+    <h2>One vocabulary, uneven coverage</h2>
+    <p>Single-token retention rate (STRR) is the percentage of learner words a tokenizer keeps whole. For Bengali, Gemma-3 retains 28.8% and GPT-4 retains 0.0% at the reported precision. For Japanese, the same tokenizers retain 66% and 8.2%.</p>
+    <p class="insight"><strong>19.62%</strong> Gemma-3 had the highest average retention across 53 languages. Even this tokenizer split four out of five learner words on average.</p>
+    <div id="retention" hidden>
+      <div class="token-row"><strong>Tokenizer</strong><select aria-label="First language"></select><select aria-label="Second language"></select></div>
+      <div aria-live="polite"></div>
+    </div>
+    <small>Table 14 · 53 languages × 10 tokenizers. Each bar spans a scale of 0–100%.</small>
+    <details class="all-scores"><summary>All 53 languages and 10 tokenizers</summary>
+      <div class="heat-scroll" tabindex="0" role="region" aria-label="Single-token retention rates by language and tokenizer"></div>
+    </details>
+  </section>
+  <section class="content-section" id="lift">
+    <div class="section-label">Method</div>
+    <div class="section-body">
+      <h2>Which words should get a new token?</h2>
+      <p>In bilingual retrieval, the correct translation typically ranked lower as the target word split into more pieces. The association was strongest for lower-resource languages. Summing the embeddings of the pieces gave the most consistent results among the composition methods tested.</p>
+      <p><strong>LIFT</strong> extends an existing tokenizer under a fixed budget. Instead of simply saving as many tokens as possible overall, it maximizes the smallest proportional reduction in fragmentation burden across languages.</p>
+      <div class="contribution-grid">
+        <article><span>01</span><h3>Measure</h3><p>Find fragmented learner words and count the extra pieces each language needs.</p></article>
+        <article><span>02</span><h3>Allocate</h3><p>Select a shared vocabulary that gives the least improved language the largest possible relative gain.</p></article>
+        <article><span>03</span><h3>Adapt</h3><p>Initialize new embeddings from their constituent pieces, then continue pretraining and evaluate on 12 languages.</p></article>
+      </div>
+    </div>
+  </section>
+  <section id="results">
+    <section hidden class="lab" data-max="100" data-scales="100,100,50,10" data-options='{"Information parity (%)":[["Original","72.1"],["CPT","74.6"],["CPT + LIFT-3K","75.9"],["CPT + LIFT-5K","75.4"]],"QA (%)":[["Original","46.1"],["CPT","48.1"],["CPT + LIFT-3K","48.9"],["CPT + LIFT-5K","48.6"]],"Translation (chrF)":[["Original","36.3"],["CPT","39.3"],["CPT + LIFT-3K","40.1"],["CPT + LIFT-5K","39.7"]],"Words / second":[["Original","7.70"],["CPT","7.80"],["CPT + LIFT-3K","7.95"],["CPT + LIFT-5K","7.75"]]}'><h2>What changes after continued pretraining?</h2><small>Table 5 · Gemma-3 4B. Adapted variants receive the same 2 billion tokens of continued pretraining (CPT). Higher is better.</small></section>
+    <p>With the same training budget, adding 3,000 tokens improved information parity from <strong>74.6% to 75.9%</strong> over CPT alone. Average translation quality rose from 39.3 to 40.1 chrF. The model decoded fewer tokens per second but produced more words per second.</p>
+    <p>With an additional billion training tokens, LIFT-5K reached 76.3% parity, 49.2% QA accuracy and 40.5 chrF. That run used a larger budget than the comparison above.</p>
+  </section>
+  <section class="closing"><h2>The words people learn first offer a practical starting point for deciding which words a multilingual model should keep whole.</h2></section>
+  <section class="references" id="citation"><h2>Citation</h2>
+    <pre><code>@inproceedings{nayeem2027lexcore,
+  title = {Back to the Roots? Rethinking Multilingual {LLMs} through Foundational Learner Vocabulary},
+  author = {Nayeem, Mir Tafseer and Rafiei, Davood},
+  booktitle = {International Conference on Learning Representations},
+  year = {2027}
+}</code></pre>
+  </section>
+</main>
+<footer class="site-footer"><span>LexCore · University of Alberta</span><a href="#top">Back to top</a></footer>
+</body>
+</html>

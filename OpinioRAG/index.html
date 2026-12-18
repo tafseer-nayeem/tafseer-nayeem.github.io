@@ -13,27 +13,12 @@
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
 
   <link rel="stylesheet" href="./static/css/bulma.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
   <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="./static/css/index.css">
-  <link rel="stylesheet" href="./static/css/leaderboard.css">
-
-  <script type="text/javascript" src="static/js/sort-table.js" defer></script>
-
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script defer src="./static/js/fontawesome.all.min.js"></script>
-  <script src="./static/js/bulma-carousel.min.js"></script>
-  <script src="./static/js/bulma-slider.min.js"></script>
-  <script src="./static/js/explorer-index.js"></script>
-  <script src="./static/js/question_card.js"></script>
-
-  <script src="./static/js/leaderboard_testmini.js"></script>  
-  <script src="./data/results/output_folders.js" defer></script>
-  <script src="./data/results/model_scores.js" defer></script>
-
-  <script src="./visualizer/data/data_public.js" defer></script>
+  <link rel="stylesheet" href="../assets/css/studies.css">
+  <script defer src="../assets/js/studies.js"></script>
 </head>
 
 <script>
@@ -61,7 +46,7 @@
 </script>
 
 
-<body>
+<body class="study opinion" style="--accent:#075766;--secondary:#b64c3c">
 
 <nav class="navbar" role="navigation" aria-label="main navigation">
   <div class="navbar-brand">
@@ -85,7 +70,8 @@
 
 
 <section class="hero">
-  <div class="hero-body">
+  <div class="illustration" aria-hidden="true"></div>
+  <div class="hero-body mast-copy">
     <div class="container is-max-desktop">
       <div class="columns is-centered">
         <div class="column has-text-centered">
@@ -108,8 +94,8 @@
           </div>
 
           <div class="is-size-5 publication-authors">
-            <span class="author-block"><sup style="color:#6fbf73;">1</sup>University of Alberta</span><br>
-            <span class="paper-block" style="font-size: 1.1em;"><b style="color:#f41c1c">COLM 2025</b></span>
+            <span class="author-block"><sup style="color:#6fbf73;">1</sup><img class="institution" src="../images/edu/uofa.webp" alt="University of Alberta"></span><br>
+            <span class="venue">COLM 2025</span>
           </div>
 
           <!-- MY COMMENTS START
@@ -239,6 +225,7 @@
 </section>
 
 
+<div class="container is-max-desktop" style="padding:0 20px"><section hidden class="lab" data-max="" data-options='{"Is it affordable?":[["Evidence","“The shuttle was free”"],["Highlight","Guests report no shuttle fee."]],"Is it punctual?":[["Evidence","“we waited 40 minutes”"],["Highlight","One guest reported a 40-minute wait."]]}'><h2>Two questions, one set of hotel reviews</h2><small>Illustrative example, not a model prediction. “The shuttle was free, but we waited 40 minutes.”</small></section></div>
 <section class="section" id="overview">
   <div class="container has-text-centered">
     <figure class="image" style="display:inline-block; max-width: 720px; width: 100%;">
@@ -307,7 +294,7 @@
           <p align="center" style="margin-top: 1em;">
             <a href="https://huggingface.co/datasets/tafseer-nayeem/OpinioBank" target="_blank" style="text-decoration: none;">
               <span style="display: inline-flex; align-items: center; background-color: #f5f5f5; padding: 8px 16px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
-                <img src="https://huggingface.co/front/assets/huggingface_logo-noborder.svg" alt="Hugging Face Logo" style="height: 28px; margin-right: 10px;">
+                <img src="../NameTrace/static/images/huggingface-logo.svg" alt="Hugging Face Logo" style="height: 28px; margin-right: 10px;">
                 <span style="font-size: 1.1em; font-weight: 600; color: #333;">View on Hugging Face</span>
               </span>
             </a>
@@ -370,7 +357,7 @@
           </p>
         </div>
 
-        <div style="display: flex; justify-content: center; gap: 10px; margin-top: 1em;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 1em;">
           <a href="https://huggingface.co/tafseer-nayeem/aspect-opinion-sentiment_AOS-triplet" 
              class="button is-dark is-rounded">
             <span class="icon"><p style="font-size:18px;">🤗</p></span>
@@ -394,6 +381,7 @@
 
 
 
+  <section class="closing"><h2>The reader chooses the question. The reviews supply the evidence.</h2></section>
 <section class="section" id="BibTeX">
   <div class="container is-max-desktop content">
     <h2 class="title is-3 has-text-centered">BibTeX</h2>

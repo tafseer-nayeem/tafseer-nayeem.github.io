@@ -139,7 +139,7 @@ author_profile: true
 
 <div class="pub-item">
   <div class="pub-left">
-    <a href="https://arxiv.org/" aria-label="Back to the Roots? (arXiv homepage)" class="thumb-wrap">
+    <a href="/LexCore/" aria-label="Back to the Roots? project" class="thumb-wrap">
       <img src="/images/publication/LexCore-ICLR2027.webp" srcset="/images/publication/thumbs/LexCore-ICLR2027-320.webp 320w, /images/publication/LexCore-ICLR2027.webp 720w" width="720" height="382"
            alt="LexCore learner vocabulary and four stages of the study: tokenizer fragmentation, lexical grounding, LIFT, and downstream evaluation"
            loading="lazy" decoding="async"
@@ -149,13 +149,13 @@ author_profile: true
   </div>
   <div class="pub-right">
     <h3 class="pub-title">
-      <a href="https://arxiv.org/">Back to the Roots? Rethinking Multilingual LLMs through Foundational Learner Vocabulary</a>
+      <a href="/LexCore/">Back to the Roots? Rethinking Multilingual LLMs through Foundational Learner Vocabulary</a>
     </h3>
-    <div class="pub-meta">Accepted at <b>ICLR 2027</b></div>
+    <div class="pub-meta">Published at <b>ICLR 2027</b></div>
     <div class="pub-authors"><span class="me">Mir Tafseer Nayeem</span> and Davood Rafiei</div>
     <div class="pub-links">
       <a href="https://arxiv.org/">Paper</a>
-      <a href="https://tafseer-nayeem.github.io/">Website</a>
+      <a href="/LexCore/">Website</a>
       <a href="https://github.com/">Code</a>
     </div>
   </div>
@@ -175,7 +175,7 @@ author_profile: true
     <h3 class="pub-title">
       <a href="https://arxiv.org/abs/2604.04204">How Does &quot;English (US)&quot; Become the Default? Triangulating Structural Bias Across the LLM Pipeline</a>
     </h3>
-    <div class="pub-meta">Accepted at <b>ICLR 2027</b></div>
+    <div class="pub-meta">Published at <b>ICLR 2027</b></div>
     <div class="pub-authors"><span class="me">Mir Tafseer Nayeem</span> and Davood Rafiei</div>
     <div class="pub-links">
       <a href="https://arxiv.org/abs/2604.04204">Paper</a>

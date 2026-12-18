@@ -13,8 +13,10 @@
   <link rel="canonical" href="https://tafseer-nayeem.github.io/CineSubBench/">
   <link rel="icon" type="image/png" href="../images/site-logo.png">
   <link rel="stylesheet" href="static/css/index.css?v=20260930-2">
+  <link rel="stylesheet" href="../assets/css/studies.css">
+  <script defer src="../assets/js/studies.js"></script>
 </head>
-<body>
+<body class="study cine" style="--accent:#691c32;--secondary:#956421">
   <a class="skip-link" href="#main">Skip to content</a>
   <nav class="site-nav" aria-label="Page sections">
     <a class="wordmark" href="#top">Cine<span>SubBench</span></a>
@@ -24,19 +26,22 @@
       <a href="#benchmark">Benchmark</a>
       <a href="#findings">Findings</a>
       <a href="#data">Data</a>
+      <a href="#citation">Citation</a>
     </div>
   </nav>
 
   <header class="hero" id="top">
+  <div class="illustration" aria-hidden="true"></div>
+  <div class="mast-copy">
     <p class="project-label">Long-form film understanding from subtitles</p>
-    <h1>CineSubBench</h1>
+    <h1>CineSub<em>Bench</em></h1>
     <p class="subtitle">Evaluating LLMs on long-form narrative and cultural understanding from multilingual movie subtitles</p>
     <p class="authors">
       <a href="https://tafseer-nayeem.github.io/">Mir Tafseer Nayeem<sup>1</sup></a><span class="author-comma">,</span>
       <span class="author-name">Susmoy Chakraborty<sup>2</sup></span><span class="author-comma">,</span>
       <a href="https://webdocs.cs.ualberta.ca/~drafiei/">Davood Rafiei<sup>1</sup></a>
     </p>
-    <p class="affiliation"><sup>1</sup> University of Alberta &nbsp; <sup>2</sup> Independent Researcher</p>
+    <p class="affiliation"><sup>1</sup> <img class="institution" src="../images/edu/uofa.webp" alt="University of Alberta"> &nbsp; <sup>2</sup> Independent Researcher</p>
     <div class="publication-links" aria-label="Project resources">
       <a class="project-button" href="https://arxiv.org/abs/2609.36218" target="_blank" rel="noopener noreferrer">
         <svg class="project-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.75h8l4 4v14.5H6a2 2 0 0 1-2-2v-15a1.5 1.5 0 0 1 2-1.5Zm7 1.8v3.2h3.2M7.5 12h8.8M7.5 15h8.8M7.5 18h5.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -51,6 +56,7 @@
         <span>Dataset</span>
       </a>
     </div>
+  </div>
     <ul class="stat-strip" aria-label="Benchmark at a glance">
       <li><strong>1,012</strong><span>films with matched tasks</span></li>
       <li><strong>6</strong><span>subtitle languages</span></li>
@@ -65,6 +71,7 @@
   </header>
 
   <main id="main">
+  <section hidden class="lab" data-max="5" data-options='{"Plot":[["English","3.55"],["Arabic","3.39"],["Indonesian","3.45"],["Persian","3.20"],["Romanian","3.44"],["Vietnamese","3.49"]],"Synopsis":[["English","2.67"],["Arabic","2.51"],["Indonesian","2.56"],["Persian","2.40"],["Romanian","2.56"],["Vietnamese","2.57"]],"Key message":[["English","2.86"],["Arabic","2.76"],["Indonesian","2.80"],["Persian","2.66"],["Romanian","2.80"],["Vietnamese","2.82"]]}'><h2>The same films, six subtitle languages</h2><small>Mean narrative task scores across nine models, out of 5. Source: language robustness figure.</small></section>
     <section class="content-section" id="overview">
       <div class="section-label">Overview</div>
       <div class="section-body">
@@ -157,6 +164,7 @@
       <div class="section-label">Findings</div>
       <div class="section-body">
         <h2>What the benchmark reveals</h2>
+        <p class="insight"><strong>9 of 9</strong> models scored lowest on narrative understanding with Persian subtitles.</p>
         <h3 class="finding-subhead">RQ1: Does one rank capture every capability?</h3>
         <p>No. Gemini 3.8 Flash leads the composite score at 78.04, while GPT-5.6 Sol has the best synopsis score (3.40/5). DeepSeek V4 Pro is third overall, yet slightly exceeds Sol on genre F1 and age accuracy within one year. The task columns reveal differences hidden by the composite rank.</p>
 
@@ -209,6 +217,16 @@
     </section>
   </main>
 
+  <section class="closing"><h2>The same story tests different skills: following events, interpreting cultural context, and grounding claims in dialogue.</h2></section>
+<section class="references" id="citation"><h2>Citation</h2>
+<pre><code>@misc{nayeem2026cinesubbench,
+  title = {CineSubBench: Evaluating LLMs on Long-Form Narrative and Cultural Understanding from Multilingual Movie Subtitles},
+  author = {Nayeem, Mir Tafseer and Chakraborty, Susmoy and Rafiei, Davood},
+  year = {2026},
+  archivePrefix = {arXiv},
+  eprint = {2609.36218},
+  url = {https://arxiv.org/abs/2609.36218}
+}</code></pre></section>
   <footer class="site-footer"><span>CineSubBench</span><a href="#top">Back to top</a></footer>
   <script src="static/js/leaderboard.js?v=20260930-2" defer></script>
 </body>

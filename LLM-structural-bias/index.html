@@ -8,14 +8,16 @@
   <meta name="theme-color" content="#f5f7f8">
   <meta property="og:type" content="article">
   <meta property="og:title" content="How Does ‘English (US)’ Become the Default?">
-  <meta property="og:description" content="Triangulating structural bias towards American English across the LLM pipeline.">
+  <meta property="og:description" content="Triangulating Structural Bias Across the LLM Pipeline.">
   <meta property="og:image" content="https://tafseer-nayeem.github.io/LLM-structural-bias/static/figures/pipeline.webp">
   <title>How Does “English (US)” Become the Default? | LLM Structural Bias</title>
   <link rel="canonical" href="https://tafseer-nayeem.github.io/LLM-structural-bias/">
   <link rel="icon" type="image/png" href="../images/site-logo.png">
   <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="../assets/css/studies.css">
+  <script defer src="../assets/js/studies.js"></script>
 </head>
-<body>
+<body class="study english" style="--accent:#17365d;--secondary:#a83246">
   <a class="skip-link" href="#main">Skip to content</a>
   <nav class="site-nav" aria-label="Page sections">
     <a class="wordmark" href="#top">LLM <span>Structural Bias</span></a>
@@ -30,14 +32,17 @@
   </nav>
 
   <header class="hero" id="top">
-    <h1>How Does “English (US)”<br class="desktop-break"> Become the Default?</h1>
-    <p class="subtitle">Triangulating structural bias towards American English across the LLM pipeline</p>
+  <div class="illustration" aria-hidden="true"></div>
+  <div class="mast-copy">
+    <h1>How Does <em>“English (US)”</em><br class="desktop-break"> Become the Default?</h1>
+    <p class="subtitle">Triangulating Structural Bias Across the LLM Pipeline</p>
     <div class="authors">
       <a href="https://tafseer-nayeem.github.io/">Mir Tafseer Nayeem</a><sup>1</sup>
       <span aria-hidden="true">,</span>
       <a href="https://webdocs.cs.ualberta.ca/~drafiei/">Davood Rafiei</a><sup>1</sup>
     </div>
-    <p class="affiliation"><sup>1</sup> University of Alberta</p>
+    <p class="affiliation"><sup>1</sup> <img class="institution" src="../images/edu/uofa.webp" alt="University of Alberta"></p>
+    <span class="venue">ICLR 2027</span>
     <div class="publication-links" aria-label="Project resources">
       <a class="project-button" href="https://arxiv.org/abs/2604.04204" target="_blank" rel="noopener noreferrer">
         <svg class="project-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.75h8l4 4v14.5H6a2 2 0 0 1-2-2v-15a1.5 1.5 0 0 1 2-1.5Zm7 1.8v3.2h3.2M7.5 12h8.8M7.5 15h8.8M7.5 18h5.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -52,6 +57,7 @@
         <span>Dataset</span>
       </a>
     </div>
+  </div>
     <ul class="stat-strip" aria-label="Study at a glance">
       <li><strong>1,813</strong><span>matched regional variants</span></li>
       <li><strong>6 + 21</strong><span>pretraining corpora and post-training datasets</span></li>
@@ -66,10 +72,11 @@
   </header>
 
   <main id="main">
+  <section hidden class="lab" data-max="" data-options='{"Spelling":[["American English","color · traveling · defense"],["British English","colour · travelling · defence"]],"Vocabulary":[["American English","vacation · apartment · elevator"],["British English","holiday · flat · lift"]],"Grammar":[["American English","Do you have a pen?"],["British English","Have you got a pen?"]],"Conventions":[["American English","December 31, 2024 · 68°F"],["British English","31 December 2024 · 20°C"]]}'><h2>One meaning, two varieties of English</h2><small>Matched examples from Table 6.</small></section>
     <section class="content-section intro" id="overview">
       <div class="section-label">Overview</div>
       <div class="section-body">
-        <h2>Abstract</h2>
+        <h2>Which English do models learn by default?</h2>
         <p>How does “English (US)” become a default in large language models? We trace American English (AmE) and British English (BrE) through training data, model representation, and generated language. The study uses 1,813 matched regional variants and introduces DIALIGN, a training-free method for estimating regional alignment from distributional evidence.</p>
         <p>Across six pretraining corpora and 21 post-training datasets, AmE variants are more prevalent. AmE forms are generally more compactly tokenized, and BrE counterfactuals receive higher prediction cost under equal-token-count controls. Neutral English prompts produce predominantly AmE outputs; BrE prompting shifts the balance but does not consistently remove the AmE preference.</p>
       </div>
@@ -125,7 +132,9 @@
       <div class="section-label">Findings</div>
       <div class="section-body">
         <h2>Evidence across data, representation, and generation</h2>
-        <p>The table summarizes the main empirical result at each stage. Regional preference is measured through different signals at each stage, so the values should be read within their respective analyses.</p>
+        <div class="insight"><strong>76.17%</strong> of 28.86 million matched occurrences in post-training data use American forms.</div>
+        <div class="regional-share"><span>American 76.17%</span><span>British 23.83%</span></div>
+        <p>In all ten checkpoints, British alternatives had higher prediction costs even when both variants took the same number of tokens.</p>
         <div class="table-wrap results-table-wrap">
           <table class="results-table">
             <caption>Summary of the paper’s main findings</caption>
@@ -150,16 +159,18 @@
       </div>
     </section>
 
+  <section class="closing"><h2>A language model can favour one variety of English even when both spellings take the same number of tokens.</h2></section>
     <section class="citation-section" id="citation">
       <div>
         <div class="section-label">Paper</div>
         <h2>Paper</h2>
-        <p><a href="https://arxiv.org/abs/2604.04204" target="_blank" rel="noopener noreferrer">How Does “English (US)” Become the Default? Triangulating Structural Bias Towards American English Across the LLM Pipeline.</a></p>
+        <p><a href="https://arxiv.org/abs/2604.04204" target="_blank" rel="noopener noreferrer">How Does “English (US)” Become the Default? Triangulating Structural Bias Across the LLM Pipeline.</a></p>
       </div>
-      <pre><code>@misc{nayeem2026englishdefault,
-  title = {How Does ``English (US)'' Become the Default? Triangulating Structural Bias Towards American English Across the LLM Pipeline},
+      <pre><code>@inproceedings{nayeem2027englishdefault,
+  title = {How Does ``English (US)'' Become the Default? Triangulating Structural Bias Across the LLM Pipeline},
   author = {Nayeem, Mir Tafseer and Rafiei, Davood},
-  year = {2026},
+  booktitle = {International Conference on Learning Representations},
+  year = {2027},
   eprint = {2604.04204},
   archivePrefix = {arXiv},
   primaryClass = {cs.CL},
