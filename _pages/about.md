@@ -121,7 +121,7 @@ redirect_from:
   <ol class="news-list">
     <li>
       <time datetime="2026-12">Dec 2026</time>
-      <p>Two papers at <a href="https://iclr.cc/Conferences/2027/index.html">ICLR 2027</a>: <a href="/LexCore/">LexCore</a> and <a href="/LLM-structural-bias/">English (US) as Default</a>.</p>
+      <p>Two papers accepted at <a href="https://iclr.cc/Conferences/2027/index.html">ICLR 2027</a>: <a href="/LexCore/">LexCore</a> and <a href="/LLM-structural-bias/">English (US) as Default</a>.</p>
     </li>
     <li>
       <time datetime="2026-09">Sep 2026</time>
