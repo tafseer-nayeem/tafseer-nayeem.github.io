@@ -1,0 +1,72 @@
+.opinion .explorer [hidden], .opinion .explorer[hidden] { display:none; }
+.opinion-story h3, .opinion-story h4, .opinion-story h5 {
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--accent);
+}
+.opinion-story h3 { margin: 26px 0 10px; font-size: 21px; }
+.opinion-story h4 { font-size: 18px; margin: 18px 0 12px; }
+.opinion-story h5 { font-size: 16px; margin-bottom: 12px; }
+.opinion-story details { margin: 20px 0; }
+.opinion-story details img { display: block; max-width: min(100%,580px); margin: auto; }
+.opinion-story .explorer { margin: 18px 0 10px; padding: 20px; border: 1px solid var(--line); border-radius: 6px; background:white; }
+.explorer button, .explorer select {
+  font: 600 14px/1.4 system-ui;
+  color: var(--accent);
+  background:white;
+  border:1px solid var(--line);
+  padding:8px 12px;
+  border-radius:5px;
+  cursor:pointer;
+  max-width:100%;
+}
+.explorer button:hover, .explorer select:hover { border-color:var(--accent); }
+.explorer button[aria-pressed=true] { background:var(--accent); color:white; }
+.explorer .switches, .tools, .legend { display:flex; flex-wrap:wrap; gap:8px; }
+.examples h4 span { display:inline-block; font:700 13px system-ui; padding:3px 9px; border-radius:15px; vertical-align:middle; }
+.pro { background:#e3f4ee; color:#145648; }
+.con { background:#fbe8e2; color:#983e2d; }
+.reference { background:var(--wash); padding:12px; }
+.reference b { margin-right:8px; }
+.outputs, .takeaways, .controls { display:grid; gap:22px; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.outputs p, .takeaways p { font-size:15px; line-height:1.5; }
+.outputs b { display:block; font-size:14px; }
+.outputs > div + div h5 { color:var(--secondary); }
+.examples .insight { margin:6px 0 0; }
+.distribution-row { display:grid; grid-template-columns: 190px 1fr 54px; gap:12px; align-items:center; min-height:34px; font-size:14px; }
+.distribution-row span { display:flex; gap:8px; align-items:center; }
+.distribution-row img { border-radius:2px; box-shadow:0 0 0 1px #0001; }
+.distribution-row b { text-align:right; font-variant-numeric:tabular-nums; }
+.distribution-row meter { width:100%; height:18px; }
+.distribution-row meter::-webkit-meter-bar { border:none; background:#edf3f4; }
+.distribution-row meter::-webkit-meter-optimum-value { background:#237989; }
+.distribution-row meter::-moz-meter-bar { background:#237989; }
+.tools { justify-content:center; }
+.controls { grid-template-columns:1fr 1.2fr .8fr; gap:12px; }
+.controls label { font:600 14px system-ui; }
+.controls select { width:100%; margin-top:6px; }
+.legend { align-items:center; font-weight:600; font-size:14px; gap:18px; }
+.legend small { margin-left:auto; }
+.legend span::before { content:""; display:inline-block; width:12px; height:10px; background:var(--accent); margin-right:6px; }
+.legend span+span::before { background:var(--secondary); }
+.model-row { display:grid; grid-template-columns:150px 1fr 72px; align-items:center; border-top:1px solid var(--line); padding:8px 0; line-height:1.45; font:14px/1.45 system-ui; font-variant-numeric:tabular-nums; text-align:right; }
+.model-row b { grid-row:span 2; text-align:left; }
+.model-row > span:nth-child(even) { height:9px; border-radius:2px; background:linear-gradient(to right,var(--tone,var(--accent)) var(--score),#edf3f4 var(--score)); }
+.model-row > span:nth-child(4) { --tone:var(--secondary); }
+.takeaways { grid-template-columns:repeat(3,1fr); }
+.takeaways article { padding-top:18px; border-top:1px solid var(--line); }
+.takeaways svg { color:var(--secondary); font-size:22px; }
+.takeaways h3 { font-size:17px; margin:8px 0; }
+#verification .comparison { grid-template-columns:1fr 1fr 1.6fr; }
+@media(max-width:720px) {
+  .opinion-stats { display:grid; grid-template-columns:1fr 1fr; row-gap:12px; }
+  .opinion-stats div:nth-child(3) { border:none; }
+  .opinion-story .explorer { padding:12px; }
+  .controls,.outputs,.takeaways,#verification .comparison { grid-template-columns:1fr; gap:10px; }
+  .distribution-row { grid-template-columns:45% 1fr 45px; gap:6px; font-size:13px; }
+  .model-row { grid-template-columns:1fr 68px; font-size:13px; }
+  .model-row b { grid-column:span 2; grid-row:auto; }
+  .explorer button { font-size:13px; padding:7px 9px; }
+  .examples .switches { display:grid; grid-template-columns:1fr 1fr; }
+  .opinion-story h3 { font-size:18px; }
+}

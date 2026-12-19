@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="description"
@@ -19,6 +19,8 @@
   <script defer src="./static/js/fontawesome.all.min.js"></script>
   <link rel="stylesheet" href="../assets/css/studies.css?v=5">
   <script defer src="../assets/js/studies.js"></script>
+  <link rel="stylesheet" href="./static/css/explore.css">
+  <script defer src="./static/js/results.js"></script>
 </head>
 
 <script>
@@ -64,6 +66,7 @@
       <a class="navbar-item" href="#dataset">Dataset</a>
       <a class="navbar-item" href="#verification">Verification</a>
       <a class="navbar-item" href="#results">Results</a>
+      <a class="navbar-item" href="#impact">Impact</a>
       <a class="navbar-item" href="#BibTeX">Citation</a>
     </div>
   </div>
@@ -139,17 +142,86 @@
 <section id="overview" class="section">
   <div class="opinion-story">
     <div class="opinion-stats">
-      <div><strong>500</strong> hotels</div>
+      <div><strong>500</strong> venues</div>
       <div><strong>5,975</strong> annotated queries</div>
-      <div><strong>207K</strong> tokens per hotel on average</div>
+      <div><strong>207K</strong> tokens per venue on average</div>
+      <div><strong>6</strong> generation models</div>
     </div>
-    <h2>What would you want to know before booking?</h2>
-    <p>A rooftop pool can be a selling point and still be too small. OpinioRAG searches guest reviews for each topic a traveler cares about, then writes short highlights grouped into pros and cons.</p>
-    <section hidden class="lab" data-options='{"Rooftop pool":[["Expert · Pro","A pool, whirlpool and grilling area on the roof overlook the Strip."],["Llama 3.1 8B · Pro","Guests praise the rooftop pool."]],"Pool size":[["Expert · Con","The pool holds only 30 people."],["Llama 3.1 8B · Con","The pool is spacious enough and well cared for."]],"Pool bar":[["Expert · Con","Guests cannot order drinks by the pool."],["Llama 3.1 8B · Con","There is no bar by the pool."]],"Shuttle service":[["Expert · Pro","A free shuttle goes downtown and to shops and outlets."],["Llama 3.1 8B · Pro","The hotel offers free rides to several destinations."]]}'>
-      <h2>Polo Towers Suites, Las Vegas</h2>
-      <small>Selected highlights, paraphrased from <a href="https://arxiv.org/html/2509.00285v1#A9">Appendix I, Table 10</a>. BM25 retrieved ten guest review sentences per query. We compared the generated highlights with an expert’s summary.</small>
-    </section>
-    <p class="insight"><b>Pool size:</b> The expert flags a capacity of just 30 people. The model praises the size of the pool, then lists that praise under cons. A traveler looking for drawbacks could easily miss the capacity limit.</p>
+    <h2>Would you book a hotel for its rooftop pool?</h2>
+    <p>The view might win you over. A capacity of just 30 people might change your mind. OpinioRAG lets readers ask about the details they care about, then turns thousands of guest reviews into short highlights organized by topic and sentiment.</p>
+    <h3>Polo Towers Suites, Las Vegas</h3>
+    <p>Here is how six models described the same hotel. Each query has a place in the requested list of pros or cons. Does the highlight belong there?</p>
+    <div class="explorer examples" data-group="Hotel query">
+      <article data-label="Pool size">
+        <h4>Pool size <span class="con">Con</span></h4>
+        <p class="reference"><b>Expert highlight</b> Capacity is limited to 30 people.</p>
+        <div class="outputs">
+          <div><h5>BM25 · 10 sentences</h5>
+            <p><b>Llama 3.1 8B</b>The pool is a good size and well maintained.</p>
+            <p><b>Mistral 7B</b>The rooftop pools vary in size.</p>
+            <p><b>Gemma 2 9B</b>The rooftop pool is clean and a good size.</p>
+          </div>
+          <div><h5>Dense · 5 sentences</h5>
+            <p><b>GPT-4o mini</b>The pool area is small but relaxing.</p>
+            <p><b>Gemini 2.0 Flash</b>The small pool area is pleasant.</p>
+            <p><b>Claude 3.5 Haiku</b>The pool area is small but inviting.</p>
+          </div>
+        </div>
+        <p class="insight">All three BM25 examples omit the capacity limit. Llama and Gemma even praise the size in a slot reserved for a drawback.</p>
+      </article>
+      <article data-label="Rooftop pool">
+        <h4>Rooftop pool <span class="pro">Pro</span></h4>
+        <p class="reference"><b>Expert highlight</b> The rooftop pool, whirlpool and barbecue area overlook the Strip.</p>
+        <div class="outputs">
+          <div><h5>BM25 · 10 sentences</h5>
+            <p><b>Llama 3.1 8B</b>Guests praise the rooftop pool.</p>
+            <p><b>Mistral 7B</b>The rooftop pool offers an exciting experience.</p>
+            <p><b>Gemma 2 9B</b>The rooftop pool is excellent.</p>
+          </div>
+          <div><h5>Dense · 5 sentences</h5>
+            <p><b>GPT-4o mini</b>Guests rate the rooftop pool highly.</p>
+            <p><b>Gemini 2.0 Flash</b>The rooftop pool is a welcome amenity.</p>
+            <p><b>Claude 3.5 Haiku</b>The rooftop pool has impressive amenities.</p>
+          </div>
+        </div>
+        <p class="insight">The models capture the enthusiasm. The expert gives a traveler more to go on: a view, a whirlpool and a place to grill.</p>
+      </article>
+      <article data-label="Service">
+        <h4>Service <span class="con">Con</span></h4>
+        <p class="reference"><b>Expert highlight</b> Guests receive limited service and housekeeping.</p>
+        <div class="outputs">
+          <div><h5>BM25 · 10 sentences</h5>
+            <p><b>Llama 3.1 8B</b>Service is excellent, with daily housekeeping.</p>
+            <p><b>Mistral 7B</b>Customer service is consistently excellent.</p>
+            <p><b>Gemma 2 9B</b>Customer service is poor.</p>
+          </div>
+          <div><h5>Dense · 5 sentences</h5>
+            <p><b>GPT-4o mini</b>Staff are friendly and attentive.</p>
+            <p><b>Gemini 2.0 Flash</b>Service is consistently friendly and excellent.</p>
+            <p><b>Claude 3.5 Haiku</b>Guests praise the friendly service.</p>
+          </div>
+        </div>
+        <p class="insight">Llama describes daily housekeeping where the expert reports limited service. Checking that claim requires the guest reviews themselves.</p>
+      </article>
+      <article data-label="Shuttle service">
+        <h4>Shuttle service <span class="pro">Pro</span></h4>
+        <p class="reference"><b>Expert highlight</b> A free shuttle serves a grocery store, outlets and downtown Las Vegas.</p>
+        <div class="outputs">
+          <div><h5>BM25 · 10 sentences</h5>
+            <p><b>Llama 3.1 8B</b>A free shuttle serves several destinations.</p>
+            <p><b>Mistral 7B</b>Shuttles serve local destinations.</p>
+            <p><b>Gemma 2 9B</b>Shuttle service is convenient and extensive.</p>
+          </div>
+          <div><h5>Dense · 5 sentences</h5>
+            <p><b>GPT-4o mini</b>A free shuttle serves a grocery store and other stops.</p>
+            <p><b>Gemini 2.0 Flash</b>Shuttles serve the airport, grocery store and other stops.</p>
+            <p><b>Claude 3.5 Haiku</b>Limited shuttle trips serve a grocery store and the airport.</p>
+          </div>
+        </div>
+        <p class="insight">Gemini and Claude mention an airport stop. The expert lists other destinations, so the airport claim needs a separate evidence check.</p>
+      </article>
+    </div>
+    <small>Paraphrased from <a href="https://arxiv.org/html/2509.00285v1#A9">Tables 10 and 11</a>. Both the models and the retrieval settings differ between columns.</small>
   </div>
 </section>
 
@@ -160,15 +232,49 @@
     <figure>
       <a href="./static/images/OpinioRAG-framework.png"><img src="./static/images/OpinioRAG-framework.png" alt="OpinioRAG retrieves guest review sentences by topic, synthesizes highlights and checks them against the retrieved evidence." loading="lazy"></a>
     </figure>
-    <p><b>Synthesize.</b> A language model writes a short highlight for each query and returns the results in JSON. A detail like pool capacity gets its own entry even if most guests talk about the view. Both stages work without task-specific training.</p>
+    <p><b>Synthesize.</b> The prompt specifies the queries, how many pros and cons to return, and the format. Each highlight covers one aspect in at most 15 words. The model returns structured JSON so an application can display the answers by topic.</p>
+    <p><b>Verify.</b> We compare each highlight with the sentences retrieved for that query. This lets us ask whether a model preserved the guests’ opinion even when it differs from the expert’s account.</p>
   </div>
 </section>
 
 <section class="section" id="dataset">
   <div class="opinion-story">
     <h2>OpinioBank: linking guests and experts</h2>
-    <p>For each hotel, we linked roughly 1,500 guest reviews on average from TripAdvisor to an Oyster expert’s list of pros and cons. The guest reviews supply the evidence, and the expert’s list gives us a way to evaluate the highlights.</p>
-    <p>We manually assigned a query to each expert highlight, distinguishing broad topics like “room” from specific features like “room coffeemakers.” We kept queries that also appeared in guest reviews.</p>
+    <p>OpinioBank links TripAdvisor reviews to Oyster experts’ pros and cons. An average venue has roughly 1,500 reviews spanning 10,500 sentences. Its expert summary has just under 12 highlights.</p>
+    <p>We annotated each expert highlight with a query and checked that it appeared in guest reviews. Across 5,975 annotations, we found 1,456 distinct queries. A broad request like “room” and a specific one like “room coffeemakers” call for different evidence.</p>
+    <h3>Where do the reviews come from?</h3>
+    <p>Europe and Asia-Pacific account for nearly two thirds of the venues. Hotels and resorts dominate, alongside restaurants and casinos.</p>
+    <div class="explorer distribution" data-group="OpinioBank distribution">
+      <article data-label="Country">
+        <h4>Country · share of venues</h4>
+        <div class="distribution-row"><span><img src="../WhoseBench/static/flags/us.png" width="24" height="18" alt="">United States</span><meter value="16.1" max="100" aria-label="United States"></meter><b>16.1%</b></div>
+        <div class="distribution-row"><span><img src="../WhoseBench/static/flags/it.png" width="24" height="18" alt="">Italy</span><meter value="10.5" max="100" aria-label="Italy"></meter><b>10.5%</b></div>
+        <div class="distribution-row"><span><img src="../WhoseBench/static/flags/fr.png" width="24" height="18" alt="">France</span><meter value="9.5" max="100" aria-label="France"></meter><b>9.5%</b></div>
+        <div class="distribution-row"><span><img src="../WhoseBench/static/flags/gb.png" width="24" height="18" alt="">United Kingdom</span><meter value="8.5" max="100" aria-label="United Kingdom"></meter><b>8.5%</b></div>
+        <div class="distribution-row"><span><img src="../WhoseBench/static/flags/cn.png" width="24" height="18" alt="">China</span><meter value="5.4" max="100" aria-label="China"></meter><b>5.4%</b></div>
+        <div class="distribution-row"><span><img src="../WhoseBench/static/flags/in.png" width="24" height="18" alt="">India</span><meter value="4.2" max="100" aria-label="India"></meter><b>4.2%</b></div>
+        <div class="distribution-row"><span><img src="../WhoseBench/static/flags/jp.png" width="24" height="18" alt="">Japan</span><meter value="4.2" max="100" aria-label="Japan"></meter><b>4.2%</b></div>
+        <div class="distribution-row"><span><img src="static/images/mx.png" width="24" height="18" alt="">Mexico</span><meter value="4" max="100" aria-label="Mexico"></meter><b>4.0%</b></div>
+        <div class="distribution-row"><span><img src="static/images/th.png" width="24" height="18" alt="">Thailand</span><meter value="3.2" max="100" aria-label="Thailand"></meter><b>3.2%</b></div>
+        <div class="distribution-row"><span><img src="../WhoseBench/static/flags/es.png" width="24" height="18" alt="">Spain</span><meter value="3" max="100" aria-label="Spain"></meter><b>3.0%</b></div>
+        <div class="distribution-row"><span>Other countries</span><meter value="31.2" max="100" aria-label="Other countries"></meter><b>31.2%</b></div>
+      </article>
+      <article data-label="Region">
+        <h4>Region · share of venues</h4>
+        <div class="distribution-row"><span>Europe</span><meter value="37.8" max="100" aria-label="Europe"></meter><b>37.8%</b></div>
+        <div class="distribution-row"><span>Asia-Pacific</span><meter value="27.4" max="100" aria-label="Asia-Pacific"></meter><b>27.4%</b></div>
+        <div class="distribution-row"><span>North America</span><meter value="18" max="100" aria-label="North America"></meter><b>18.0%</b></div>
+        <div class="distribution-row"><span>Middle East & Africa</span><meter value="9.8" max="100" aria-label="Middle East & Africa"></meter><b>9.8%</b></div>
+        <div class="distribution-row"><span>Latin America & Caribbean</span><meter value="7" max="100" aria-label="Latin America & Caribbean"></meter><b>7.0%</b></div>
+      </article>
+      <article data-label="Venue type">
+        <h4>Venue type · share of venues</h4>
+        <div class="distribution-row"><span>Hotels & resorts</span><meter value="88" max="100" aria-label="Hotels & resorts"></meter><b>88.0%</b></div>
+        <div class="distribution-row"><span>Restaurants</span><meter value="10" max="100" aria-label="Restaurants"></meter><b>10.0%</b></div>
+        <div class="distribution-row"><span>Casinos</span><meter value="2" max="100" aria-label="Casinos"></meter><b>2.0%</b></div>
+      </article>
+    </div>
+    <small>Figure 3. Locations refer to the venues, not the reviewers.</small>
     <details>
       <summary>Dataset statistics and reviewer metadata</summary>
       <p>OpinioBank includes review dates, ratings and helpful votes, alongside reviewer activity such as the number of reviews and cities visited.</p>
@@ -182,44 +288,34 @@
 
 
 <section class="section" id="verification">
-  <div class="container" style="margin-bottom: 2vh;">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Does the evidence support the highlight?</h2>
-        <div class="content">
-          <p>Expert summaries are useful for comparison, but they may differ from guest experiences. Our reference-free verification module compares each highlight directly with the retrieved sentences. It extracts triples such as <b>pool · small · negative</b> and asks three questions:</p>
-          <ul>
-            <li><b>Aspect relevance:</b> Does the highlight address the most frequent aspect in the evidence?</li>
-            <li><b>Sentiment factuality:</b> Does it reflect the dominant positive or negative sentiment about that aspect?</li>
-            <li><b>Opinion faithfulness:</b> For the same aspect and sentiment, does it express a similar opinion? A small pool and a dirty pool are both drawbacks, but they are different claims.</li>
-          </ul>
-        </div>
-
-        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 1em;">
-          <a href="https://huggingface.co/tafseer-nayeem/aspect-opinion-sentiment_AOS-triplet" 
-             class="button is-dark is-rounded">
-            <span class="icon"><p style="font-size:18px;">🤗</p></span>
-            <span>Hugging Face Model</span>
-          </a>
-
-          <a href="https://colab.research.google.com/drive/1mjEu3Iic81yWfMXwC1pklGmcdJWSGgEN" 
-             class="button is-rounded" 
-             style="background-color: #2D2D2D; color: white; border: 1px solid #444;">
-            <span class="icon" aria-hidden="true"><i class="fas fa-code"></i></span>
-            <span>Open in Colab</span>
-          </a>
-        </div>
-      </div>
+  <div class="opinion-story">
+    <h2>Does the evidence support the highlight?</h2>
+    <p>Our reference-free verifier extracts three pieces of information from the guest reviews and the generated highlight: the <b>aspect</b>, the <b>opinion</b> about it and the <b>sentiment</b>. It checks them in that order.</p>
+    <section hidden class="lab" data-options='{"Aspect relevance":[["Guest evidence","The pool is small."],["Highlight","The rooms are small."],["Check","The topic changed. Is the highlight about the main aspect guests discussed?"]],"Sentiment factuality":[["Guest evidence","The pool is small."],["Highlight","The pool is spacious."],["Check","The topic is right, but the praise reverses the guests’ complaint."]],"Opinion faithfulness":[["Guest evidence","The pool is small."],["Highlight","The pool is dirty."],["Check","Both statements are negative. The complaint about cleanliness introduces a different claim."]]}'>
+      <h2>One complaint, three ways to get it wrong</h2>
+      <small>Illustrative examples. The verifier uses the most frequent aspect, the prevailing sentiment and semantic similarity between opinions.</small>
+    </section>
+    <div class="tools">
+      <a class="project-button" href="https://huggingface.co/tafseer-nayeem/aspect-opinion-sentiment_AOS-triplet"><img class="project-icon" src="../NameTrace/static/images/huggingface-logo.svg" alt="">Verification model</a>
+      <a class="project-button" href="https://colab.research.google.com/drive/1mjEu3Iic81yWfMXwC1pklGmcdJWSGgEN"><i class="fas fa-code" aria-hidden="true"></i> Open in Colab</a>
     </div>
   </div>
 </section>
 
-
-
 <section class="section" id="results">
   <div class="opinion-story">
     <h2>Which retriever works better?</h2>
-    <p>It depends on what we measure. BM25 generally scored higher against expert wording, while the LLM judge generally preferred dense retrieval. Both approaches struggled more with drawbacks than benefits.</p>
+    <p>BM25 finds sentences that share words with the query. Dense retrieval can find similar ideas expressed in different words. Which approach wins depends on whether we compare highlights with guest evidence, expert language or a judge’s assessment.</p>
+    <div id="scores" class="explorer" hidden>
+      <div class="controls">
+        <label>Evaluation<select id="evaluation"></select></label>
+        <label>Metric<select id="metric"></select></label>
+        <label>Sentences per query<select id="depth"><option>10</option><option>5</option></select></label>
+      </div>
+      <div id="chart" aria-live="polite"></div>
+    </div>
+    <h3>What changes for readers?</h3>
+    <p>With ten sentences per query, GPT-4o rated dense retrieval higher for overall usefulness across all six models. Yet the guest evidence tells a more specific story: BM25 more often identified the main topic, while dense retrieval better captured sentiment and opinion on average.</p>
     <table>
       <caption>Evidence alignment at ten sentences per query, averaged across six models (%)</caption>
       <thead><tr><th scope="col">Metric</th><th scope="col">BM25</th><th scope="col">Dense</th></tr></thead>
@@ -230,7 +326,17 @@
       </tbody>
     </table>
     <small>Table 4. Bold indicates the higher average for each metric. Tables 2 and 3 report the reference-based and judge evaluations.</small>
-    <p class="insight">The choice of retriever depends on what readers need. BM25 more often kept the highlight on the main topic. Dense retrieval had a slight edge in capturing how guests felt and what they liked or disliked.</p>
+    <p class="insight"><b>Drawbacks are easier to miss.</b> With dense retrieval and ten sentences, Mistral 7B’s highlights aligned more closely with the expert’s pros (92.48%) than with the cons (46.41%). For someone deciding whether to book, the missing complaint may be the most useful detail.</p>
+  </div>
+</section>
+<section class="section" id="impact">
+  <div class="opinion-story">
+    <h2>What should a review summary preserve?</h2>
+    <div class="takeaways">
+      <article><i class="fas fa-search" aria-hidden="true"></i><h3>The reader’s priorities</h3><p>Retrieve evidence for each question so a specific concern, like shuttle destinations, gets space alongside popular amenities.</p></article>
+      <article><i class="fas fa-balance-scale" aria-hidden="true"></i><h3>The trade-offs</h3><p>Check pros and cons separately. Praise for the rooftop view can coexist with a warning about pool capacity.</p></article>
+      <article><i class="fas fa-comments" aria-hidden="true"></i><h3>The guests’ meaning</h3><p>Compare each claim with the reviews behind it. A negative label alone cannot distinguish a small pool from a dirty one.</p></article>
+    </div>
   </div>
 </section>
 <section class="section" id="BibTeX">
