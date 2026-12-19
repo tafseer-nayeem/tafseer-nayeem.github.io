@@ -45,10 +45,10 @@ html {scroll-padding-top:calc(var(--nav-height, 76px) + 8px)}
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  gap:7px;
-  min-height:42px;
-  min-width:128px;
-  padding:8px 13px;
+  gap:6px;
+  min-height:36px;
+  min-width:110px;
+  padding:6px 5px;
   font:650 14px/20px system-ui,sans-serif;
   text-decoration:none;
   background:var(--accent);
@@ -61,20 +61,20 @@ html {scroll-padding-top:calc(var(--nav-height, 76px) + 8px)}
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  width:18px;
-  height:18px;
-  flex:0 0 18px;
+  width:16px;
+  height:16px;
+  flex:0 0 16px;
   object-fit:contain;
-  font-size:17px;
+  font-size:16px;
 }
 @media(max-width:880px){
-  .opinion .publication-links {max-width:400px}
+  .opinion .publication-links {max-width:370px}
 }
-@media(max-width:460px){
+@media(max-width:400px){
   .study .publication-links:has(> a:nth-child(3):last-child) {
     display:grid;
     grid-template-columns:repeat(3,minmax(0,1fr));
-    max-width:400px;
+    max-width:340px;
     gap:5px;
   }
   .study .publication-links:has(> a:nth-child(3):last-child) .project-button {
