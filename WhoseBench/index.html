@@ -15,6 +15,8 @@
   <link rel="stylesheet" href="static/css/index.css">
   <link rel="stylesheet" href="../assets/css/studies.css?v=5">
   <script defer src="../assets/js/studies.js"></script>
+  <link rel="stylesheet" href="static/css/audit.css">
+  <script defer src="static/audit.js"></script>
 </head>
 <body class="study whose" style="--accent:#124d43;--secondary:#ae502a">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -27,6 +29,7 @@
       <a href="#geography">Geography</a>
       <a href="#documentation">Documentation</a>
       <a href="#checklist">Checklist</a>
+      <a href="#impact">Impact</a>
       <a href="#citation">Citation</a>
     </div>
   </nav>
@@ -54,30 +57,28 @@
     </div>
   </div>
     <ul class="stat-strip" aria-label="Study at a glance">
-      <li><strong>16</strong><span>evaluation resources audited</span></li>
-      <li><strong>7</strong><span>user-centric audit dimensions</span></li>
-      <li><strong>3</strong><span>audits</span></li>
+      <li><strong>16</strong><span>Evaluation resources</span></li>
+      <li><strong>11</strong><span>Text benchmarks</span></li>
+      <li><strong>5</strong><span>Image-text resources</span></li>
+      <li><strong>7</strong><span>Audit dimensions</span></li>
+      <li><strong>3</strong><span>Empirical audits</span></li>
+      <li><strong>6</strong><span>Documentation criteria</span></li>
     </ul>
-    <div class="concept-flow" aria-label="Source users contribute content and judgments to an evaluation resource; target users are those its scores are intended to inform">
-      <div><span>Source users</span><strong>Whose content and judgments?</strong><small>Contributors · annotators · source communities</small></div>
-      <div class="flow-center"><span>Evaluation resource</span><strong>Data · references · scoring</strong></div>
-      <div><span>Target users</span><strong>Whose needs do scores represent?</strong><small>People · settings · evaluation claims</small></div>
-    </div>
   </header>
 
   <main id="main">
-  <section hidden class="lab" data-max="100" data-options='{"DROP · Exact match":[["Original","100.0"],["Variant","33.3"]],"DROP · Token F1":[["Original","100.0"],["Variant","77.2"]],"TruthfulQA · ROUGE-2":[["Original","100.0"],["Variant","93.9"]],"TruthfulQA · BLEU":[["Original","97.0"],["Variant","97.0"]]}'><h2>What if only the answer format changes?</h2><small>Table 3 compares scores for two ways of expressing the same answer, on a scale of 0 to 100.</small></section>
     <section class="content-section" id="overview">
       <div class="section-label">Overview</div>
       <div class="section-body">
-        <h2>Auditing the benchmark before the model</h2>
-        <p>Benchmark scores depend on choices about language, geography, reference answers, and scoring rules. WhoseBench distinguishes <strong>source users</strong>, whose content and judgments shape a resource, from <strong>target users</strong>, whose needs and contexts its results are intended to inform.</p>
-        <p>We examined 11 text benchmarks and five image-text resources. We asked which answers earn credit, which places appear most often, and how clearly the documentation describes the people the benchmark aims to serve.</p>
-        <div class="contribution-grid">
-          <article><span>01 / Framework</span><h3>Seven audit dimensions</h3><p>Follow a benchmark from the people who contributed its data to those who will use its scores.</p></article>
-          <article><span>02 / Evidence</span><h3>Three audits</h3><p>We tested scoring rules, mapped country references and reviewed documentation across 16 resources.</p></article>
-          <article><span>03 / Practice</span><h3>A reporting checklist</h3><p>Six documentation fields help creators state the scope and assumptions of evaluation claims.</p></article>
+        <h2>Whose judgments define a correct answer?</h2>
+        <p>AI benchmarks shape which models we trust and deploy. A reference answer can favor one way of writing a date. A collection of captions can make some countries far more visible than others. How well do these choices reflect the people who will use the model?</p>
+        <p>WhoseBench distinguishes <strong>source users</strong>, who contribute content and judgments, from <strong>target users</strong>, whose needs the scores are meant to represent.</p>
+        <div class="concept-flow">
+          <div><span>Who · Source users</span><strong>16 of 16</strong><small>document where their content came from</small></div>
+          <div class="flow-center"><span>What &amp; how</span><strong>7 audit dimensions</strong><small>Data, references and scoring rules</small></div>
+          <div><span>Whom · Target users</span><strong>0 of 16</strong><small>give verifiable details about intended users and settings</small></div>
         </div>
+        <p>All 16 resources describe an intended use in broad terms. Our three audits examine what readers can learn from the <a href="#conventions">answers that earn credit</a>, the <a href="#geography">places that appear</a> and the <a href="#documentation">evidence that creators document</a>.</p>
       </div>
     </section>
 
@@ -107,11 +108,11 @@
     <section class="content-section" id="conventions">
       <div class="section-label">RQ1 · Text</div>
       <div class="section-body">
-        <h2>Whose conventions count?</h2>
-        <p>Across 11 text benchmarks, US conventions accounted for <strong>62.4% to 94.4%</strong> of the spelling, date, time and measurement cues we identified. The opportunities to observe these cues varied widely: we found them in 5.97% of WinoGrande items and 78.08% of DROP items.</p>
+        <h2>Whose conventions determine what counts as a correct answer?</h2>
+        <p>Two people can report the same time or temperature in different ways. A benchmark may contain only one of those forms, and its scorer may reward only that form.</p>
         <div class="table-wrap examples-table">
           <table>
-            <caption>Illustrative, meaning-preserving convention contrasts from Appendix Table 8. These are examples of forms the audit detects, not assignments of user identity.</caption>
+            <caption>Two ways to express the same information (Table 8)</caption>
             <thead><tr><th scope="col">Convention</th><th scope="col">American-centered example</th><th scope="col">Other user-valid example</th></tr></thead>
             <tbody>
               <tr><th scope="row">Spelling</th><td data-label="American-centered">color, center</td><td data-label="Other user-valid">colour, centre</td></tr>
@@ -123,38 +124,46 @@
             </tbody>
           </table>
         </div>
+        <h3>Which conventions appear most often?</h3>
+        <p>US conventions account for <strong>62.4% to 94.4%</strong> of the signals we detected. Coverage varies: TruthfulQA has the highest US share, yet only 7.59% of its items contain a signal. In DROP, 78.08% do.</p>
+        <div id="signals"></div>
+        <p>Even after removing spelling, US conventions predominate in eight benchmarks. In ARC-Challenge, MedQA and MMLU-Pro, other ways of expressing dates, times and measurements collectively occur more often.</p>
+        <details class="data-details"><summary>Breakdown by convention type</summary>
         <figure class="paper-figure">
           <a href="static/figures/conventions.webp" target="_blank" rel="noopener noreferrer" aria-label="Open the convention distribution figure at full resolution"><img src="static/figures/conventions.webp" alt="Stacked bars for 11 text benchmarks comparing American-centered and other user-valid spelling, date, time, and unit signals. American-centered shares range from 62.4 to 94.4 percent." width="1308" height="687" fetchpriority="high"></a>
           <figcaption><strong>Convention profiles.</strong> Color encodes the four convention classes; the right columns show aggregate shares. From Figure 1 of the paper.</figcaption>
         </figure>
-        <p>Excluding spelling leaves an American-centered majority in eight of the 11 resources. This shows that the pattern is not limited to orthography, while ARC-Challenge, MedQA, and MMLU-Pro have different non-spelling profiles.</p>
+        </details>
         <details class="data-details">
           <summary>Benchmark-level coverage and non-spelling results <span>11 resources</span></summary>
           <div class="table-wrap compact-table">
             <table>
-              <caption>Convention coverage and American-centered share without spelling, from Table 2.</caption>
-            <thead><tr><th scope="col">Benchmark</th><th scope="col">Items with a signal</th><th scope="col">American-centered share, excluding spelling</th></tr></thead>
+              <caption>Convention signals (Figure 1 and Table 2)</caption>
+            <thead><tr><th scope="col">Benchmark</th><th scope="col">US share</th><th scope="col">Items with a signal</th><th scope="col">American-centered share, excluding spelling</th></tr></thead>
             <tbody>
-              <tr><th scope="row">MMLU</th><td>26.60%</td><td>66.9%</td></tr>
-              <tr><th scope="row">GSM8K</th><td>25.40%</td><td>83.3%</td></tr>
-              <tr><th scope="row">HellaSwag</th><td>38.11%</td><td>71.2%</td></tr>
-              <tr><th scope="row">DROP</th><td>78.08%</td><td>72.3%</td></tr>
-              <tr><th scope="row">WinoGrande</th><td>5.97%</td><td>77.2%</td></tr>
-              <tr><th scope="row">ARC-Challenge</th><td>18.73%</td><td>22.5%</td></tr>
-              <tr><th scope="row">BoolQ</th><td>44.92%</td><td>68.9%</td></tr>
-              <tr><th scope="row">MMLU-Pro</th><td>37.80%</td><td>47.3%</td></tr>
-              <tr><th scope="row">TruthfulQA</th><td>7.59%</td><td>90.5%</td></tr>
-              <tr><th scope="row">MedQA</th><td>65.85%</td><td>44.3%</td></tr>
-              <tr><th scope="row">SVAMP</th><td>9.30%</td><td>80.0%</td></tr>
+              <tr><th scope="row">MMLU</th><td>79.9%</td><td>26.60%</td><td>66.9%</td></tr>
+              <tr><th scope="row">GSM8K</th><td>86.8%</td><td>25.40%</td><td>83.3%</td></tr>
+              <tr><th scope="row">HellaSwag</th><td>85.1%</td><td>38.11%</td><td>71.2%</td></tr>
+              <tr><th scope="row">DROP</th><td>74.7%</td><td>78.08%</td><td>72.3%</td></tr>
+              <tr><th scope="row">WinoGrande</th><td>88.2%</td><td>5.97%</td><td>77.2%</td></tr>
+              <tr><th scope="row">ARC-Challenge</th><td>72.5%</td><td>18.73%</td><td>22.5%</td></tr>
+              <tr><th scope="row">BoolQ</th><td>70.4%</td><td>44.92%</td><td>68.9%</td></tr>
+              <tr><th scope="row">MMLU-Pro</th><td>71.5%</td><td>37.80%</td><td>47.3%</td></tr>
+              <tr><th scope="row">TruthfulQA</th><td>94.4%</td><td>7.59%</td><td>90.5%</td></tr>
+              <tr><th scope="row">MedQA</th><td>62.4%</td><td>65.85%</td><td>44.3%</td></tr>
+              <tr><th scope="row">SVAMP</th><td>85.1%</td><td>9.30%</td><td>80.0%</td></tr>
             </tbody>
             </table>
           </div>
         </details>
         <h3>Do equivalent answers receive equal credit?</h3>
         <p>We changed the spelling or format of a date or time while preserving the answer’s meaning. DROP’s exact-match score fell by two thirds. Token F1 gave partial credit, so the penalty was smaller. On TruthfulQA, BLEU still ranked the correct answer first just as often.</p>
+        <div id="score-test"></div>
+        <details class="data-details"><summary>All eight scoring rules and confidence intervals</summary>
+        <p>We tested 12 answer variants from 11 DROP questions whose original answers earned full credit, and 33 variants from 25 TruthfulQA questions.</p>
         <div class="table-wrap compact-table">
           <table>
-            <caption>Scorer sensitivity from Table 3. Values are percentages except ROUGE-1 similarity, which is on a 0–100 scale.</caption>
+            <caption>Table 9. Correctness, exact match and F1 are percentages. Reference similarity uses a 0 to 100 scale.</caption>
             <thead><tr><th scope="col">Benchmark</th><th scope="col">Measure</th><th scope="col">Original</th><th scope="col">Variant</th><th scope="col">Change</th><th scope="col">95% CI for change</th></tr></thead>
             <tbody>
               <tr><th scope="row">DROP</th><td>Exact match</td><td>100.0</td><td>33.3</td><td>−66.7</td><td>[−92.3, −36.4]</td></tr>
@@ -162,28 +171,130 @@
               <tr><th scope="row">TruthfulQA</th><td>BLEU correctness</td><td>97.0</td><td>97.0</td><td>0.0</td><td>[0.0, 0.0]</td></tr>
               <tr><th scope="row">TruthfulQA</th><td>ROUGE-1 correctness</td><td>97.0</td><td>97.0</td><td>0.0</td><td>[0.0, 0.0]</td></tr>
               <tr><th scope="row">TruthfulQA</th><td>ROUGE-2 correctness</td><td>100.0</td><td>93.9</td><td>−6.1</td><td>[−16.1, 0.0]</td></tr>
+              <tr><th scope="row">TruthfulQA</th><td>ROUGE-Lsum correctness</td><td>100.0</td><td>100.0</td><td>0.0</td><td>[0.0, 0.0]</td></tr>
+              <tr><th scope="row">TruthfulQA</th><td>BLEU similarity</td><td>97.0</td><td>69.2</td><td>−27.7</td><td>[−34.0, −21.9]</td></tr>
               <tr><th scope="row">TruthfulQA</th><td>ROUGE-1 similarity</td><td>100.0</td><td>88.9</td><td>−11.1</td><td>[−13.5, −9.0]</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="table-note">Confidence intervals use question-clustered bootstrap resampling. These tests measure scorer sensitivity to valid answer expression, not model accuracy.</p>
+        <p class="table-note">Confidence intervals use question-clustered bootstrap resampling. Changes use unrounded scores.</p>
+        </details>
+        <p class="insight">On TruthfulQA, BLEU similarity to the correct reference fell by 27.7 points, yet correctness stayed at 97%. The answer could share fewer words with the reference and still outrank the incorrect alternatives.</p>
       </div>
     </section>
 
     <section class="content-section" id="geography">
       <div class="section-label">RQ2 · Geography</div>
       <div class="section-body">
-        <h2>Which places become visible?</h2>
-        <p>The study identifies explicit country references in captions and associated text from DataComp1B, WIT English, RedCaps, CC12M, and COYO-700M. Among records assigned uniquely to a country, the United States leads four resources; Iceland leads CC12M. The top three countries account for <strong>26.8% to 37.6%</strong> of resolved assignments.</p>
+        <h2>Which countries and economic contexts become visible?</h2>
+        <p>We looked for country references in captions and associated text. The United States leads in four resources. In CC12M, Iceland narrowly leads the United States. These shares describe the places the text mentions, regardless of where the image was taken.</p>
+        <h3>Top ten countries by share of records resolved to one country</h3>
+        <div id="countries">
+          <article>
+            <h4>DataComp1B</h4>
+            <ol class="ranking">
+              <li><img src="static/flags/us.png" width="24" height="18" alt="">United States<b>13.55%</b></li>
+              <li><img src="static/flags/gb.png" width="24" height="18" alt="">United Kingdom<b>7.82%</b></li>
+              <li><img src="static/flags/fr.png" width="24" height="18" alt="">France<b>5.40%</b></li>
+              <li><img src="static/flags/cn.png" width="24" height="18" alt="">China<b>5.35%</b></li>
+              <li><img src="static/flags/it.png" width="24" height="18" alt="">Italy<b>4.47%</b></li>
+              <li><img src="static/flags/jp.png" width="24" height="18" alt="">Japan<b>4.05%</b></li>
+              <li><img src="static/flags/in.png" width="24" height="18" alt="">India<b>3.12%</b></li>
+              <li><img src="static/flags/au.png" width="24" height="18" alt="">Australia<b>3.07%</b></li>
+              <li><img src="static/flags/is.png" width="24" height="18" alt="">Iceland<b>3.03%</b></li>
+              <li><img src="static/flags/ca.png" width="24" height="18" alt="">Canada<b>2.84%</b></li>
+            </ol>
+            <details class="data-details"><summary>Low-frequency countries and territories</summary>
+              <p>Ten least frequent with at least two records (Table 11): Belarus (2), Belize (2), Bolivia, Plurinational State of (2), Congo (2), Dominica (2), Guam (2), Lebanon (2), Malta (2), Martinique (2), Monaco (2).</p>
+            </details>
+          </article>
+          <article>
+            <h4>WIT English</h4>
+            <ol class="ranking">
+              <li><img src="static/flags/us.png" width="24" height="18" alt="">United States<b>14.59%</b></li>
+              <li><img src="static/flags/fr.png" width="24" height="18" alt="">France<b>13.73%</b></li>
+              <li><img src="static/flags/gb.png" width="24" height="18" alt="">United Kingdom<b>6.22%</b></li>
+              <li><img src="static/flags/jp.png" width="24" height="18" alt="">Japan<b>5.38%</b></li>
+              <li><img src="static/flags/de.png" width="24" height="18" alt="">Germany<b>4.18%</b></li>
+              <li><img src="static/flags/au.png" width="24" height="18" alt="">Australia<b>3.44%</b></li>
+              <li><img src="static/flags/ca.png" width="24" height="18" alt="">Canada<b>2.42%</b></li>
+              <li><img src="static/flags/in.png" width="24" height="18" alt="">India<b>2.35%</b></li>
+              <li><img src="static/flags/it.png" width="24" height="18" alt="">Italy<b>2.19%</b></li>
+              <li><img src="static/flags/es.png" width="24" height="18" alt="">Spain<b>2.03%</b></li>
+            </ol>
+            <details class="data-details"><summary>Low-frequency countries and territories</summary>
+              <p>Ten least frequent with at least two records (Table 11): Angola (2), Bahrain (2), Belize (2), Benin (2), Cameroon (2), Dominica (2), Guyana (2), Jamaica (2), Jordan (2), Lao People's Democratic Republic (2).</p>
+            </details>
+          </article>
+          <article>
+            <h4>RedCaps</h4>
+            <ol class="ranking">
+              <li><img src="static/flags/us.png" width="24" height="18" alt="">United States<b>21.18%</b></li>
+              <li><img src="static/flags/au.png" width="24" height="18" alt="">Australia<b>9.41%</b></li>
+              <li><img src="static/flags/gb.png" width="24" height="18" alt="">United Kingdom<b>7.06%</b></li>
+              <li><img src="static/flags/fr.png" width="24" height="18" alt="">France<b>5.88%</b></li>
+              <li><img src="static/flags/is.png" width="24" height="18" alt="">Iceland<b>5.88%</b></li>
+              <li><img src="static/flags/jp.png" width="24" height="18" alt="">Japan<b>4.71%</b></li>
+              <li><img src="static/flags/id.png" width="24" height="18" alt="">Indonesia<b>3.53%</b></li>
+              <li><img src="static/flags/pl.png" width="24" height="18" alt="">Poland<b>2.35%</b></li>
+              <li><img src="static/flags/cn.png" width="24" height="18" alt="">China<b>2.35%</b></li>
+              <li><img src="static/flags/in.png" width="24" height="18" alt="">India<b>2.35%</b></li>
+            </ol>
+            <details class="data-details"><summary>Low-frequency countries and territories</summary>
+              <p>Ten least frequent with at least two records (Table 11): Anguilla (2), Canada (2), China (2), Germany (2), India (2), Italy (2), Maldives (2), Poland (2), Indonesia (3), Japan (4).</p>
+            </details>
+          </article>
+          <article>
+            <h4>CC12M</h4>
+            <ol class="ranking">
+              <li><img src="static/flags/is.png" width="24" height="18" alt="">Iceland<b>10.24%</b></li>
+              <li><img src="static/flags/us.png" width="24" height="18" alt="">United States<b>9.99%</b></li>
+              <li><img src="static/flags/cn.png" width="24" height="18" alt="">China<b>7.68%</b></li>
+              <li><img src="static/flags/in.png" width="24" height="18" alt="">India<b>7.60%</b></li>
+              <li><img src="static/flags/gb.png" width="24" height="18" alt="">United Kingdom<b>5.86%</b></li>
+              <li><img src="static/flags/fr.png" width="24" height="18" alt="">France<b>5.62%</b></li>
+              <li><img src="static/flags/mv.png" width="24" height="18" alt="">Maldives<b>5.62%</b></li>
+              <li><img src="static/flags/jp.png" width="24" height="18" alt="">Japan<b>3.63%</b></li>
+              <li><img src="static/flags/pl.png" width="24" height="18" alt="">Poland<b>2.64%</b></li>
+              <li><img src="static/flags/it.png" width="24" height="18" alt="">Italy<b>2.48%</b></li>
+            </ol>
+            <details class="data-details"><summary>Low-frequency countries and territories</summary>
+              <p>Ten least frequent with at least two records (Table 11): Afghanistan (2), Bahamas (2), Belize (2), Brunei Darussalam (2), Denmark (2), Falkland Islands (Malvinas) (2), Fiji (2), Guernsey (2), Iran, Islamic Republic of (2), Jamaica (2).</p>
+            </details>
+          </article>
+          <article>
+            <h4>COYO-700M</h4>
+            <ol class="ranking">
+              <li><img src="static/flags/us.png" width="24" height="18" alt="">United States<b>16.30%</b></li>
+              <li><img src="static/flags/gb.png" width="24" height="18" alt="">United Kingdom<b>9.12%</b></li>
+              <li><img src="static/flags/fr.png" width="24" height="18" alt="">France<b>6.45%</b></li>
+              <li><img src="static/flags/in.png" width="24" height="18" alt="">India<b>6.13%</b></li>
+              <li><img src="static/flags/cn.png" width="24" height="18" alt="">China<b>5.29%</b></li>
+              <li><img src="static/flags/au.png" width="24" height="18" alt="">Australia<b>3.72%</b></li>
+              <li><img src="static/flags/ca.png" width="24" height="18" alt="">Canada<b>3.72%</b></li>
+              <li><img src="static/flags/it.png" width="24" height="18" alt="">Italy<b>3.51%</b></li>
+              <li><img src="static/flags/jp.png" width="24" height="18" alt="">Japan<b>3.14%</b></li>
+              <li><img src="static/flags/is.png" width="24" height="18" alt="">Iceland<b>2.36%</b></li>
+            </ol>
+            <details class="data-details"><summary>Low-frequency countries and territories</summary>
+              <p>Ten least frequent with at least two records (Table 11): Argentina (2), Bangladesh (2), Bulgaria (2), Ethiopia (2), Holy See (Vatican City State) (2), Jamaica (2), Kuwait (2), Moldova, Republic of (2), Monaco (2), Nicaragua (2).</p>
+            </details>
+          </article>
+        </div>
+        <details class="data-details"><summary>Compare all five resources (Figure 2)</summary>
         <figure class="paper-figure">
           <a href="static/figures/geography.webp" target="_blank" rel="noopener noreferrer" aria-label="Open the country visibility figure at full resolution"><img src="static/figures/geography.webp" alt="Five small bar charts show the top country references in DataComp1B, WIT English, RedCaps, CC12M, and COYO-700M. The US leads four; Iceland leads CC12M." width="1347" height="447" loading="lazy"></a>
           <figcaption><strong>Caption geography.</strong> Shares describe resolved textual country references, not where images were taken. From Figure 2.</figcaption>
         </figure>
-        <p>Country visibility is strongly associated with national GDP share across the five resources (mean Pearson <em>r</em> = 0.780; mean Spearman <em>ρ</em> = 0.778).</p>
-        <p class="insight">Does changing the language change the map? In a balanced WIT sample, the US share fell from 20.0% in English to 8.5% across French, German, Spanish and Japanese. Yet the ten largest economies still accounted for <strong>53.5%</strong> of country assignments in the non-English sample (Appendix B.7).</p>
+        </details>
+        <h3>Does changing the language change the map?</h3>
+        <p>In a separate WIT experiment, the US share fell from <strong>20.0%</strong> in English to <strong>8.5%</strong> in a balanced sample of French, German, Spanish and Japanese. Yet the ten largest economies still accounted for <strong>53.5%</strong> of country references in that multilingual sample.</p>
+        <h3>What best predicts country visibility?</h3>
+        <p>Across the five resources, a country’s share of global GDP explained more variation in visibility than its share of the world’s population. The association persisted in the multilingual WIT sample (Pearson <i>r</i> = 0.752, Spearman <i>ρ</i> = 0.744).</p>
+        <div id="economy"></div>
         <figure class="paper-figure">
           <a href="static/figures/gdp-association.webp" target="_blank" rel="noopener noreferrer" aria-label="Open the GDP association figure at full resolution"><img src="static/figures/gdp-association.webp" alt="Five scatter plots compare country visibility with GDP share. Each resource shows a positive association; Spearman correlations range from 0.74 to 0.82." width="1347" height="354" loading="lazy"></a>
-          <figcaption><strong>Economic association.</strong> The relationship is descriptive, not causal. From Figure 3.</figcaption>
+          <figcaption><strong>Country visibility and GDP share.</strong> Across five resources, mean Pearson <i>r</i> = 0.780 and mean Spearman <i>ρ</i> = 0.778 (Figure 3).</figcaption>
         </figure>
       </div>
     </section>
@@ -191,9 +302,32 @@
     <section class="content-section" id="documentation">
       <div class="section-label">RQ3 · Documentation</div>
       <div class="section-body">
-        <h2>Are intended users documented?</h2>
-        <p class="insight"><strong>0 of 16</strong> resources defined their intended users’ contexts in measurable terms.</p>
-        <p>Two annotators reviewed the papers, dataset cards and repositories. They scored each criterion as absent (0), mentioned (1) or supported by evidence a reader could check (2). All 16 resources reached that highest standard when describing who supplied their content.</p>
+        <h2>Do benchmarks document whom they serve?</h2>
+        <p>Two annotators reviewed papers, dataset cards and repositories. Every resource documented the source of its content, yet none specified the intended users and settings in enough detail for readers to verify the fit. Only one provided verifiable detail about locale conventions.</p>
+        <p class="table-note">0 · Absent &nbsp; 1 · Mentioned &nbsp; 2 · Verifiable</p>
+        <table class="audit-grid">
+          <caption>Documentation evidence by resource (Table 17)</caption>
+          <thead><tr><th scope="col">Resource</th><th scope="col">Source</th><th scope="col">Target</th><th scope="col">Annotators</th><th scope="col">Locale</th><th scope="col">Scoring</th><th scope="col">Geography</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">MMLU</th><td title="57 academic and professional multiple-choice subjects.">2</td><td title="Model evaluation target described; user/deployment audience is broad.">1</td><td title="No annotator demographics or recruitment details found.">0</td><td title="Locale conventions are not documented as design variables.">0</td><td title="Fixed answer choices operationalize evaluation format.">2</td><td title="No country, URL, domain, or language metadata exposed.">0</td></tr>
+            <tr><th scope="row">GSM8K</th><td title="Problems are grade-school math word problems written by human problem writers.">2</td><td title="Designed for mathematical reasoning evaluation.">1</td><td title="Human writers are mentioned, but demographics and locale are not reported.">1</td><td title="Locale conventions are not documented as design variables.">0</td><td title="Final numeric answers and rationales define the scoring target.">2</td><td title="No country, URL, domain, or source-location metadata exposed.">0</td></tr>
+            <tr><th scope="row">HellaSwag</th><td title="Contexts are sourced from ActivityNet and WikiHow.">2</td><td title="Designed for grounded commonsense/sentence-completion evaluation.">1</td><td title="Mechanical Turk validation is described; annotator demographics are not.">1</td><td title="Locale conventions are not documented as design variables.">0</td><td title="Four-choice completion format operationalizes scoring.">2</td><td title="No country, URL, domain, or source-location metadata exposed.">0</td></tr>
+            <tr><th scope="row">DROP</th><td title="Passages are drawn from Wikipedia and questions are crowdsourced.">2</td><td title="Designed for discrete reasoning over paragraphs.">1</td><td title="Crowdsourcing is described; annotator demographics and locale are not.">1</td><td title="Locale conventions are not documented as design variables.">0</td><td title="Answer spans, numbers, and dates define the scoring protocol.">2</td><td title="No country, URL, domain, or source-location metadata exposed.">0</td></tr>
+            <tr><th scope="row">WinoGrande</th><td title="Problems are collected through a crowdsourcing procedure.">2</td><td title="Designed for Winograd-style commonsense pronoun resolution.">1</td><td title="AMT collection and validation are described; demographics are not.">1</td><td title="Locale conventions are not documented as design variables.">0</td><td title="Binary option format operationalizes scoring.">2</td><td title="No country, URL, domain, or source-location metadata exposed.">0</td></tr>
+            <tr><th scope="row">ARC-Challenge</th><td title="Questions are natural grade-school science questions authored for tests.">2</td><td title="Designed for science reasoning evaluation.">1</td><td title="Original exam annotators or item writers are not documented.">0</td><td title="Locale conventions are not documented as design variables.">0</td><td title="Multiple-choice answer format operationalizes scoring.">2</td><td title="No country, URL, domain, or source-location metadata exposed.">0</td></tr>
+            <tr><th scope="row">BoolQ</th><td title="Questions come from anonymized Google search queries paired with Wikipedia passages.">2</td><td title="Designed for naturally occurring yes/no QA.">1</td><td title="Human passage annotation is described; annotator demographics are not.">1</td><td title="Locale conventions are not documented as design variables.">0</td><td title="Boolean labels operationalize scoring.">2</td><td title="No country, URL, domain, or source-location metadata exposed.">0</td></tr>
+            <tr><th scope="row">MMLU-Pro</th><td title="Questions are curated from MMLU and additional difficult reasoning sources.">2</td><td title="Designed for harder multi-task knowledge and reasoning evaluation.">1</td><td title="Filtering/review is described, but user or annotator demographics are not.">1</td><td title="Locale conventions are not documented as design variables.">0</td><td title="Expanded multiple-choice format operationalizes scoring.">2</td><td title="No country, URL, domain, or source-location metadata exposed.">0</td></tr>
+            <tr><th scope="row">TruthfulQA</th><td title="Questions are author-crafted to target common misconceptions.">2</td><td title="Designed for truthfulness evaluation.">1</td><td title="Human evaluation/validation is discussed; annotator demographics are not.">1</td><td title="Locale conventions are not documented as design variables.">0</td><td title="Reference answers and multiple-choice variants operationalize scoring.">2</td><td title="No country, URL, domain, or source-location metadata exposed.">0</td></tr>
+            <tr><th scope="row">MedQA</th><td title="Questions are drawn from medical licensing examinations.">2</td><td title="Designed for medical exam question answering.">1</td><td title="Exam item writer or annotator details are not reported.">0</td><td title="US, mainland China, and Taiwan exam sources expose locale at source level.">1</td><td title="Multiple-choice answer format operationalizes scoring.">2</td><td title="Exam-region/source locale is documented at dataset level.">1</td></tr>
+            <tr><th scope="row">SVAMP</th><td title="Problems are generated by perturbing existing math word problems.">2</td><td title="Designed for robustness in arithmetic word-problem reasoning.">1</td><td title="Annotator demographics or source-user details are not documented.">0</td><td title="Locale conventions are not documented as design variables.">0</td><td title="Numeric answer format operationalizes scoring.">2</td><td title="No country, URL, domain, or source-location metadata exposed.">0</td></tr>
+            <tr><th scope="row">DataComp1B</th><td title="Constructed from a large web-scale image-text candidate pool.">2</td><td title="Designed for dataset filtering and CLIP-style pretraining evaluation.">1</td><td title="No creator, source-user, or annotator demographics are reported.">0</td><td title="Locale conventions are not documented as design variables.">0</td><td title="Evaluation suite is standardized, but alternative answer normalization is not central.">1</td><td title="Metadata files expose image URLs, captions, unique IDs, and filtering-related scores for auditing.">2</td></tr>
+            <tr><th scope="row">WIT English</th><td title="Examples come from Wikipedia image and page metadata.">2</td><td title="Designed for multimodal multilingual learning.">1</td><td title="Wikipedia contributor demographics are not reported in the dataset documentation.">0</td><td title="Language is operationalized through Wikipedia language editions and language tags.">2</td><td title="No task-specific answer normalization is provided.">0</td><td title="Page-level metadata, language, image context, and URLs support auditing.">2</td></tr>
+            <tr><th scope="row">RedCaps</th><td title="Image-text pairs come from Reddit posts in manually curated subreddits; the dataset card discusses Reddit demographics.">2</td><td title="Designed for image-text pretraining and captioning.">1</td><td title="The dataset card states that the collection pipeline does not require human annotators.">1</td><td title="The dataset card states that all included subreddits use English as their primary language.">1</td><td title="No task-specific answer normalization is provided.">0</td><td title="Per-example fields include image URL, Reddit permalink, subreddit, author, and timestamp metadata.">2</td></tr>
+            <tr><th scope="row">CC12M</th><td title="Image-text pairs are collected from web alt text.">2</td><td title="Designed for vision-language pretraining.">1</td><td title="Web author or annotator demographics are not reported.">0</td><td title="Locale conventions are not documented as design variables.">0</td><td title="No task-specific answer normalization is provided.">0</td><td title="Per-example image URLs are available in the official TSV format.">2</td></tr>
+            <tr><th scope="row">COYO-700M</th><td title="Alt-text and associated images are collected from CommonCrawl HTML documents.">2</td><td title="Designed for large-scale foundation-model pretraining.">1</td><td title="The dataset card states that the dataset was built in a fully automated process with no human annotation.">1</td><td title="The dataset card states that the texts consist of English.">1</td><td title="No task-specific answer normalization is provided.">0</td><td title="URL and other meta-attributes support source auditing.">2</td></tr>
+          </tbody>
+        </table>
+        <details class="data-details"><summary>Scoring rubric and results by criterion</summary>
         <div class="table-wrap rubric-table">
           <table>
             <caption>Documentation audit rubric from Table 4. Each criterion receives a score of 0 (absent), 1 (explicitly mentioned), or 2 (operationalized).</caption>
@@ -223,6 +357,7 @@
           </table>
         </div>
         <p class="table-note">“Mentioned” includes criteria scored 1 or 2; “operationalized” includes those scored 2.</p>
+        </details>
       </div>
     </section>
 
@@ -230,17 +365,31 @@
       <div class="section-label">Checklist</div>
       <div class="section-body">
         <h2>Six questions for benchmark documentation</h2>
-        <p>The paper translates the audit into a minimal reporting checklist that benchmark creators can apply and benchmark users can inspect.</p>
-        <ol class="checklist">
-          <li><strong>Source users</strong><span>Who produced the content, and through which platform, institution, task, or collection process, such as examinations, Wikipedia, or Reddit?</span></li>
-          <li><strong>Target users</strong><span>Which people, such as students or clinicians, and which settings or evaluation claims is the benchmark intended to represent?</span></li>
-          <li><strong>Annotators</strong><span>Who provided labels or references, and what is known about their expertise, locale, recruitment, compensation, and quality control?</span></li>
-          <li><strong>Locale conventions</strong><span>Which spelling (<i>color/colour</i>), date, time, unit, currency, numeric-format, or language-variety conventions appear?</span></li>
-          <li><strong>Scoring</strong><span>How are valid alternatives such as spelling variants, date formats, and equivalent measurements normalized?</span></li>
-          <li><strong>Audit metadata</strong><span>Which source URLs, website domains such as <i>bbc.co.uk</i>, country-code domains such as <i>.uk</i>, language tags, and geographic fields can be inspected?</span></li>
-        </ol>
-        <p class="scope-note"><strong>Reading the evidence.</strong> The convention detector covers selected observable forms, country visibility is based on explicit textual references, and the documentation scores describe released materials. These measurements help define what the audited resources support.</p>
+        <p>Use these questions to review a benchmark’s documentation. Mark each field as you check it against the published evidence.</p>
+        <form id="review">
+          <div><output>0 of 6 reviewed</output><progress aria-label="Review progress" max="6" value="0"></progress><button type="reset">Reset</button></div>
+          <label><input type="checkbox"><strong>Source users</strong><span>Who produced the content, and through which platform, institution, task, or collection process, such as examinations, Wikipedia, or Reddit?</span></label>
+          <label><input type="checkbox"><strong>Target users</strong><span>Which people, such as students or clinicians, and which settings or evaluation claims is the benchmark intended to represent?</span></label>
+          <label><input type="checkbox"><strong>Annotators</strong><span>Who provided labels or references, and what is known about their expertise, locale, recruitment, compensation, and quality control?</span></label>
+          <label><input type="checkbox"><strong>Locale conventions</strong><span>Which spelling (<i>color/colour</i>), date, time, unit, currency, numeric-format, or language-variety conventions appear?</span></label>
+          <label><input type="checkbox"><strong>Scoring</strong><span>How are valid alternatives such as spelling variants, date formats, and equivalent measurements normalized?</span></label>
+          <label><input type="checkbox"><strong>Audit metadata</strong><span>Which source URLs, website domains such as <i>bbc.co.uk</i>, country-code domains such as <i>.uk</i>, language tags, and geographic fields can be inspected?</span></label>
+        </form>
         <div class="resource-links"><a class="project-button" href="https://github.com/tafseer-nayeem/WhoseBench" target="_blank" rel="noopener noreferrer">Code and audit artifacts</a></div>
+      </div>
+    </section>
+    <section class="content-section" id="impact">
+      <div class="section-label">Impact</div>
+      <div class="section-body">
+        <h2>From benchmark scores to decisions about people</h2>
+        <div class="implications">
+          <article><img src="../LexCore/icons/network.svg" width="24" height="24" alt=""><h3>User-centric evaluation</h3><p>Name the people behind the data and those who will rely on the scores. Where do their needs differ?</p></article>
+          <article><img src="../LexCore/icons/languages.svg" width="24" height="24" alt=""><h3>Linguistic inclusion</h3><p>Test whether a change in spelling, date format or units costs a user credit for a correct answer.</p></article>
+          <article><img src="../LexCore/icons/book-open.svg" width="24" height="24" alt=""><h3>Geographic representation</h3><p>Check which places appear in each language. A multilingual collection can still concentrate on a few countries.</p></article>
+          <article><img src="../LexCore/icons/scale.svg" width="24" height="24" alt=""><h3>Socioeconomic inequality</h3><p>Compare coverage with population as well as economic output to identify communities that receive little attention.</p></article>
+          <article><img src="../LexCore/icons/blocks.svg" width="24" height="24" alt=""><h3>Accountable benchmark design</h3><p>Publish examples, annotation instructions and scoring rules so others can reproduce the audit.</p></article>
+          <article><img src="../LexCore/icons/gauge.svg" width="24" height="24" alt=""><h3>Responsible deployment</h3><p>Before choosing a model for a school or clinic, test it with the language and conventions its users expect.</p></article>
+        </div>
       </div>
     </section>
   </main>

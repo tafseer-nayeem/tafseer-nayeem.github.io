@@ -1,0 +1,73 @@
+.whose .stat-strip { grid-template-columns: repeat(6,1fr); max-width: 980px; }
+.whose .stat-strip li { display:flex; padding: 0 8px; gap:4px; }
+.whose .stat-strip span { max-width: 115px; line-height:1.35; text-align:center; }
+.whose .concept-flow { margin: 22px 0; }
+.whose .concept-flow strong { font: bold 22px Georgia,serif; color:var(--accent); }
+.whose .concept-flow small { font-size:13px; }
+.whose .concept-flow div:last-child strong { color:var(--secondary); }
+.whose [hidden] { display:none; }
+.whose :is(button,select,input) { cursor:pointer; font:inherit; }
+.whose :is(#signals,#countries,#economy,#score-test,.examples-table) {
+  padding:16px; margin:18px 0; border:1px solid var(--rule); border-radius:6px; background:white;
+}
+.choices, #review > div { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+.whose :is(.choices button,#review button,#score-test select) {
+  font-size:14px; font-weight:600; color:var(--accent); background:#f1f6f5;
+  border:1px solid transparent; border-radius:4px; padding:7px 10px; max-width:100%;
+}
+.whose .choices button:hover, #review button:hover { border-color:var(--accent); }
+.whose .choices button[aria-pressed=true] { color:white; background:var(--accent); }
+.bars p, #countries h4 { margin:14px 0 8px; font-size:14px; color:var(--muted); }
+.bars > div, .ranking li {
+  display:grid; align-items:center; gap:10px; min-height:32px; font-size:14px;
+  grid-template-columns: 145px 1fr 64px; font-variant-numeric:tabular-nums;
+}
+.bars b, .ranking b { text-align:right; color:var(--accent); }
+.ranking { padding:0; counter-reset:rank; margin:0; }
+.ranking li { grid-template-columns:22px 24px 130px 1fr 64px; }
+.ranking li::before { counter-increment:rank; content:counter(rank); color:var(--muted); }
+.ranking img { box-shadow:0 0 0 1px #0001; border-radius:2px; }
+.bars div span:nth-child(2), .ranking span {
+  height:10px; border-radius:2px;
+  background:linear-gradient(to right,var(--bar,#26786c) var(--fill),#edf2f1 var(--fill));
+}
+#score-test .bars div:last-child { --bar:var(--secondary); }
+.whose .audit-grid { width:100%; table-layout:fixed; border-spacing:3px; font-size:13px; }
+.audit-grid caption { text-align:left; color:var(--muted); padding-bottom:8px; }
+.audit-grid th:first-child { width:18%; text-align:left; }
+.whose .audit-grid button {
+  display:block; width:100%; color:#526069; background:#edf1f3;
+  border:0; padding:6px 0; border-radius:3px; font-weight:650;
+}
+.whose .audit-grid button[data-score="1"] { background:#f8e5d6; color:#843e1a; }
+.whose .audit-grid button[data-score="2"] { background:#176557; color:white; }
+.audit-grid button:is(:hover,[aria-pressed=true]) { outline:2px solid #133737; outline-offset:1px; }
+.evidence { display:grid; padding:10px; border-left:3px solid var(--accent); background:#f5f9f8; font-size:14px; }
+#review { accent-color:var(--accent); font-size:15px; }
+#review progress { flex:1; width:4rem; height:10px; }
+#review label { cursor:pointer; display:grid; grid-template-columns:20px 150px 1fr; gap:8px; padding:14px 0; border-bottom:1px solid var(--rule); }
+#review input { margin:4px 0; width:16px; height:16px; }
+.implications { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.implications article { border-top:1px solid var(--rule); padding:16px 0 0 36px; }
+.implications img { float:left; margin-left:-36px; }
+.implications h3 { margin:0 0 6px; font-size:17px; color:var(--accent); }
+.implications p { margin:0; font-size:15px; }
+@media (max-width:1050px) {
+  .whose .site-nav { flex-direction:column; gap:0; }
+  .whose .nav-links { justify-content:center; flex-wrap:wrap; }
+  .whose .content-section { grid-template-columns:1fr; }
+  .whose section[id] { scroll-margin-top:140px; }
+}
+@media (max-width:760px) {
+  .whose .stat-strip { grid-template-columns:repeat(3,1fr); row-gap:15px; }
+  .whose .stat-strip li { align-items:center; }
+  .whose .audit-grid { font-size:12px; border-spacing:1px 3px; }
+  .audit-grid th:first-child { width:30%; overflow-wrap:anywhere; }
+  .audit-grid thead th:not(:first-child) { writing-mode:vertical-rl; transform:rotate(180deg); padding:4px; }
+  .bars > div, .ranking li { gap:5px; font-size:12px; grid-template-columns:99px 1fr 48px; }
+  .ranking li { grid-template-columns:16px 24px 96px 1fr 48px; }
+  .whose :is(#signals,#countries,#economy,#score-test,.examples-table) { padding:10px; }
+  #review label { grid-template-columns:20px 1fr; }
+  #review span { grid-column:2; }
+  .implications { grid-template-columns:1fr; }
+}
