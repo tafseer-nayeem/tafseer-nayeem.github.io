@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Back to the Roots? Rethinking Multilingual LLMs through Foundational Learner Vocabulary | ICLR 2027</title>
-  <meta name="description" content="Explore LexCore across 105 languages and LIFT, a method for extending multilingual tokenizers with foundational learner words.">
+  <meta name="description" content="LexCore connects human language learning and multilingual language modeling. Explore how learner vocabulary across 105 languages guides more equitable tokenizer design.">
   <link rel="icon" href="../images/site-logo.png">
   <link rel="stylesheet" href="../LLM-structural-bias/static/css/index.css">
   <link rel="stylesheet" href="../assets/css/studies.css?v=4">
@@ -48,15 +48,16 @@
   <section class="content-section" id="overview">
     <div class="section-label">Overview</div>
     <div class="section-body">
-      <h2>Do multilingual models know the words learners need first?</h2>
-      <p>Words like <em>house</em>, <em>water</em> and <em>book</em> help a beginner start a conversation. A language model may have a single token for one of these words in English, yet need several pieces for its translation.</p>
-      <p>We use the words people learn early to study how multilingual models represent meaning. We then use those same words to guide <strong>LIFT</strong>, an algorithm that expands a tokenizer’s vocabulary while protecting the languages that would otherwise gain the least.</p>
+      <h2>Do multilingual models support the words learners need first?</h2>
+      <p>When learning a new language, people often connect an unfamiliar word to one they already know. An English speaker learning French might connect <em>maison</em> to <em>house</em>. How readily can a multilingual model make that connection when its tokenizer splits one word into several pieces?</p>
+      <p>We connect <strong>human language learning and multilingual language modeling</strong> by asking which words deserve a place in a model’s vocabulary. With <strong>LexCore</strong>, we measure how well tokenizers preserve foundational words across languages and how easily models retrieve their translations.</p>
+      <p>These findings guided the design of <strong>LIFT</strong>, an algorithm that adds learner words to an existing tokenizer and distributes the benefits across languages.</p>
       <nav class="pathway" aria-label="Four stages of the study">
         <a href="#coverage">Fragmentation</a><a href="#grounding">Lexical grounding</a><a href="#lift">LIFT</a><a href="#results">Downstream impact</a>
       </nav>
       <figure class="figure figure-pipeline">
         <a class="figure-link" href="../images/publication/lexcore-overview.webp"><img src="../images/publication/lexcore-overview.webp" width="1488" height="788" alt="Four stages: tokenizer audit, bilingual retrieval, vocabulary selection and multilingual model training."></a>
-        <figcaption><span>Figure 1</span> From the words a tokenizer splits to the choices a developer can make about its vocabulary.</figcaption>
+        <figcaption><span>Figure 1</span> Learner vocabulary guides all four stages: measuring fragmentation, testing lexical grounding, selecting new tokens and evaluating the adapted model.</figcaption>
       </figure>
     </div>
   </section>
@@ -64,7 +65,8 @@
   <section class="content-section" id="lexicon">
     <div class="section-label">LexCore</div>
     <div class="section-body">
-      <h2>What words do learners encounter first?</h2>
+      <h2>LexCore: A human-centered foundation</h2>
+      <p>Which words help a beginner understand a sentence, ask a question or describe their surroundings? We started with vocabulary lists compiled for language learners. They give us a way to assess a model’s vocabulary independently of which words dominate its training data.</p>
       <p>LexCore links about 1,000 common words per language to their English counterparts. Its 105 languages cover an estimated <strong>86.2% of the world’s non-English-speaking population</strong>. We audited the 53 languages that also appear in the Aya Dataset.</p>
       <div class="lab" id="words" hidden>
         <h3>One concept across languages</h3>
@@ -127,7 +129,7 @@
     <div class="section-label">03 · LIFT</div>
     <div class="section-body">
       <h2>Which words deserve a place in the vocabulary?</h2>
-      <p>Adding the words that save the most tokens overall can leave some languages behind. LIFT asks how much of each language’s extra work we can remove with the space available.</p>
+      <p>Choosing words that save the most tokens overall can concentrate the benefits in a few languages. LIFT makes <strong>linguistic equity</strong> part of the selection rule: with a limited number of new slots, how much can we reduce splitting in the language that benefits least?</p>
       <ol class="steps">
         <li><b>Identify</b>Find the learner words that the existing tokenizer splits.</li>
         <li><b>Measure</b>A word split into four tokens contributes three extra pieces. Add up those pieces for each language.</li>
@@ -181,14 +183,15 @@
   <section class="content-section" id="impact">
     <div class="section-label">Broader impact</div>
     <div class="section-body">
-      <h2>What can language learners teach model developers?</h2>
+      <h2>What learners teach us about model design</h2>
+      <p>By the time a developer starts adapting a model to a new language, the tokenizer already determines which words it can read in one piece. Our results point to an earlier opportunity to improve multilingual support: deciding which words become tokens in the first place.</p>
       <div class="lessons">
-        <article><img src="icons/book-open.svg" alt="" width="23" height="23"><h3>Start with everyday words</h3><p>Learner lists give developers a way to check support for basic vocabulary independently of how often words occur online.</p></article>
-        <article><img src="icons/languages.svg" alt="" width="23" height="23"><h3>Look across scripts</h3><p>Break down coverage by script, language family and resource level. Two languages can share a tokenizer and receive very different support.</p></article>
-        <article><img src="icons/network.svg" alt="" width="23" height="23"><h3>Test meaning as well as length</h3><p>A bilingual retrieval test shows whether a model can connect the pieces of a familiar word to its translation.</p></article>
-        <article><img src="icons/scale.svg" alt="" width="23" height="23"><h3>Give every language a stake</h3><p>A vocabulary choice that saves many tokens in one language can leave another untouched. LIFT gives the least improved language a voice in that choice.</p></article>
-        <article><img src="icons/blocks.svg" alt="" width="23" height="23"><h3>Build on existing models</h3><p>Developers can extend a tokenizer and reuse the model’s embeddings. Continued training then helps the model use the new words.</p></article>
-        <article><img src="icons/gauge.svg" alt="" width="23" height="23"><h3>Measure what readers receive</h3><p>Reporting words per second alongside tokens per second makes the effect of splitting words visible in a speed comparison.</p></article>
+        <article><img src="icons/book-open.svg" alt="" width="23" height="23"><h3>Human-centered vocabulary design</h3><p>Language-learning resources can inform the basic units of multilingual models. Reserving one in six vocabulary slots for LexCore words increased learner-word coverage 7.6 times without enlarging the vocabulary.</p></article>
+        <article><img src="icons/languages.svg" alt="" width="23" height="23"><h3>Linguistic equity</h3><p>Gemma-3’s retention rate for foundational words was roughly twice as high in high-resource languages as in low-resource languages. Comparing scripts and language families reveals gaps that a single multilingual score can hide.</p></article>
+        <article><img src="icons/network.svg" alt="" width="23" height="23"><h3>Lexical grounding</h3><p>Even among words of similar frequency, models retrieved the correct translation less often when the target word split into many pieces. This gives developers a way to test how well a model connects words across languages.</p></article>
+        <article><img src="icons/scale.svg" alt="" width="23" height="23"><h3>Fair vocabulary allocation</h3><p>Suppose one vocabulary expansion reduces splitting by 40% in one language and 5% in another. A second reduces it by 15% in both. For these two languages, LIFT favors the second choice.</p></article>
+        <article><img src="icons/blocks.svg" alt="" width="23" height="23"><h3>Efficient model adaptation</h3><p>Developers can extend an existing tokenizer and initialize new words from the pieces the model already knows. In Gemma-3 4B, this approach improved translation and information parity over continued training alone.</p></article>
+        <article><img src="icons/gauge.svg" alt="" width="23" height="23"><h3>Quality and efficiency</h3><p>With LIFT-3K, Gemma-3 translated more accurately and produced more words per second, even as its token rate fell. Measuring both rates gives a clearer picture of how quickly a reader receives a translation.</p></article>
       </div>
     </div>
   </section>
