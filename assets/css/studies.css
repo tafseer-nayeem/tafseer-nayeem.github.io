@@ -152,7 +152,7 @@ html {scroll-padding-top:calc(var(--nav-height, 76px) + 8px)}
 .study .hero h1 {font-family:Optima,"Trebuchet MS",system-ui,sans-serif;margin-inline:auto;color:var(--accent)}
 .study .hero h1 em {font-style:normal;color:var(--secondary)}
 .study .hero .subtitle {text-wrap:balance;max-width:690px;margin-inline:auto}
-.study .institution {width:144px;max-width:100%;height:auto;vertical-align:middle;mix-blend-mode:multiply}
+.study .institution {width:152px;max-width:100%;height:auto;vertical-align:middle;mix-blend-mode:multiply}
 .study .hero .venue {
   display:block;
   width:fit-content;
