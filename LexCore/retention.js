@@ -13,6 +13,25 @@ const retention = {
   "DeepSeek-V3.2": [9.5,17.7,1.9,0.9,9.9,3.8,23.3,23.9,13.5,7.2,27.6,25.9,3.1,0.3,19.2,30,1.2,12.8,23.3,16.2,10.9,14.6,35.2,17.2,0.3,15.6,4.5,5.2,0.5,1,12,10.6,14,0.5,8.9,8.8,5.7,8.6,0.9,11.3,13.1,10.4,23.2,0.3,0.2,32.6,11.2,7.6,6.9,9.7,3.5,25.1,5.7]
 };
 
+const modelIcons = {
+  'GPT-4': 'openai.png', 'GPT-5': 'openai.png', 'gpt-oss-120b': 'openai.png',
+  'aya-expanse-32b': 'cohere.svg', 'Ministral-3-14B': 'mistral-color.svg',
+  'Llama-3.1-70B': 'meta-color.svg', 'Qwen3-32B': 'qwen-color.svg',
+  'gemma-3-27b': 'gemma.svg', 'Olmo-3-1125-32B': 'allenai.png', 'DeepSeek-V3.2': 'deepseek-color.svg'
+};
+
+function modelLabel(model) {
+  const label = document.createElement('strong');
+  const image = new Image(18, 18);
+  const icon = modelIcons[model];
+  const path = icon === 'cohere.svg' ? '' : ['gemma.svg','allenai.png'].includes(icon)
+    ? '../LLM-structural-bias/static/images/models/' : '../CineSubBench/static/images/models/';
+  image.src = path + icon;
+  image.alt = '';
+  label.append(image, model);
+  return label;
+}
+
 const matrix = document.querySelector('#retention');
 const selectors = [...matrix.querySelectorAll('select')];
 const results = matrix.querySelector('[aria-live]');
@@ -22,9 +41,7 @@ function compare() {
   for (const [model, scores] of Object.entries(retention)) {
     const row = document.createElement('div');
     row.className = 'token-row';
-    const label = document.createElement('strong');
-    label.textContent = model;
-    row.append(label);
+    row.append(modelLabel(model));
     for (const i of [a,b]) {
       const cell = document.createElement('span');
       cell.style.setProperty('--score', scores[i] + '%');

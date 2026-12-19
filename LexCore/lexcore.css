@@ -1,0 +1,78 @@
+.lex .stat-strip {grid-template-columns:repeat(6,1fr);max-width:1000px}
+.lex .stat-strip li {display:flex;align-items:center;text-align:center;padding:5px;gap:3px}
+.lex .section-body {min-width:0}
+.lex .section-label {font-size:12px}
+.lex .figure {margin:20px auto}
+.lex .composition {max-width:515px}
+.lex h3 {font:700 21px/1.25 Georgia,serif;color:var(--accent);margin:24px 0 10px}
+.lex .lab h3 {margin-top:0}
+.lex .lab {border-color:#cbcfe3}
+.lex .lab:last-child {margin-bottom:0;border-bottom:none;padding-bottom:0}
+.lex .content-section:nth-child(even) .lab {background:white;padding:22px}
+.lex summary {font-weight:650;color:var(--accent);cursor:pointer;padding-block:10px}
+.lex summary:hover {color:var(--secondary)}
+.lex .formula {text-align:center;font:20px/2 Georgia,serif;color:var(--accent)}
+.lex .formula sub {font-size:12px}
+.lex .skip-link:focus {z-index:12}
+.pathway {display:flex;justify-content:space-between;gap:8px;margin:24px 0}
+.pathway a {color:var(--accent);font-size:14px;font-weight:700;text-decoration:none;border-top:3px solid currentColor;flex:auto;padding:9px 0}
+.pathway a:nth-child(even) {color:var(--secondary)}
+.pathway a:not(:last-child)::after {content:"\2192";float:right;margin-right:6px}
+.pathway a:hover {text-decoration:underline}
+.pickers {display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+.pickers label {color:#495566;font:600 13px system-ui;min-width:0}
+.lex .pickers select {display:block;width:100%;margin:4px 0 0}
+#words .pickers,.translations {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.translations {font:600 23px/1.6 Georgia,serif;color:var(--secondary);margin-bottom:14px}
+.translations bdi {overflow-wrap:anywhere;text-align:center}
+.lex .token-row strong,.plot strong {display:flex;gap:7px;align-items:center;font-weight:600}
+.lex strong img {object-fit:contain}
+.plot {margin-block:16px}
+.plot > div {display:grid;grid-template-columns:185px 1fr 68px;align-items:center;gap:9px;padding:6px 0;font:14px/1.4 system-ui;font-variant-numeric:tabular-nums}
+.plot > div:hover {background:#edf4f7}
+.plot span {background:#e6e9f4}
+.plot i {display:block;height:11px;background:var(--accent)}
+.plot b {text-align:right}
+#ranking .plot i,#downstream .plot i,#same-size .plot > div:last-child i,
+#training .plot > div:nth-child(3) i,#allocation .injected i {background:var(--secondary)}
+#allocation .plot > div:last-child i {background:#73798c}
+.lex .long-run {font-size:14px;cursor:pointer}
+.lex input {accent-color:var(--secondary)}
+.steps {list-style:none;counter-reset:step;padding-left:18px;margin:24px 0 8px}
+.steps li {position:relative;padding:0 0 20px 32px;border-left:2px solid #9ecac9;counter-increment:step}
+.steps li:last-child {border-color:transparent}
+.steps li:before {content:counter(step);position:absolute;left:-18px;top:-3px;width:34px;font:bold 15px/34px system-ui;text-align:center;background:var(--secondary);color:white;border-radius:50%}
+.steps b {display:block;color:var(--accent)}
+.lessons {display:grid;grid-template-columns:repeat(2,1fr);gap:22px 30px;margin-top:24px}
+.lessons article {border-top:2px solid var(--line)}
+.lessons h3 {margin:14px 0 6px;font-size:19px}
+.lessons p {margin:0;font-size:15px}
+@media(max-width:980px){
+ .lex .site-nav {flex-direction:column;gap:3px}
+ .lex .nav-links {justify-content:center;flex-wrap:wrap}
+ .lex .content-section {grid-template-columns:minmax(0,1fr);gap:10px}
+ .lex .section-body {max-width:none}
+}
+@media(max-width:760px){
+ .lex .stat-strip {grid-template-columns:repeat(3,1fr)}
+ .lex .stat-strip li {justify-content:flex-start}
+ .lex .stat-strip li:not(:nth-child(3n+1)) {border-left:1px solid var(--line)}
+ .lex .content-section:nth-child(even) .lab {padding:14px 10px}
+ .lex #retention .token-row:first-child {top:var(--nav-height,100px)}
+ .plot > div {grid-template-columns:minmax(0,1fr) 65px;gap:4px}
+ .plot span {grid-area:2 / 1 / 3 / 3}
+ .plot i {height:7px}
+ .pickers label {flex:1 1 160px}
+ .pathway {display:grid;grid-template-columns:repeat(2,1fr)}
+ .pathway a {font-size:13px}
+ .pathway a::after {display:none}
+ .lessons {grid-template-columns:1fr}
+ #words .pickers,.translations {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .translations bdi {font-size:19px}
+ .translations bdi::before {content:attr(data-name);display:block;font:13px system-ui;color:#435160}
+ .lex .formula {font-size:17px}
+ .lex figcaption {display:block}
+}
+
+.lessons article {padding-left:34px}
+.lessons img {float:left;margin:14px 0 0 -34px}

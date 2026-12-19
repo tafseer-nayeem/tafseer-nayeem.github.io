@@ -90,7 +90,7 @@ if (artwork) {
   const {style} = document.body;
   const colors = ['--accent','--secondary'].map(key => style.getPropertyValue(key));
   const words = theme.contains('english') ? [['color','center','analyze'],['colour','centre','analyse']]
-    : theme.contains('lex') ? [['casa','বই','agua'],['本','ماء','Haus']]
+    : theme.contains('lex') ? [['casa','বই','agua'],['घर','ماء','Haus']]
     : theme.contains('names') ? [['Aisha','Jamal','Emily'],['Ai · es · ha','Ja · len','Emi · lee']]
     : theme.contains('opinion') ? [['“quiet”','“near transit”','“clean”'],['location','service','comfort']]
     : null;

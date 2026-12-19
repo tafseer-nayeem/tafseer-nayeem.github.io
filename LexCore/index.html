@@ -9,14 +9,17 @@
   <link rel="stylesheet" href="../LLM-structural-bias/static/css/index.css">
   <link rel="stylesheet" href="../assets/css/studies.css?v=3">
   <script defer src="../assets/js/studies.js"></script>
-  <script defer src="retention.js"></script>
+  <link rel="stylesheet" href="lexcore.css">
+  <script defer src="data.js"></script>
+  <script defer src="retention.js?v=2"></script>
+  <script defer src="explore.js"></script>
 </head>
 <body class="study lex" style="--accent:#302b72;--secondary:#00797f">
 <a class="skip-link" href="#main">Skip to content</a>
 <nav class="site-nav" aria-label="Page sections">
   <a class="wordmark" href="#top">LexCore <span>+ LIFT</span></a>
   <div class="nav-links">
-    <a href="#lexicon">LexCore</a><a href="#coverage">Coverage</a><a href="#lift">LIFT</a><a href="#results">Results</a><a href="#citation">Citation</a>
+    <a href="#overview">Overview</a><a href="#lexicon">LexCore</a><a href="#coverage">Fragmentation</a><a href="#grounding">Grounding</a><a href="#lift">LIFT</a><a href="#results">Results</a><a href="#impact">Impact</a><a href="#citation">Citation</a>
   </div>
 </nav>
 <header class="hero" id="top">
@@ -34,55 +37,160 @@
   </div>
   <ul class="stat-strip">
     <li><strong>105</strong><span>languages in LexCore</span></li>
-    <li><strong>53</strong><span>languages in the tokenizer audit</span></li>
-    <li><strong>10</strong><span>tokenizers evaluated</span></li>
+    <li><strong>~105K</strong><span>bilingual word pairs</span></li>
+    <li><strong>53</strong><span>languages audited</span></li>
+    <li><strong>10</strong><span>tokenizers</span></li>
+    <li><strong>18</strong><span>embedding models</span></li>
     <li><strong>12</strong><span>downstream languages</span></li>
-    <li><strong>86.2%</strong><span>of the non-English-speaking population covered</span></li>
   </ul>
 </header>
 <main id="main">
-  <section class="content-section" id="lexicon">
-    <div class="section-label">LexCore</div>
+  <section class="content-section" id="overview">
+    <div class="section-label">Overview</div>
     <div class="section-body">
-      <h2>Do models keep a learner’s first words intact?</h2>
-      <p>A word can be familiar to a beginner and still take several tokens to write. LexCore pairs foundational vocabulary in 105 languages with English counterparts. It lets us ask which of those words a model can access directly and which it must assemble from pieces.</p>
+      <h2>Do multilingual models know the words learners need first?</h2>
+      <p>Words like <em>house</em>, <em>water</em> and <em>book</em> help a beginner start a conversation. A language model may have a single token for one of these words in English, yet need several pieces for its translation.</p>
+      <p>We use the words people learn early to study how multilingual models represent meaning. We then use those same words to guide <strong>LIFT</strong>, an algorithm that expands a tokenizer’s vocabulary while protecting the languages that would otherwise gain the least.</p>
+      <nav class="pathway" aria-label="Four stages of the study">
+        <a href="#coverage">Fragmentation</a><a href="#grounding">Lexical grounding</a><a href="#lift">LIFT</a><a href="#results">Downstream impact</a>
+      </nav>
       <figure class="figure figure-pipeline">
-        <a class="figure-link" href="../images/publication/lexcore-overview.webp"><img src="../images/publication/lexcore-overview.webp" width="1488" height="788" alt="LexCore study: tokenization, bilingual retrieval, budgeted vocabulary injection and downstream tests"></a>
-        <figcaption><span>Figure 1</span> LexCore identifies learner words that tokenizers split. LIFT selects which ones to add to the vocabulary.</figcaption>
+        <a class="figure-link" href="../images/publication/lexcore-overview.webp"><img src="../images/publication/lexcore-overview.webp" width="1488" height="788" alt="Four stages: tokenizer audit, bilingual retrieval, vocabulary selection and multilingual model training."></a>
+        <figcaption><span>Figure 1</span> From the words a tokenizer splits to the choices a developer can make about its vocabulary.</figcaption>
       </figure>
     </div>
   </section>
-  <section id="coverage" class="lab">
-    <h2>One vocabulary, uneven coverage</h2>
-    <p>Single-token retention rate (STRR) is the percentage of learner words a tokenizer keeps whole. For Bengali, Gemma-3 retains 28.8% and GPT-4 retains 0.0% at the reported precision. For Japanese, the same tokenizers retain 66% and 8.2%.</p>
-    <p class="insight">Gemma-3 retained <strong>19.62%</strong> of learner words as single tokens on average across 53 languages. Even this top-performing tokenizer split about four in five words.</p>
-    <div id="retention" hidden>
-      <div class="token-row"><strong>Tokenizer</strong><select aria-label="First language"></select><select aria-label="Second language"></select></div>
-      <div aria-live="polite"></div>
-    </div>
-    <small>Table 14 · 53 languages × 10 tokenizers. Each bar spans a scale of 0–100%.</small>
-    <details class="all-scores"><summary>All 53 languages and 10 tokenizers</summary>
-      <div class="heat-scroll" tabindex="0" role="region" aria-label="Single-token retention rates by language and tokenizer"></div>
-    </details>
-  </section>
-  <section class="content-section" id="lift">
-    <div class="section-label">Method</div>
+
+  <section class="content-section" id="lexicon">
+    <div class="section-label">LexCore</div>
     <div class="section-body">
-      <h2>Which words should get a new token?</h2>
-      <p>In bilingual retrieval, the correct translation typically ranked lower as the target word split into more pieces. The association was strongest for lower-resource languages. Summing the embeddings of the pieces gave the most consistent results among the composition methods tested.</p>
-      <p><strong>LIFT</strong> gives priority to languages that would otherwise see the smallest gains. With a limited number of new tokens, it chooses words to maximize the percentage reduction in extra pieces for the language that benefits least.</p>
-      <p class="insight">Can a tokenizer cover more learner words without a larger vocabulary? With the same 30,000 slots and the same training corpus, standard BPE covered <strong>7.32%</strong> of learner words. Reserving 5,000 slots for LexCore raised coverage to <strong>55.61%</strong> (Table 4).</p>
-      <div class="contribution-grid">
-        <article><span>01</span><h3>Measure</h3><p>Find fragmented learner words and count the extra pieces each language needs.</p></article>
-        <article><span>02</span><h3>Allocate</h3><p>Compare candidate words by how much they reduce splitting in each language.</p></article>
-        <article><span>03</span><h3>Adapt</h3><p>Initialize new embeddings from their constituent pieces, then continue pretraining and evaluate on 12 languages.</p></article>
+      <h2>What words do learners encounter first?</h2>
+      <p>LexCore links about 1,000 common words per language to their English counterparts. Its 105 languages cover an estimated <strong>86.2% of the world’s non-English-speaking population</strong>. We audited the 53 languages that also appear in the Aya Dataset.</p>
+      <div class="lab" id="words" hidden>
+        <h3>One concept across languages</h3>
+        <div class="switches" role="group" aria-label="English word"></div>
+        <div class="pickers"></div>
+        <div class="translations" aria-live="polite"></div>
+        <small>Selected entries from LexCore. Each form reflects the translation in the learner list.</small>
+      </div>
+      <p>How closely do these lists reflect other learning materials? Across the 105 languages, CEFR-J covered 94.52% of the English counterparts on average and the New General Service List covered 87.10%. Their mean coverage was <strong>90.81%</strong> (Table 6).</p>
+    </div>
+  </section>
+
+  <section class="content-section" id="coverage">
+    <div class="section-label">01 · Fragmentation</div>
+    <div class="section-body">
+      <h2>Which words survive tokenization intact?</h2>
+      <p>Single-token retention rate (STRR) measures the percentage of distinct learner words a tokenizer keeps whole. Even Gemma-3, the highest-scoring tokenizer, split about four in five words on average.</p>
+      <div class="lab" id="ranking" hidden>
+        <h3>Compare ten tokenizers</h3>
+        <div class="pickers"></div>
+        <div class="plot" aria-live="polite"></div>
+        <small></small>
+      </div>
+      <p class="insight">Gemma-3 kept <strong>27.88%</strong> of learner words whole in high-resource languages, compared with <strong>13.43%</strong> in low-resource languages. The overall average of 19.62% hides a twofold difference.</p>
+      <div class="lab">
+        <h3>Compare individual languages</h3>
+        <div id="retention" hidden>
+          <div class="token-row"><strong>Tokenizer</strong><select aria-label="First language"></select><select aria-label="Second language"></select></div>
+          <div aria-live="polite"></div>
+        </div>
+        <small>Table 14 · 53 languages × 10 tokenizers. Each bar spans a scale of 0–100%.</small>
+        <details class="all-scores"><summary>All 53 languages and 10 tokenizers</summary>
+          <div class="heat-scroll" tabindex="0" role="region" aria-label="Single-token retention rates by language and tokenizer"></div>
+        </details>
       </div>
     </div>
   </section>
-  <section id="results">
-    <section hidden class="lab" data-max="100" data-scales="100,100,50,10" data-options='{"Information parity (%)":[["Original","72.1"],["CPT","74.6"],["CPT + LIFT-3K","75.9"],["CPT + LIFT-5K","75.4"]],"QA (%)":[["Original","46.1"],["CPT","48.1"],["CPT + LIFT-3K","48.9"],["CPT + LIFT-5K","48.6"]],"Translation (chrF)":[["Original","36.3"],["CPT","39.3"],["CPT + LIFT-3K","40.1"],["CPT + LIFT-5K","39.7"]],"Words / second":[["Original","7.70"],["CPT","7.80"],["CPT + LIFT-3K","7.95"],["CPT + LIFT-5K","7.75"]]}'><h2>What changes after continued pretraining?</h2><small>Table 5 · Gemma-3 4B. Adapted variants receive the same 2 billion tokens of continued pretraining (CPT). Higher is better.</small></section>
-    <p>With the same amount of training, adding 3,000 tokens raised information parity from <strong>74.6% to 75.9%</strong> and translation quality from 39.3 to 40.1 chrF. The model processed fewer tokens per second yet wrote more words per second because each word took fewer pieces.</p>
-    <p>Adding more vocabulary alone brought smaller gains. With an extra billion training tokens, however, LIFT-5K achieved the best results among the Gemma-3 variants for parity (76.3%), question answering (49.2%) and translation (40.5 chrF).</p>
+
+  <section class="content-section" id="grounding">
+    <div class="section-label">02 · Lexical grounding</div>
+    <div class="section-body">
+      <h2>Can a model find the translation of a word it splits?</h2>
+      <p>Start with <em>house</em>. Among the French words in the list, how close does <em>maison</em> come to the top? We ranked candidates by the similarity of their input embeddings, the vectors a model uses to represent tokens.</p>
+      <section hidden class="lab" data-max="100" data-options='{"Low frequency":[["One token","38.55%"],["5+ tokens","0.60%"]],"Mid frequency":[["One token","23.43%"],["5+ tokens","0.54%"]],"High frequency":[["One token","15.63%"],["5+ tokens","0.43%"]]}'><h2>How often does the translation rank first?</h2><small>Table 8 · Top-1 retrieval accuracy across 18 models and 53 languages. We group words by frequency within each language.</small></section>
+      <p>Within every frequency group, models found the right translation less often when it took five or more tokens. The decline began earlier in languages with fewer training resources.</p>
+      <figure class="figure">
+        <a href="retrieval.png"><img src="retrieval.png" alt="Translation retrieval by number of subwords, overall and by resource level" loading="lazy"></a>
+        <figcaption><span>Figure 3</span> Mean reciprocal rank gives more credit when the correct translation appears nearer the top.</figcaption>
+      </figure>
+      <h3>How should a model combine the pieces?</h3>
+      <p>We tried adding, averaging, multiplying and taking the elementwise maximum of the vectors. Summing them gave consistently strong results across models. That finding guided how we initialized new tokens in LIFT.</p>
+      <figure class="figure composition">
+        <a href="composition.png"><img src="composition.png" alt="Retrieval scores for four ways of combining subword embeddings across model families" loading="lazy"></a>
+        <figcaption><span>Figure 2</span> How the choice of composition changes retrieval.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="content-section" id="lift">
+    <div class="section-label">03 · LIFT</div>
+    <div class="section-body">
+      <h2>Which words deserve a place in the vocabulary?</h2>
+      <p>Adding the words that save the most tokens overall can leave some languages behind. LIFT asks how much of each language’s extra work we can remove with the space available.</p>
+      <ol class="steps">
+        <li><b>Identify</b>Find the learner words that the existing tokenizer splits.</li>
+        <li><b>Measure</b>A word split into four tokens contributes three extra pieces. Add up those pieces for each language.</li>
+        <li><b>Allocate</b>Choose the words that maximize the smallest percentage reduction across languages. A shared word uses one slot and can benefit several languages.</li>
+        <li><b>Initialize</b>Give each new token the sum of its original subword vectors, then continue training the model.</li>
+      </ol>
+      <details>
+        <summary>The maximin objective and its guarantee</summary>
+        <p>Let <i>S</i> be the words selected from all split forms, <i>B</i> the number of slots, and <i>U</i><sub>ℓ</sub> the total extra pieces in language ℓ. Let <i>I</i><sub>ℓ</sub>(S) count the pieces the selected words remove from that list.</p>
+        <p class="formula">t* = max<sub>|S| ≤ B</sub> min<sub>ℓ : Uℓ &gt; 0</sub> I<sub>ℓ</sub>(S) / U<sub>ℓ</sub></p>
+        <p>At the optimum, every language with split words gets at least a fraction <i>t*</i> of its extra pieces removed from the learner list. The guarantee concerns this list; token counts in running text depend on which words appear.</p>
+      </details>
+      <div class="lab" id="allocation" hidden>
+        <h3>What changes as we add more tokens?</h3>
+        <div class="pickers"></div>
+        <div class="plot" aria-live="polite"></div>
+        <small></small>
+      </div>
+      <p>Adding every eligible word can carry a cost. For Gemma-3 on FLORES+, the greedy expansion raised average token count from 87.1K to 92.3K. LIFT-5K kept it near 87.4K while narrowing differences across languages.</p>
+      <h3>What if the vocabulary cannot grow?</h3>
+      <p>In a separate experiment, we trained tokenizers on the same 54-language corpus and gave each 30,000 slots. Reserving 5,000 slots for learner words increased coverage <strong>7.6 times</strong> over standard byte-pair encoding (BPE).</p>
+      <div class="plot" id="same-size"></div>
+      <small>Table 4 · Share of learner words covered. All five tokenizers have the same vocabulary size.</small>
+    </div>
+  </section>
+  <section class="content-section" id="results">
+    <div class="section-label">04 · Downstream impact</div>
+    <div class="section-body">
+      <h2>Does a better vocabulary improve what a model can do?</h2>
+      <p>We continued pretraining Gemma-3 4B on two billion tokens. Each run used the same mix of languages. We compared the original tokenizer with versions that added 3,000 or 5,000 learner words.</p>
+      <div class="lab" id="training" hidden>
+        <h3>Quality, parity and speed</h3>
+        <div class="pickers"></div>
+        <label class="long-run"><input type="checkbox"> Include LIFT-5K trained on 3 billion tokens</label>
+        <div class="plot" aria-live="polite"></div>
+        <small></small>
+      </div>
+      <p>At two billion tokens, LIFT-3K gave the best balance. Compared with continued pretraining alone, it raised information parity from 74.6% to 75.9% and translation quality from 39.3 to 40.1 chrF. The smaller gain in question answering was statistically uncertain.</p>
+      <p class="insight"><strong>7.95 words/s</strong> LIFT-3K produced more words per second than continued pretraining alone, even though it decoded fewer tokens per second. A reader gets more text when each word takes fewer pieces.</p>
+      <h3>More vocabulary or more training?</h3>
+      <p>With 5,000 new entries, the same training data has to support more new embeddings. An extra billion training tokens took LIFT-5K to the highest parity, translation and question-answering scores among the Gemma-3 runs.</p>
+      <div class="lab" id="downstream" hidden>
+        <h3>How did LIFT-3K perform in each language?</h3>
+        <div class="pickers"></div>
+        <div class="plot" aria-live="polite"></div>
+        <small>Table 16 · Gemma-3 4B with LIFT-3K after two billion tokens of continued pretraining.</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section" id="impact">
+    <div class="section-label">Broader impact</div>
+    <div class="section-body">
+      <h2>What can language learners teach model developers?</h2>
+      <div class="lessons">
+        <article><img src="icons/book-open.svg" alt="" width="23" height="23"><h3>Start with everyday words</h3><p>Learner lists give developers a way to check support for basic vocabulary independently of how often words occur online.</p></article>
+        <article><img src="icons/languages.svg" alt="" width="23" height="23"><h3>Look across scripts</h3><p>Break down coverage by script, language family and resource level. Two languages can share a tokenizer and receive very different support.</p></article>
+        <article><img src="icons/network.svg" alt="" width="23" height="23"><h3>Test meaning as well as length</h3><p>A bilingual retrieval test shows whether a model can connect the pieces of a familiar word to its translation.</p></article>
+        <article><img src="icons/scale.svg" alt="" width="23" height="23"><h3>Give every language a stake</h3><p>A vocabulary choice that saves many tokens in one language can leave another untouched. LIFT gives the least improved language a voice in that choice.</p></article>
+        <article><img src="icons/blocks.svg" alt="" width="23" height="23"><h3>Build on existing models</h3><p>Developers can extend a tokenizer and reuse the model’s embeddings. Continued training then helps the model use the new words.</p></article>
+        <article><img src="icons/gauge.svg" alt="" width="23" height="23"><h3>Measure what readers receive</h3><p>Reporting words per second alongside tokens per second makes the effect of splitting words visible in a speed comparison.</p></article>
+      </div>
+    </div>
   </section>
   <section class="references" id="citation"><h2>Citation</h2>
     <pre><code>@inproceedings{nayeem2027lexcore,
