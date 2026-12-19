@@ -63,10 +63,10 @@ redirect_from:
       <ul class="research-work" aria-label="Selected work on modeling">
         <li><a href="https://aclanthology.org/2024.emnlp-main.277/">KidLM</a><span>EMNLP 2024</span><a class="research-work-award" href="https://2024.emnlp.org/program/best_papers/" aria-label="KidLM: Best Resource Paper Award at EMNLP 2024"><i class="fas fa-trophy" aria-hidden="true"></i> Best Resource Paper</a></li>
         <li><a href="/LexCore/">LexCore</a><span>ICLR 2027</span></li>
-        <li><a href="/LLM-structural-bias/">How Does “English (US)” Become the Default?</a><span>ICLR 2027</span></li>
+        <li><a href="/LLM-structural-bias/">English (US) as Default</a><span>ICLR 2027</span></li>
         <li><a href="/NameTrace/">NameTrace</a><span>Preprint 2026</span></li>
         <li><a href="https://arxiv.org/abs/2510.09947">STRR</a><span>NeurIPS 2025 Workshop</span></li>
-        <li><a href="https://aclanthology.org/2026.eacl-long.394/">Stop Taking Tokenizers for Granted</a><span>EACL 2026</span></li>
+        <li><a href="https://aclanthology.org/2026.eacl-long.394/">Rethinking Tokenizers</a><span>EACL 2026</span></li>
       </ul>
     </div>
   </article>
@@ -121,7 +121,7 @@ redirect_from:
   <ol class="news-list">
     <li>
       <time datetime="2026-12">Dec 2026</time>
-      <p>Two papers at <a href="https://iclr.cc/Conferences/2027/index.html">ICLR 2027</a>: <a href="/LexCore/">Back to the Roots?</a> and <a href="/LLM-structural-bias/">How Does “English (US)” Become the Default?</a></p>
+      <p>Two papers at <a href="https://iclr.cc/Conferences/2027/index.html">ICLR 2027</a>: <a href="/LexCore/">LexCore</a> and <a href="/LLM-structural-bias/">English (US) as Default</a>.</p>
     </li>
     <li>
       <time datetime="2026-09">Sep 2026</time>
