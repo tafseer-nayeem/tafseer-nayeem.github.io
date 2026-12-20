@@ -57,3 +57,27 @@ function updateChart() {
 chart.addEventListener('change', updateChart);
 updateChart();
 chart.hidden = false;
+
+const lineage = document.querySelector('.lineage');
+if (lineage) {
+  const steps = Array.from(lineage.children);
+  const panel = document.createElement('div');
+  panel.className = 'lab';
+  const buttons = document.createElement('div');
+  buttons.className = 'switches';
+  buttons.setAttribute('role', 'group');
+  buttons.setAttribute('aria-label', 'OLMo pipeline stage');
+  lineage.before(panel);
+  panel.append(buttons, lineage);
+  ['All stages', ...steps.map(li => li.querySelector('b').textContent.split(' · ')[0])].forEach((label, i) => {
+    const button = document.createElement('button');
+    button.textContent = label;
+    button.onclick = () => {
+      Array.from(buttons.children).forEach(item => item.setAttribute('aria-pressed', item === button));
+      lineage.style.counterReset = 'step ' + Math.max(0,i - 1);
+      steps.forEach((li, j) => li.hidden = i > 0 && j !== i - 1);
+    };
+    buttons.append(button);
+  });
+  buttons.firstChild.click();
+}

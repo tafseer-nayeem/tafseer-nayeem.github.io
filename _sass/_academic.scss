@@ -2402,3 +2402,63 @@ outline:3px solid #93c5fd; outline-offset:3px; border-radius:10px;
     flex-direction:column;
   }
 }
+
+.greedy-nav a[aria-current="page"] {
+  color: var(--site-blue);
+  box-shadow: inset 0 -2px var(--site-blue);
+}
+.research-flow {
+  padding: .6rem 0 !important;
+  border-block: 1px solid var(--site-rule);
+}
+.research-flow li:not(:last-child)::after { color: #668396; }
+.research-flow li i {
+  display: grid;
+  place-items: center;
+  width: 2em;
+  height: 2em;
+  border-radius: 50%;
+  background: #edf6f6;
+}
+.research-flow li:nth-child(2) i { background: #edf2fa; }
+.research-flow li:nth-child(3) i { background: #f2eff6; }
+.research-flow li { grid-template-rows: auto auto auto; }
+.profile-badges .badge-award { border-color:#e6d5b4; background:#fffbf2; }
+.profile-badges .badge-fellow { border-color:#bddbd6; background:#f1faf8; }
+.research-pillar .research-pillar-question { color:var(--site-ink) !important; font-weight:700; }
+.research-pillar .research-work { border-top:1px solid var(--edge); padding-top:.35rem; }
+.news-list li { padding-left:1.55rem; }
+.news-list li::after {
+  content:"";
+  position:absolute;
+  left:.42rem;
+  top:0;
+  bottom:0;
+  border-left:1px solid #cddbe4;
+}
+.news-list li:first-child::after { top:1.35rem; }
+.news-list li:last-child::after { bottom:calc(100% - 1.35rem); }
+.news-list li::before {
+  content:"\f15c";
+  font:900 .68rem/1 "Font Awesome 5 Free";
+  display:grid;
+  place-items:center;
+  z-index:1;
+  top:1rem;
+  width:.9rem;
+  height:1rem;
+  border:0;
+  border-radius:0;
+  background:white;
+  color:var(--site-blue);
+  box-shadow:none;
+}
+.news-list li.news-award::before { content:"\f091"; background:white; color:#98620b; }
+.cv-card .logo-wrap img { width:90%; height:85%; object-fit:contain; }
+.service-grid .service-block:not(.service-block-featured) { border-left:3px solid #007764; }
+.service-block .subhead .i { color:#007764; }
+.service-block-featured .subhead .i { color:var(--site-blue); }
+@media (prefers-reduced-motion:no-preference) {
+  .research-flow i { transition:transform .18s ease; }
+  .research-flow li:hover i { transform:translateY(-3px); }
+}

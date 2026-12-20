@@ -62,7 +62,13 @@ const sections = [...document.querySelectorAll('.nav-links a, .section-tabs a')]
   .filter(([,section]) => section);
 const nav = document.querySelector('nav');
 let navHeight = nav.offsetHeight;
+const reading = document.createElement('div');
+reading.className = 'reading-line';
+reading.setAttribute('aria-hidden', 'true');
+document.body.append(reading);
 function markSection() {
+  const distance = document.documentElement.scrollHeight - innerHeight;
+  reading.style.transform = 'scaleX(' + Math.min(1, Math.max(0, scrollY / (distance || 1))) + ')';
   const bottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
   const current = sections.filter(([,section]) => bottom || section.getBoundingClientRect().top <= navHeight + 24).pop();
   for (const item of sections) {
@@ -156,4 +162,90 @@ if (artwork) {
     }
   }
   new ResizeObserver(paint).observe(artwork);
+}
+
+// Use the native dialog for keyboard focus, Escape and return to the figure.
+const viewer = document.createElement('dialog');
+if (viewer.showModal) {
+  viewer.className = 'study-viewer';
+  viewer.setAttribute('aria-label', 'Expanded figure');
+  const large = new Image();
+  const close = document.createElement('button');
+  close.textContent = 'Close';
+  close.onclick = () => viewer.close();
+  viewer.onclick = event => { if (event.target === viewer) viewer.close(); };
+  const original = document.createElement('a');
+  original.textContent = 'Original size';
+  original.target = '_blank';
+  original.rel = 'noopener';
+  const toolbar = document.createElement('div');
+  toolbar.append(original, close);
+  viewer.append(toolbar);
+  document.body.append(viewer);
+  document.querySelectorAll('figure img').forEach(img => {
+    if (img.closest('.score-chart, #regional-chart, .loss') || img.closest('button')) return;
+    let link = img.closest('a');
+    if (!link) {
+      link = document.createElement('a');
+      link.href = img.src;
+      img.replaceWith(link);
+      link.append(img);
+    }
+    link.classList.add('expand-figure');
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      original.href = link.href;
+      viewer.append(large);
+      large.src = link.href;
+      large.alt = img.alt;
+      viewer.showModal();
+    });
+  });
+}
+
+// Small comparison plots share a stable scale across selections.
+function comparisonPlot(before, title, fields, describe, max, signed = false) {
+  const panel = document.createElement('section');
+  panel.className = 'data-probe';
+  const heading = document.createElement('h3');
+  heading.textContent = title;
+  panel.append(heading);
+  const controls = Object.entries(fields).map(([name, options]) => {
+    const label = document.createElement('label');
+    const select = document.createElement('select');
+    options.forEach(option => select.add(new Option(option, option)));
+    label.append(name, select);
+    select.onchange = update;
+    panel.append(label);
+    return select;
+  });
+  const plot = document.createElement('div');
+  plot.setAttribute('aria-live', 'polite');
+  panel.append(plot);
+  before.before(panel);
+  function update() {
+    const [rows, note, scale = max] = describe(...controls.map(select => select.value));
+    plot.replaceChildren();
+    for (const [name, value, display] of rows) {
+      const row = document.createElement('div');
+      row.className = 'probe-row';
+      const track = document.createElement('i');
+      track.style.setProperty('--amount', Math.abs(value) * (signed ? 50 : 100) / scale + '%');
+      if (signed) {
+        track.className = 'signed';
+        track.style.setProperty('--start', 50 + Math.min(0,value) * 50 / scale + '%');
+      }
+      if (value < 0) track.style.setProperty('--tone','var(--secondary)');
+      const score = document.createElement('b');
+      score.textContent = display;
+      row.append(name, track, score);
+      plot.append(row);
+    }
+    const caption = document.createElement('small');
+    caption.textContent = note;
+    plot.append(caption);
+  }
+  update();
 }

@@ -8,14 +8,21 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="Who Gets a Token, and What Does It Carry? | NameTrace">
   <meta property="og:description" content="Tracing unequal name support and concept access in large language models.">
+  <meta property="og:url" content="https://tafseer-nayeem.github.io/NameTrace/">
+  <meta property="og:image" content="https://tafseer-nayeem.github.io/NameTrace/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NameTrace · Unequal Name Support and Concept Access in Large Language Models">
+  <meta name="twitter:card" content="summary_large_image">
   <title>Who Gets a Token, and What Does It Carry? | NameTrace</title>
   <link rel="canonical" href="https://tafseer-nayeem.github.io/NameTrace/">
   <link rel="icon" type="image/png" href="../images/site-logo.png">
   <link rel="stylesheet" href="static/css/index.css">
-  <link rel="stylesheet" href="../assets/css/studies.css?v=7">
-  <script defer src="../assets/js/studies.js"></script>
+  <link rel="stylesheet" href="../assets/css/studies.css?v=8">
+  <script defer src="../assets/js/studies.js?v=8"></script>
+  <script defer src="access.js"></script>
 </head>
-<body class="study names" style="--accent:#532e69;--secondary:#994978">
+<body class="study names" style="--accent:#075e5d;--secondary:#895718">
   <a class="skip-link" href="#main">Skip to content</a>
   <nav class="site-nav" aria-label="Page sections">
     <a class="wordmark" href="#top">Name<span>Trace</span></a>
@@ -101,7 +108,7 @@
         <h3 class="finding-subhead">RQ1: Who gets direct lexical access?</h3>
         <p>At least one tokenizer recognized 23,095 names as a single token. A name that stays whole in one model can split in another, so comparing models also requires checking their tokenizers.</p>
         <figure class="figure figure-tokenizers">
-          <div class="figure-scroll" tabindex="0" aria-label="Tokenizer access figure; scroll horizontally on narrow screens">
+          <div class="figure-scroll">
             <img src="static/figures/tokenizer-access.jpg" alt="Three-panel tokenizer comparison. Among the metadata-annotated names shown, atomic counts range from 4,271 for DeepSeek V3.2 to 18,170 for Aya Expanse 32B. The other panels break counts down by gender- and race/ethnicity-associated name metadata." width="1200" height="320" loading="lazy">
           </div>
           <figcaption><span>RQ1 - Tokenizer access</span> Atomic first-name counts differ by tokenizer; the companion panels show the aggregate metadata composition of those vocabularies.</figcaption>
@@ -163,6 +170,11 @@
     </section>
   </main>
 
+<aside class="related-work" aria-label="Related research">
+  <strong>Related research</strong>
+  <a href="../LexCore/">LexCore <span aria-hidden="true">→</span></a>
+  <a href="../WhoseBench/">WhoseBench <span aria-hidden="true">→</span></a>
+</aside>
 <section class="references" id="citation"><h2>Citation</h2>
 <pre><code>@misc{nayeem2026nametrace,
   title = {Who Gets a Token, and What Does It Carry? Unequal Name Support and Concept Access in Large Language Models},

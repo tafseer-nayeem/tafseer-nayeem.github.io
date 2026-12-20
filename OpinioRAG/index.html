@@ -6,6 +6,16 @@
         content="OpinioRAG: Towards Generating User-Centric Opinion Highlights from Large-scale Online Reviews">
   <meta name="keywords" content="User-Centric Summarization, Long-form Opinions, Retrieval-Augmented Generation (RAG), Reference-free Verification">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta property="og:url" content="https://tafseer-nayeem.github.io/OpinioRAG/">
+  <meta property="og:image" content="https://tafseer-nayeem.github.io/OpinioRAG/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OpinioRAG · Towards Generating User-Centric Opinion Highlights from Large-scale Online Reviews">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="OpinioRAG">
+  <meta property="og:description" content="Towards Generating User-Centric Opinion Highlights from Large-scale Online Reviews">
+  <link rel="canonical" href="https://tafseer-nayeem.github.io/OpinioRAG/">
   <title> OpinioRAG: Towards Generating User-Centric Opinion Highlights from Large-scale Online Reviews</title>
 
   <link rel="icon" href="./static/images/Opinio.png">
@@ -17,10 +27,10 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="./static/css/index.css">
   <script defer src="./static/js/fontawesome.all.min.js"></script>
-  <link rel="stylesheet" href="../assets/css/studies.css?v=7">
-  <script defer src="../assets/js/studies.js"></script>
+  <link rel="stylesheet" href="../assets/css/studies.css?v=8">
+  <script defer src="../assets/js/studies.js?v=8"></script>
   <link rel="stylesheet" href="./static/css/explore.css">
-  <script defer src="./static/js/results.js"></script>
+  <script defer src="./static/js/results.js?v=2"></script>
 </head>
 
 <script>
@@ -227,6 +237,7 @@
 
 <section class="section" id="framework">
   <div class="opinion-story">
+    <div class="section-label">01 · Framework</div>
     <h2>From guest reviews to opinion highlights</h2>
     <p><b>Retrieve.</b> For each query, such as “pool size,” BM25 ranks sentences by keyword match or a dense retriever ranks them by semantic similarity. The experiments keep the top five or ten sentences per query.</p>
     <figure>
@@ -239,6 +250,7 @@
 
 <section class="section" id="dataset">
   <div class="opinion-story">
+    <div class="section-label">02 · Dataset</div>
     <h2>OpinioBank: linking guests and experts</h2>
     <p>OpinioBank links TripAdvisor reviews to Oyster experts’ pros and cons. An average venue has roughly 1,500 reviews spanning 10,500 sentences. Its expert summary has just under 12 highlights.</p>
     <p>We annotated each expert highlight with a query and checked that it appeared in guest reviews. Across 5,975 annotations, we found 1,456 distinct queries. A broad request like “room” and a specific one like “room coffeemakers” call for different evidence.</p>
@@ -289,6 +301,7 @@
 
 <section class="section" id="verification">
   <div class="opinion-story">
+    <div class="section-label">03 · Verification</div>
     <h2>Does the evidence support the highlight?</h2>
     <p>Our reference-free verifier extracts three pieces of information from the guest reviews and the generated highlight: the <b>aspect</b>, the <b>opinion</b> about it and the <b>sentiment</b>. It checks them in that order.</p>
     <section hidden class="lab" data-options='{"Aspect relevance":[["Guest evidence","The pool is small."],["Highlight","The rooms are small."],["Check","The topic changed. Is the highlight about the main aspect guests discussed?"]],"Sentiment factuality":[["Guest evidence","The pool is small."],["Highlight","The pool is spacious."],["Check","The topic is right, but the praise reverses the guests’ complaint."]],"Opinion faithfulness":[["Guest evidence","The pool is small."],["Highlight","The pool is dirty."],["Check","Both statements are negative. The complaint about cleanliness introduces a different claim."]]}'>
@@ -304,6 +317,7 @@
 
 <section class="section" id="results">
   <div class="opinion-story">
+    <div class="section-label">04 · Results</div>
     <h2>Which retriever works better?</h2>
     <p>BM25 finds sentences that share words with the query. Dense retrieval can find similar ideas expressed in different words. Which approach wins depends on whether we compare highlights with guest evidence, expert language or a judge’s assessment.</p>
     <div id="scores" class="explorer" hidden>
@@ -339,6 +353,11 @@
     </div>
   </div>
 </section>
+<aside class="related-work" aria-label="Related research">
+  <strong>Related research</strong>
+  <a href="../CineSubBench/">CineSubBench <span aria-hidden="true">→</span></a>
+  <a href="../WhoseBench/">WhoseBench <span aria-hidden="true">→</span></a>
+</aside>
 <section class="section" id="BibTeX">
   <div class="container is-max-desktop content">
     <h2 class="title is-3 has-text-centered">BibTeX</h2>

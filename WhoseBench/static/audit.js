@@ -83,7 +83,44 @@
     bar.style.setProperty("--fill", 4 * parseFloat(item.lastChild.textContent) + "%");
     item.lastChild.before(bar);
   }
+  // Approximate country centers in the shared dotted Natural Earth projection.
+  const centers = {
+    us:[-99,39], gb:[-3,55], fr:[2,46], cn:[105,35], it:[12,42], jp:[138,37],
+    in:[79,22], au:[134,-25], is:[-19,65], ca:[-106,57], de:[10,51], es:[-4,40],
+    id:[116,-3], pl:[19,52], mv:[73,3]
+  };
+  const map = element("canvas");
+  map.width = 1440;
+  map.height = 544;
+  map.style.width = "100%";
+  map.setAttribute("aria-hidden", "true");
+  countries.prepend(map);
+  const ctx = map.getContext("2d");
+  function drawMap(panel, active) {
+    ctx.clearRect(0,0,map.width,map.height);
+    ctx.fillStyle = "#bfcecd";
+    land.forEach((row,y) => {
+      for (let i=0;i<row.length;i+=2) {
+        for (let x=row[i];x<row[i+1];x++) ctx.fillRect(x*8,y*8,5,5);
+      }
+    });
+    for (const item of panel.querySelectorAll("li")) {
+      const code = item.querySelector("img").src.split("/").pop().slice(0,2);
+      const [lon,lat] = centers[code];
+      ctx.fillStyle = item === active ? "#ae502a" : "#146254";
+      ctx.beginPath();
+      ctx.arc((lon+180)*4,(82-lat)*4, item === active ? 14 : 8,0,2*Math.PI);
+      ctx.fill();
+    }
+  }
+  for (const panel of panels) {
+    for (const item of panel.querySelectorAll("li")) {
+      item.onpointerenter = () => drawMap(panel, item);
+      item.onpointerleave = () => drawMap(panel, panel.querySelector("li"));
+    }
+  }
   switches(countries, panels.map(panel => panel.querySelector("h4").textContent), i => {
+    drawMap(panels[i], panels[i].querySelector("li"));
     panels.forEach((panel, j) => panel.hidden = i !== j);
   });
 

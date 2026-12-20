@@ -154,3 +154,21 @@ downstream.onchange = () => {
     k === 0 ? 100 : 50, v => v.toFixed(1) + (k === 0 ? '%' : ''));
 };
 downstream.onchange();
+
+// Link the learner-list examples to the language-level audit (Table 14).
+const exampleModel = picker(wordPanel, 'Tokenizer', Object.keys(retention));
+wordPanel.querySelector('.translations').after(exampleModel.parentElement);
+exampleModel.parentElement.style.display = 'block';
+const exampleCoverage = document.createElement('p');
+exampleCoverage.setAttribute('aria-live', 'polite');
+wordPanel.append(exampleCoverage);
+function showCoverage() {
+  const rates = columns.map(select => {
+    const i = languages.indexOf(select.value);
+    return select.value + ': ' + (i < 0 ? 'not audited' : retention[exampleModel.value][i].toFixed(1) + '%');
+  });
+  exampleCoverage.textContent = 'Share of all learner words kept whole (Table 14): ' + rates.join(' · ');
+}
+columns.forEach(select => select.addEventListener('change', showCoverage));
+exampleModel.onchange = showCoverage;
+showCoverage();

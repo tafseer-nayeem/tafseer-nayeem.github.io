@@ -76,7 +76,13 @@
     scores[depth.value].forEach((pair, i) => {
       const row = create("div");
       row.className = "model-row";
-      row.append(create("b", models[i]));
+      const logo = new Image(18,18);
+      const icons = ["openai.png","gemini-color.svg","claude-color.svg","gemma.svg","mistral-color.svg","meta-color.svg"];
+      logo.src = "../" + (icons[i] === "gemma.svg" ? "LLM-structural-bias" : "CineSubBench") + "/static/images/models/" + icons[i];
+      logo.alt = "";
+      const model = create("b", models[i]);
+      model.prepend(logo);
+      row.append(model);
       pair.forEach((values, j) => {
         const bar = create("span");
         bar.style.setProperty("--score", 100 * values[column] / max + "%");

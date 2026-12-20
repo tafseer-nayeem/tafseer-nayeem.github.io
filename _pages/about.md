@@ -34,7 +34,7 @@ redirect_from:
   </p>
 
   <div class="profile-badges" aria-label="Selected awards and recognitions">
-    <span class="badge badge-fellow"><i class="fas fa-award" aria-hidden="true"></i>Huawei PhD Fellow</span>
+    <span class="badge badge-fellow"><i class="fas fa-award" aria-hidden="true"></i>Huawei PhD Fellowship</span>
     <a class="badge badge-award" href="https://ieeevis.org/year/2025/info/awards/best-paper-awards"><i class="fas fa-trophy" aria-hidden="true"></i>IEEE VIS 2025 Best Short Paper</a>
     <a class="badge badge-award" href="https://2024.emnlp.org/program/best_papers/"><i class="fas fa-trophy" aria-hidden="true"></i>EMNLP 2024 Best Resource Paper</a>
     <a class="badge badge-award" href="http://coling2018.org/coling-2018-best-papers/"><i class="fas fa-trophy" aria-hidden="true"></i>COLING 2018 Area Chair Favorite</a>
