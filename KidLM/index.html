@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KidLM: Advancing Language Models for Children – Early Insights and Future Directions</title>
+  <meta name="description" content="Compare KidLM and KidLM+, two masked language models trained on English texts written for children. Explore the corpus, Stratified Masking and grade-level results.">
+  <link rel="canonical" href="https://tafseer-nayeem.github.io/KidLM/">
+  <link rel="icon" href="../images/site-logo.png">
+  <meta property="og:title" content="KidLM: Advancing Language Models for Children – Early Insights and Future Directions">
+  <meta property="og:description" content="EMNLP 2024 Best Resource Paper Award · Compare how three models complete the same sentence.">
+  <meta property="og:url" content="https://tafseer-nayeem.github.io/KidLM/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://tafseer-nayeem.github.io/KidLM/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../WhoseBench/static/css/index.css">
+  <link rel="stylesheet" href="../assets/css/studies.css?v=8">
+  <link rel="stylesheet" href="kid.css">
+  <script defer src="../assets/js/studies.js?v=8"></script>
+  <script defer src="kid.js"></script>
+</head>
+<body class="study kid" style="--accent:#19476b;--secondary:#08736b">
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Page sections">
+  <a class="wordmark" href="#top">Kid<span>LM</span></a>
+  <div class="nav-links">
+    <a href="#predictions">Predictions</a>
+    <a href="#corpus">Corpus</a>
+    <a href="#masking">Masking</a>
+    <a href="#results">Results</a>
+    <a href="#resources">Resources</a>
+    <a href="#citation">Citation</a>
+  </div>
+</nav>
+<header class="hero" id="top">
+  <div class="mast-copy">
+    <h1><img src="KidLM.png" alt="KidLM" width="345"></h1>
+    <p class="subtitle">Advancing Language Models for Children<br>Early Insights and Future Directions</p>
+    <div class="authors"><a href="https://tafseer-nayeem.github.io/">Mir Tafseer Nayeem</a><a href="https://webdocs.cs.ualberta.ca/~drafiei/">Davood Rafiei</a></div>
+    <p class="affiliation"><img class="institution" src="../images/edu/uofa.webp" alt="University of Alberta"></p>
+    <div class="recognition"><span class="venue">EMNLP 2024</span>
+      <a href="https://2024.emnlp.org/program/best_papers/">Best Resource Paper Award</a>
+    </div>
+    <div class="publication-links" aria-label="Project resources">
+      <a class="project-button" href="https://aclanthology.org/2024.emnlp-main.277/" target="_blank" rel="noopener noreferrer">
+        <svg class="project-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.75h8l4 4v14.5H6a2 2 0 0 1-2-2v-15a1.5 1.5 0 0 1 2-1.5Zm7 1.8v3.2h3.2M7.5 12h8.8M7.5 15h8.8M7.5 18h5.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Paper
+      </a>
+      <a class="project-button" href="https://github.com/tafseer-nayeem/KidLM" target="_blank" rel="noopener noreferrer">
+        <svg class="project-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.51-1.3-1.24-1.65-1.24-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 .1.77 2.13 3.24 1.51.1-.73.4-1.23.7-1.51-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.21 1.16-2.99-.12-.28-.5-1.42.11-2.96 0 0 .95-.3 3.06 1.14a10.6 10.6 0 0 1 5.57 0c2.12-1.44 3.06-1.14 3.06-1.14.61 1.54.23 2.68.11 2.96.72.78 1.16 1.77 1.16 2.99 0 4.29-2.62 5.23-5.11 5.51.4.35.75 1.03.75 2.08v3.09c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
+        Code
+      </a>
+      <a class="project-button" href="https://huggingface.co/datasets/tafseer-nayeem/KidLM-corpus"><img class="project-icon" src="../NameTrace/static/images/huggingface-logo.svg" alt="">Corpus</a>
+      <a class="project-button" href="https://huggingface.co/tafseer-nayeem/KidLM"><img class="project-icon" src="../NameTrace/static/images/huggingface-logo.svg" alt="">KidLM</a>
+      <a class="project-button" href="https://huggingface.co/tafseer-nayeem/KidLM-plus"><img class="project-icon" src="../NameTrace/static/images/huggingface-logo.svg" alt="">KidLM+</a>
+    </div>
+  </div>
+  <ul class="stat-strip" aria-label="Corpus statistics">
+    <li><strong>21</strong><span>sources</span></li>
+    <li><strong>286K+</strong><span>documents</span></li>
+    <li><strong>2.91M</strong><span>sentences</span></li>
+    <li><strong>50.43M</strong><span>words</span></li>
+    <li><strong>67.97M</strong><span>RoBERTa tokens</span></li>
+  </ul>
+</header>
+<main id="main">
+  <section class="content-section" id="predictions">
+    <div class="section-label">Predictions</div>
+    <div class="section-body">
+      <h2>What changes when models learn from the language children encounter?</h2>
+      <p>What word comes next in a birthday wish? We gave three models the same sentence with one missing word. RoBERTa suggested a person. After continued pretraining on texts for children, the two KidLM models suggested treats.</p>
+      <div class="lab" id="probes" hidden>
+        <div class="switches" role="group" aria-label="Prompt"></div>
+        <div aria-live="polite" id="answers"></div>
+        <small>Table 6 · Most likely completion and its probability. These predictions reflect associations learned from text, not a survey of children.</small>
+      </div>
+      <p>KidLM and KidLM+ share a starting checkpoint and a corpus. What changes is how often the model has to reconstruct different kinds of words.</p>
+    </div>
+  </section>
+  <section class="content-section" id="corpus">
+    <div class="section-label">Corpus</div>
+    <div class="section-body">
+      <h2>Who wrote the text, and whom was it written for?</h2>
+      <p>We looked for material that children read and sometimes write themselves. A news story edited for young readers and a book review written by a child offer different perspectives on vocabulary, interests and tone.</p>
+      <figure class="paper-figure">
+        <a href="data-collection-pipeline.png"><img src="data-collection-pipeline.png" alt="KidLM source selection, editorial checks, collection and filtering pipeline" width="1292" height="711" loading="lazy"></a>
+        <figcaption>We checked each source’s audience and editorial practices, used age and grade labels where available, and filtered for English. We excluded author names from the collected metadata.</figcaption>
+      </figure>
+      <h3>Which sources shape the corpus?</h3>
+      <p>Simple English Wikipedia contributed about 205,000 documents. Book reviews from Toppsta and Spaghetti Book Club add shorter, more personal accounts of what readers liked or disliked.</p>
+      <details class="data-details">
+        <summary>Document counts across all 21 sources</summary>
+        <ol class="sources">
+          <li><span>Simple Wiki</span><meter min="0" max="205000" value="205000" aria-label="Simple Wiki documents"></meter><b>205K</b></li>
+          <li><span>Toppsta</span><meter min="0" max="205000" value="34471" aria-label="Toppsta documents"></meter><b>34,471</b></li>
+          <li><span>Spaghetti Book Club</span><meter min="0" max="205000" value="12095" aria-label="Spaghetti Book Club documents"></meter><b>12,095</b></li>
+          <li><span>Curious Times</span><meter min="0" max="205000" value="8493" aria-label="Curious Times documents"></meter><b>8,493</b></li>
+          <li><span>Kiwi Kids News</span><meter min="0" max="205000" value="7163" aria-label="Kiwi Kids News documents"></meter><b>7,163</b></li>
+          <li><span>Kids News (India)</span><meter min="0" max="205000" value="2637" aria-label="Kids News (India) documents"></meter><b>2,637</b></li>
+          <li><span>CBC Kids News</span><meter min="0" max="205000" value="2559" aria-label="CBC Kids News documents"></meter><b>2,559</b></li>
+          <li><span>Time for Kids</span><meter min="0" max="205000" value="2109" aria-label="Time for Kids documents"></meter><b>2,109</b></li>
+          <li><span>Indy Kids</span><meter min="0" max="205000" value="1658" aria-label="Indy Kids documents"></meter><b>1,658</b></li>
+          <li><span>Kids Press</span><meter min="0" max="205000" value="1628" aria-label="Kids Press documents"></meter><b>1,628</b></li>
+          <li><span>Washington Post (Kids)</span><meter min="0" max="205000" value="1622" aria-label="Washington Post (Kids) documents"></meter><b>1,622</b></li>
+          <li><span>News for Kids</span><meter min="0" max="205000" value="1619" aria-label="News for Kids documents"></meter><b>1,619</b></li>
+          <li><span>Kids Frontiers</span><meter min="0" max="205000" value="1210" aria-label="Kids Frontiers documents"></meter><b>1,210</b></li>
+          <li><span>Teaching Kids News</span><meter min="0" max="205000" value="1127" aria-label="Teaching Kids News documents"></meter><b>1,127</b></li>
+          <li><span>Kids News</span><meter min="0" max="205000" value="915" aria-label="Kids News documents"></meter><b>915</b></li>
+          <li><span>Twinkl Newsroom</span><meter min="0" max="205000" value="876" aria-label="Twinkl Newsroom documents"></meter><b>876</b></li>
+          <li><span>The Kids News</span><meter min="0" max="205000" value="450" aria-label="The Kids News documents"></meter><b>450</b></li>
+          <li><span>CBC Kids</span><meter min="0" max="205000" value="262" aria-label="CBC Kids documents"></meter><b>262</b></li>
+          <li><span>Kids’ News NYC</span><meter min="0" max="205000" value="238" aria-label="Kids’ News NYC documents"></meter><b>238</b></li>
+          <li><span>Kids News &amp; Reviews</span><meter min="0" max="205000" value="84" aria-label="Kids News &amp; Reviews documents"></meter><b>84</b></li>
+          <li><span>Smithsonian Magazine</span><meter min="0" max="205000" value="20" aria-label="Smithsonian Magazine documents"></meter><b>20</b></li>
+        </ol>
+        <small>Table 10 · Document counts are shown as reported, including the rounded Simple Wiki count.</small>
+      </details>
+    </div>
+  </section>
+  <section class="content-section" id="masking">
+    <div class="section-label">Masking</div>
+    <div class="section-body">
+      <h2>Which words should a model practice predicting?</h2>
+      <p>During continued pretraining, KidLM masks each word with the same probability. KidLM+ uses <strong>Stratified Masking</strong>: common function words still receive practice, while words outside the stopword and Dale–Chall easy-word lists receive more.</p>
+      <section hidden class="lab" data-max="100" data-options='{"KidLM":[["Stopwords","15%"],["Easy words","15%"],["Other words","15%"]],"KidLM+":[["Stopwords","15%"],["Easy words","20%"],["Other words","25%"]]}'>
+        <h2>Probability of masking a word</h2>
+        <small>Figure 2 · The easy-word category excludes stopwords. These are probabilities per word, so they do not sum to 100%.</small>
+      </section>
+      <p>Over 100 appearances, a word in the last group would be hidden about 25 times with KidLM+, compared with 15 times with KidLM. That gives the model ten more opportunities to predict it from context.</p>
+    </div>
+  </section>
+  <section class="content-section" id="results">
+    <div class="section-label">Results</div>
+    <div class="section-body">
+      <h2>Which training strategy works better?</h2>
+      <p>KidLM had the lowest perplexity at each grade level. KidLM+ produced more positive and less toxic completions on the stereotype probes. Choosing a model depends on which behavior we want to study.</p>
+      <div id="evaluation"></div>
+      <p>We evaluated 40 held-out Newsela documents per grade. A separate test examined completions about 151 social groups across eight categories. These tests measure specific behaviors; child-facing materials still need human review.</p>
+      <h3>Can a familiar word change the meaning?</h3>
+      <p>In a lexical simplification test, human annotators suggested <em>leaders</em> for <em>ringleaders</em>. KidLM suggested <em>prisoners</em>, and KidLM+ suggested <em>tigers</em>. A simpler word is only useful when it preserves what the sentence says.</p>
+    </div>
+  </section>
+  <section class="content-section" id="resources">
+    <div class="section-label">Resources</div>
+    <div class="section-body">
+      <h2>Explore KidLM</h2>
+      <p><a href="https://huggingface.co/collections/tafseer-nayeem/kidlm-672e5afcdc68cedc1c5df812">Hugging Face collection</a> · <a href="https://github.com/tafseer-nayeem/KidLM/tree/main/examples">Python examples</a> · <a href="/files/EMNLP2024/EMNLP2024_KidLM_presentation.pdf">Slides</a> · <a href="/files/EMNLP2024/EMNLP2024_KidLM_poster.pdf">Poster</a> · <a href="https://www.ualberta.ca/en/computing-science/news-and-events/news/2024/november/best-paper-award-at-emnlp-2024.html">University of Alberta coverage</a></p>
+    </div>
+  </section>
+</main>
+<aside class="related-work" aria-label="Related research"><strong>Related research</strong><a href="../LexCore/">LexCore →</a><a href="../NameTrace/">NameTrace →</a></aside>
+<section class="references" id="citation">
+  <h2>Citation</h2>
+  <pre><code>@inproceedings{nayeem-rafiei-2024-kidlm,
+  title = {{K}id{LM}: Advancing Language Models for Children {--} Early Insights and Future Directions},
+  author = {Nayeem, Mir Tafseer and Rafiei, Davood},
+  booktitle = {Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing},
+  year = {2024},
+  pages = {4813--4836},
+  publisher = {Association for Computational Linguistics},
+  doi = {10.18653/v1/2024.emnlp-main.277},
+  url = {https://aclanthology.org/2024.emnlp-main.277/}
+}</code></pre>
+</section>
+<footer class="site-footer"><a href="/">Mir Tafseer Nayeem</a><a href="#top">Back to top</a></footer>
+</body>
+</html>

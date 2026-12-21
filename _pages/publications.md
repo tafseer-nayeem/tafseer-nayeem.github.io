@@ -664,6 +664,8 @@ author_profile: true
       <span class="me">Mir Tafseer Nayeem</span> and Davood Rafiei
     </div>
     <div class="pub-links">
+      <a href="/KidLM/">Website</a>
+      <a href="https://github.com/tafseer-nayeem/KidLM">Code</a>
       <a href="https://huggingface.co/datasets/tafseer-nayeem/KidLM-corpus">Corpus</a>
       <a href="https://huggingface.co/collections/tafseer-nayeem/kidlm-672e5afcdc68cedc1c5df812">Models &amp; Collection</a>
       <a href="https://www.ualberta.ca/en/computing-science/news-and-events/news/2024/november/best-paper-award-at-emnlp-2024.html">Media Coverage</a>
