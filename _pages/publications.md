@@ -425,6 +425,7 @@ author_profile: true
     <div class="pub-links">
       <a href="https://arxiv.org/abs/2510.09947">Paper</a>
       <a href="https://github.com/tafseer-nayeem/STRR">Code</a>
+      <a href="https://github.com/tafseer-nayeem/STRR/tree/main/data">Dataset</a>
       <a href="/files/NeurIPS2025_STRR_poster.pdf">Poster</a>
     </div>
   </div>
