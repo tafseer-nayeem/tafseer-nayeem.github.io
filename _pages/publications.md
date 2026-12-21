@@ -154,9 +154,9 @@ author_profile: true
     <div class="pub-meta">Published at <b>ICLR 2027</b></div>
     <div class="pub-authors"><span class="me">Mir Tafseer Nayeem</span> and Davood Rafiei</div>
     <div class="pub-links">
-      <a href="https://arxiv.org/">Paper</a>
       <a href="/LexCore/">Website</a>
-      <a href="https://github.com/">Code</a>
+      <a href="https://github.com/tafseer-nayeem/LexCore-LIFT">Code</a>
+      <a href="https://github.com/tafseer-nayeem/LexCore-LIFT/tree/main/LexCore">LexCore Lexicon</a>
     </div>
   </div>
 </div>
