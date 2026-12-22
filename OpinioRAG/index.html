@@ -157,10 +157,12 @@
       <div><strong>207K</strong> tokens per venue on average</div>
       <div><strong>6</strong> generation models</div>
     </div>
-    <h2>Would you book a hotel for its rooftop pool?</h2>
-    <p>The view might win you over. A capacity of just 30 people might change your mind. OpinioRAG lets readers ask about the details they care about, then turns thousands of guest reviews into short highlights organized by topic and sentiment.</p>
+    <h2>How can AI summarize reviews around what each reader cares about?</h2>
+    <p>Two readers can look at the same reviews and need different answers. In OpinioRAG, users choose the topics, set a length limit for each highlight, and <strong>independently specify the number of pros and cons</strong> in the structured output.</p>
+    <p>Each query guides which review sentences OpinioRAG retrieves. The system organizes the highlights into separate lists of pros and cons, then checks each claim against the reviews.</p>
     <h3>Polo Towers Suites, Las Vegas</h3>
-    <p>Here is how six models described the same hotel. Each query has a place in the requested list of pros or cons. Does the highlight belong there?</p>
+    <p><b>Example request:</b> “Give me two pros, one about the rooftop pool and one about shuttle service, and one con about pool size. Keep each highlight to 15 words or fewer.”</p>
+    <p>Compare six models’ highlights for these topics and an additional query about housekeeping. Does each answer address the question and preserve the reviewer’s opinion?</p>
     <div class="explorer examples" data-group="Hotel query">
       <article data-label="Pool size">
         <h4>Pool size <span class="con">Con</span></h4>

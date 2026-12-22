@@ -49,7 +49,6 @@
     <a class="project-button" href="https://huggingface.co/datasets/tafseer-nayeem/LexCore">Dataset</a>
     <a class="project-button" href="https://github.com/tafseer-nayeem/LexCore-LIFT/tree/main/LexCore">LexCore Lexicon</a>
     <a class="project-button" href="#coverage">Compare tokenizers</a>
-    <a class="project-button" href="#results">LIFT results</a>
   </div>
   </div>
   <ul class="stat-strip">
@@ -65,10 +64,10 @@
   <section class="content-section" id="overview">
     <div class="section-label">Overview</div>
     <div class="section-body">
-      <h2>Do multilingual models support the words learners need first?</h2>
-      <p>When learning a new language, people often connect an unfamiliar word to one they already know. An English speaker learning French might connect <em>maison</em> to <em>house</em>. How readily can a multilingual model make that connection when its tokenizer splits one word into several pieces?</p>
-      <p>We connect <strong>human language learning and multilingual language modeling</strong> by asking which words deserve a place in a model’s vocabulary. With <strong>LexCore</strong>, we measure how well tokenizers preserve foundational words across languages and how easily models retrieve their translations.</p>
-      <p>These findings guided the design of <strong>LIFT</strong>, an algorithm that adds learner words to an existing tokenizer and distributes the benefits across languages.</p>
+      <h2>Can human language learning guide multilingual model design?</h2>
+      <p>People learning a language build connections between unfamiliar words and concepts they already know. An English speaker learning French might connect <em>maison</em> to <em>house</em>. How readily can a model recover that connection?</p>
+      <p><strong>LexCore</strong> draws on foundational vocabulary from 105 languages to study how tokenization affects access to word meanings. We test whether models can retrieve translations for the words learners encounter early.</p>
+      <p>Our <strong>LIFT</strong> algorithm uses that vocabulary to decide which words to add to a tokenizer. With limited space, it prioritizes languages that would otherwise benefit least.</p>
       <nav class="pathway" aria-label="Four stages of the study">
         <a href="#coverage">Fragmentation</a><a href="#grounding">Lexical grounding</a><a href="#lift">LIFT</a><a href="#results">Downstream impact</a>
       </nav>

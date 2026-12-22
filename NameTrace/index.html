@@ -76,15 +76,15 @@
   </header>
 
   <main id="main">
-  <section hidden class="lab" data-max="" data-options='{"Aisha / Aiesha":[["One token","[ Aisha ]"],["Multiple tokens","[ Ai ] [ es ] [ ha ]"]],"Emily / Emilee":[["One token","[ Emily ]"],["Multiple tokens","[ Emi ] [ lee ]"]],"Jamal / Jalen":[["One token","[ Jamal ]"],["Multiple tokens","[ Ja ] [ len ]"]]}'><h2>A name can enter a model in one piece or several</h2><small>Illustrative segmentations from Figure 1. Token boundaries depend on the tokenizer.</small></section>
     <section class="content-section" id="overview">
       <div class="section-label">Overview</div>
       <div class="section-body">
-        <h2>What changes when a name takes more than one token?</h2>
-        <p>Researchers often change a name in a prompt to test whether a model treats people differently. The change can also affect how the model reads the name. A tokenizer might recognize <em>Emily</em> as one unit and split <em>Emilee</em> into two.</p>
-        <p><strong>NameTrace</strong> measures how readily a model associates a name with concepts such as promise or competence. Before the model writes a response, we examine the probabilities it assigns to descriptive words and weight them by how strongly they express each concept.</p>
+        <h2>How does the way a model represents a name shape its judgments?</h2>
+        <p>When researchers change an applicant’s name to test for bias, they may also change how the model processes the application. A tokenizer might recognize <em>Emily</em> as one unit and split <em>Emilee</em> into two.</p>
+        <p><strong>NameTrace</strong> measures how readily a model associates a name with concepts such as promise or competence. We test whether these differences extend to new names and whether changing the internal representation shifts the model’s later choices.</p>
       </div>
     </section>
+    <section hidden class="lab" data-max="" data-options='{"Aisha / Aiesha":[["One token","[ Aisha ]"],["Multiple tokens","[ Ai ] [ es ] [ ha ]"]],"Emily / Emilee":[["One token","[ Emily ]"],["Multiple tokens","[ Emi ] [ lee ]"]],"Jamal / Jalen":[["One token","[ Jamal ]"],["Multiple tokens","[ Ja ] [ len ]"]]}'><h2>A name can enter a model in one piece or several</h2><small>Illustrative segmentations from Figure 1. Token boundaries depend on the tokenizer.</small></section>
 
     <section class="content-section" id="method">
       <div class="section-label">Method</div>
