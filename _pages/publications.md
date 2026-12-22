@@ -149,13 +149,15 @@ author_profile: true
   </div>
   <div class="pub-right">
     <h3 class="pub-title">
-      <a href="/LexCore/">Back to the Roots? Rethinking Multilingual LLMs through Foundational Learner Vocabulary</a>
+      <a href="https://arxiv.org/abs/2612.33806">Back to the Roots? Rethinking Multilingual LLMs through Foundational Learner Vocabulary</a>
     </h3>
     <div class="pub-meta">Accepted at <b>ICLR 2027</b></div>
     <div class="pub-authors"><span class="me">Mir Tafseer Nayeem</span> and Davood Rafiei</div>
     <div class="pub-links">
+      <a href="https://arxiv.org/abs/2612.33806">Paper</a>
       <a href="/LexCore/">Website</a>
       <a href="https://github.com/tafseer-nayeem/LexCore-LIFT">Code</a>
+      <a href="https://huggingface.co/datasets/tafseer-nayeem/LexCore">Dataset</a>
       <a href="https://github.com/tafseer-nayeem/LexCore-LIFT/tree/main/LexCore">LexCore Lexicon</a>
     </div>
   </div>
