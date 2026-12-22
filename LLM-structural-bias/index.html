@@ -198,14 +198,16 @@
       <div class="section-label">Case study · <img class="model-mark" src="static/images/models/allenai.png" alt="">OLMo</div>
       <div class="section-body">
         <h2>Following one model from data to answers</h2>
-        <p>OLMo’s public training records let us follow the American English preference through one model family, from its training corpus to the answers it writes.</p>
+        <p>OLMo’s public training records let us follow the same model family from Dolma to the answers users receive. How much of the American English preference remains when a user explicitly requests British English?</p>
         <ol class="lineage">
           <li><b>Pretraining · Dolma</b>American forms accounted for 77.30% of spelling examples and 67.77% of vocabulary examples.</li>
           <li><b>Post-training · UltraFeedback Binarized</b>American forms made up 82.69% of regional expressions in this preference dataset.</li>
           <li><b>Tokenization · OLMo-7B</b>British spellings took 4.07% more tokens on average. For vocabulary choices, the difference rose to 17.09%.</li>
-          <li><b>Prediction · Base to Instruct</b>At equal sentence token counts, the gap in loss per token rose from 0.178 to 0.263, a 47.8% increase.</li>
-          <li><b>Generation · OLMo Instruct</b>With no regional instruction, DIALIGN classified 73.83% of formal answers and 73.67% of conversational answers as American English.</li>
+          <li><b>Prediction · Base to Instruct</b>Across 3,399 examples with equal sentence token counts, the average extra loss per token for British spellings rose from 0.178 to 0.263 after instruction tuning, a 47.8% increase.</li>
+          <li><b>Generation · OLMo Instruct</b>Requesting British English reduced the share of American English answers from 73.83% to 48.00% on Natural Questions and from 73.67% to 44.55% on ELI5.</li>
         </ol>
+        <p>Even with an explicit request, more than four in ten answers in each setting still followed American conventions. A writer preparing material for a local audience may need to revise the wording.</p>
+        <p class="table-note">Section 6 · <a href="https://huggingface.co/allenai/OLMo-7B-hf">OLMo-7B Base</a> · <a href="https://huggingface.co/allenai/OLMo-7B-Instruct-hf">OLMo-7B Instruct</a> · <a href="https://github.com/tafseer-nayeem/LLM-structural-bias/tree/main/representation">Representation analysis</a></p>
       </div>
     </section>
     <section class="content-section" id="implications">
