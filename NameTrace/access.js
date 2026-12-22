@@ -32,4 +32,18 @@
         'Within-group means, single-token minus fragmented names. Model scale: −' + scale + ' to +' + scale +
         ', centered on zero. Labels describe name metadata; NH means non-Hispanic.', scale];
     }, 0.7, true);
+
+  const readouts = document.getElementById('readout-comparison');
+  const panels = [...readouts.querySelectorAll('[data-model]')];
+  const label = document.createElement('label');
+  label.textContent = 'Model ';
+  const chooser = document.createElement('select');
+  panels.forEach(panel => chooser.add(new Option(panel.dataset.model)));
+  label.append(chooser);
+  readouts.prepend(label);
+  function showReadout() {
+    panels.forEach(panel => { panel.hidden = panel.dataset.model !== chooser.value; });
+  }
+  chooser.addEventListener('change', showReadout);
+  showReadout();
 })();

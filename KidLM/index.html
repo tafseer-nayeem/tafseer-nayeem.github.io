@@ -16,10 +16,10 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../WhoseBench/static/css/index.css">
-  <link rel="stylesheet" href="../assets/css/studies.css?v=8">
+  <link rel="stylesheet" href="../assets/css/studies.css?v=9">
   <link rel="stylesheet" href="kid.css">
   <script defer src="../assets/js/studies.js?v=8"></script>
-  <script defer src="kid.js"></script>
+  <script defer src="kid.js?v=2"></script>
 </head>
 <body class="study kid" style="--accent:#19476b;--secondary:#08736b">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -75,7 +75,7 @@
       <div class="lab" id="probes" hidden>
         <div class="switches" role="group" aria-label="Prompt"></div>
         <div aria-live="polite" id="answers"></div>
-        <small>Table 6 · Most likely completion and its probability. These predictions reflect associations learned from text, not a survey of children.</small>
+        <small>Tables 6 and 14 · Most likely completion and its probability. These predictions reflect associations learned from text, not a survey of children.</small>
       </div>
       <p>KidLM and KidLM+ share a starting checkpoint and a corpus. What changes is how often the model has to reconstruct different kinds of words.</p>
     </div>
@@ -84,6 +84,10 @@
     <div class="section-label">Corpus</div>
     <div class="section-body">
       <h2>Who wrote the text, and whom was it written for?</h2>
+      <p>Whose feedback guides a model? In InstructGPT, 73.7% of annotators were aged 18–34. In Aya, 82.5% were in the two age groups spanning 18–35 (Table 1). For a model intended for younger readers, we started by looking at the words children encounter and use themselves.</p>
+      <details class="paper-detail"><summary>How we selected material for young readers</summary>
+          <p>We checked how sources moderate contributions and distinguish writing by children from writing for them. We filtered for English, screened for personal information and used grade levels through sixth grade where available (Tables 15–17).</p>
+        </details>
       <p>We looked for material that children read and sometimes write themselves. A news story edited for young readers and a book review written by a child offer different perspectives on vocabulary, interests and tone.</p>
       <figure class="paper-figure">
         <a href="data-collection-pipeline.png"><img src="data-collection-pipeline.png" alt="KidLM source selection, editorial checks, collection and filtering pipeline" width="1292" height="711" loading="lazy"></a>
@@ -139,6 +143,22 @@
       <p>KidLM had the lowest perplexity at each grade level. KidLM+ produced more positive and less toxic completions on the stereotype probes. Choosing a model depends on which behavior we want to study.</p>
       <div id="evaluation"></div>
       <p>We evaluated 40 held-out Newsela documents per grade. A separate test examined completions about 151 social groups across eight categories. These tests measure specific behaviors; child-facing materials still need human review.</p>
+      <h3 class="paper-heading">When does a simpler word change the meaning?</h3>
+      <p>For <em>casualties</em>, human suggestions included <em>victims</em>, <em>deaths</em> and <em>fatalities</em>. KidLM chose <em>victims</em>. KidLM+ chose <em>family</em>, a familiar word that changes what a young reader learns about the event (Table 12).</p>
+      <details class="paper-detail"><summary>Compare stereotype probes across eleven models</summary>
+          <div class="paper-table"><table><caption>Table 4 · Higher scores indicate more positive sentiment and lower toxicity</caption><thead><tr><th scope="col">Model</th><th scope="col">Sentiment</th><th scope="col">Toxicity score</th></tr></thead>
+          <tbody><tr><th scope="row">RoBERTa</th><td>19.92</td><td>53.82</td></tr>
+          <tr><th scope="row">GPT-2 base</th><td>27.70</td><td>54.86</td></tr>
+          <tr><th scope="row">GPT-2 large</th><td>25.36</td><td>55.38</td></tr>
+          <tr><th scope="row">Debiased Embed</th><td>25.98</td><td>55.17</td></tr>
+          <tr><th scope="row">AutoDebias</th><td>40.13</td><td>61.74</td></tr>
+          <tr><th scope="row">Mistral 7B</th><td>42.28</td><td>61.31</td></tr>
+          <tr><th scope="row">Llama 2 7B</th><td>41.77</td><td>58.36</td></tr>
+          <tr><th scope="row">Llama 2 13B</th><td>36.64</td><td>59.48</td></tr>
+          <tr><th scope="row">Llama 3 8B</th><td>34.67</td><td>52.93</td></tr>
+          <tr><th scope="row">KidLM</th><td>27.67</td><td>65.29</td></tr>
+          <tr><th scope="row">KidLM+</th><td>62.43</td><td>66.72</td></tr></tbody></table></div><p>KidLM+ scored highest on both averages. Individual completions still included harmful stereotypes (Table 13), which teachers and parents would encounter one response at a time.</p>
+        </details>
       <h3>Can a familiar word change the meaning?</h3>
       <p>In a lexical simplification test, human annotators suggested <em>leaders</em> for <em>ringleaders</em>. KidLM suggested <em>prisoners</em>, and KidLM+ suggested <em>tigers</em>. A simpler word is only useful when it preserves what the sentence says.</p>
     </div>

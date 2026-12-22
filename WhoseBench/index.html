@@ -18,7 +18,7 @@
   <link rel="canonical" href="https://tafseer-nayeem.github.io/WhoseBench/">
   <link rel="icon" type="image/png" href="../images/site-logo.png">
   <link rel="stylesheet" href="static/css/index.css">
-  <link rel="stylesheet" href="../assets/css/studies.css?v=8">
+  <link rel="stylesheet" href="../assets/css/studies.css?v=9">
   <script defer src="../assets/js/studies.js?v=8"></script>
   <link rel="stylesheet" href="static/css/audit.css">
   <script defer src="static/audit.js?v=2"></script>
@@ -80,7 +80,7 @@
         <p>Across 16 resources, we examine which regional conventions earn credit, which countries and economic contexts appear, and what evidence connects the evaluation to its intended users.</p>
         <div class="concept-flow">
           <div><span>Who · Source users</span><strong>16 of 16</strong><small>document where their content came from</small></div>
-          <div class="flow-center"><span>What &amp; how</span><strong>7 audit dimensions</strong><small>Data, references and scoring rules</small></div>
+          <div class="flow-center"><span>What &amp; how · Evaluation</span><strong>7 audit dimensions</strong><small>Data, references and scoring rules</small></div>
           <div><span>Whom · Target users</span><strong>0 of 16</strong><small>give verifiable details about intended users and settings</small></div>
         </div>
         <p>All 16 resources describe an intended use in broad terms. Our three audits examine what readers can learn from the <a href="#conventions">answers that earn credit</a>, the <a href="#geography">places that appear</a> and the <a href="#documentation">evidence that creators document</a>.</p>
@@ -91,6 +91,7 @@
       <div class="section-label">Framework</div>
       <div class="section-body">
         <h2>Seven dimensions of a user-centric audit</h2>
+        <p>Start with the people who supplied the examples and judgments. Follow their choices through the references and scoring rules. Then ask whether the people who will rely on the result would recognize their own language, circumstances and priorities in that evaluation.</p>
         <p>The framework links what a resource contains, where its content comes from, how answers are scored, and which user contexts its scores are meant to represent.</p>
         <div class="table-wrap framework-table">
           <table>
@@ -296,6 +297,16 @@
         <p>In a separate WIT experiment, the US share fell from <strong>20.0%</strong> in English to <strong>8.5%</strong> in a balanced sample of French, German, Spanish and Japanese. Yet the ten largest economies still accounted for <strong>53.5%</strong> of country references in that multilingual sample.</p>
         <h3>What best predicts country visibility?</h3>
         <p>Across the five resources, a country’s share of global GDP explained more variation in visibility than its share of the world’s population. The association persisted in the multilingual WIT sample (Pearson <i>r</i> = 0.752, Spearman <i>ρ</i> = 0.744).</p>
+        <details class="paper-detail"><summary>How closely do country mentions follow economic activity?</summary>
+          <div class="paper-table"><table><caption>Table 13 · Mean share of variation explained across five resources</caption><thead><tr><th scope="col">Predictor</th><th scope="col">Mean R²</th></tr></thead>
+          <tbody><tr><th scope="row">GDP</th><td>0.614</td></tr>
+          <tr><th scope="row">Tourism</th><td>0.347</td></tr>
+          <tr><th scope="row">Population</th><td>0.252</td></tr>
+          <tr><th scope="row">GDP per person</th><td>0.210</td></tr>
+          <tr><th scope="row">Internet use</th><td>0.111</td></tr>
+          <tr><th scope="row">GDP and population</th><td>0.617</td></tr>
+          <tr><th scope="row">GDP and tourism</th><td>0.630</td></tr></tbody></table></div><p>Adding population to GDP changes the average R² by just 0.003. These models explain which countries the text mentions, even when the location of the photograph is unknown.</p>
+        </details>
         <div id="economy"></div>
         <figure class="paper-figure">
           <a href="static/figures/gdp-association.webp" target="_blank" rel="noopener noreferrer" aria-label="Open the GDP association figure at full resolution"><img src="static/figures/gdp-association.webp" alt="Five scatter plots compare country visibility with GDP share. Each resource shows a positive association; Spearman correlations range from 0.74 to 0.82." width="1347" height="354" loading="lazy"></a>
@@ -370,6 +381,10 @@
       <div class="section-label">Checklist</div>
       <div class="section-body">
         <h2>Six questions for benchmark documentation</h2>
+        <p>Two reviewers agreed on 95 of 96 judgments (Cohen’s κ = 0.984). Their one disagreement concerned whether the image URLs in CC12M gave users enough information to identify the source or geographic context (Table 15).</p>
+        <details class="paper-detail"><summary>Worked example: a reader who writes “defence”</summary>
+          <p>In DROP, the reference reads <em>Jaguars’ defense</em>. A reader who answers <em>Jaguars’ defence</em> identifies the same unit. Exact match falls from 100% to 0%, and token F1 from 100% to 50%.</p><p>A benchmark intended for readers of both varieties of English could accept both spellings and report how often that changes a score. The documentation should say whose conventions supplied the references and which readers the scoring rule accommodates.</p>
+        </details>
         <p>Use these questions to review a benchmark’s documentation. Mark each field as you check it against the published evidence.</p>
         <form id="review">
           <div><output>0 of 6 reviewed</output><progress aria-label="Review progress" max="6" value="0"></progress><button type="reset">Reset</button></div>

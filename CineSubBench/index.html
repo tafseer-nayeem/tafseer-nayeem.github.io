@@ -18,7 +18,7 @@
   <link rel="canonical" href="https://tafseer-nayeem.github.io/CineSubBench/">
   <link rel="icon" type="image/png" href="../images/site-logo.png">
   <link rel="stylesheet" href="static/css/index.css?v=20260930-2">
-  <link rel="stylesheet" href="../assets/css/studies.css?v=8">
+  <link rel="stylesheet" href="../assets/css/studies.css?v=9">
   <script defer src="../assets/js/studies.js?v=8"></script>
 </head>
 <body class="study cine" style="--accent:#542444;--secondary:#9a4b25">
@@ -30,6 +30,7 @@
       <a href="#leaderboard">Leaderboard</a>
       <a href="#benchmark">Benchmark</a>
       <a href="#findings">Findings</a>
+      <a href="#deep">Beyond the scores</a>
       <a href="#data">Data</a>
       <a href="#citation">Citation</a>
     </div>
@@ -206,13 +207,40 @@
       </div>
     </section>
 
+    <section class="content-section" id="deep">
+      <div class="section-label">Beyond the scores</div>
+      <div class="section-body">
+        <h2>How closely do models follow the film?</h2>
+        <p>In <em>Carol</em> (2015), a department store encounter begins a relationship between Carol and Therese. Gemini preserved that relationship. Llama 4 Scout introduced a taxi ride and a romance with a man, changing the central story and earning 1 out of 5 (Figure 19).</p>
+        <p>Titles, years, cast, and reference answers are withheld from standard inputs, but models may still recognize familiar films. In a separate 50-film probe, title/year-only narrative scores stayed close to subtitle-only scores for several models, and genre F1 was 2.5 to 11.0 percentage points higher for all five tested models.</p>
+        <details class="paper-detail"><summary>Do rating errors make a film seem suitable for older or younger viewers?</summary>
+          <p>When GPT-5.6 Sol missed the local rating, it recommended a stricter category in 90% of errors in France and 95.3% in Germany. Yet its accuracy was 21.1 percentage points below the most common rating in France and 8.7 points above it in Germany. A similar tendency to overestimate restrictions has different consequences under each rating system (Table 45).</p>
+        </details>
+        <details class="paper-detail"><summary>Does a larger model improve every task?</summary>
+          <p>Within the Ministral family, larger models followed the story more closely and estimated suitable ages more accurately. Genre and national ratings peaked at 8B.</p><div class="paper-table"><table><caption>Table 53 · English subtitles only</caption><thead><tr><th scope="col">Ministral</th><th scope="col">Narrative / 5</th><th scope="col">Age error (years)</th><th scope="col">Genre F1</th><th scope="col">Country exact</th></tr></thead>
+          <tbody><tr><th scope="row">3B</th><td>2.25</td><td>2.42</td><td>56.7%</td><td>22.5%</td></tr>
+          <tr><th scope="row">8B</th><td>2.55</td><td>1.92</td><td>66.7%</td><td>36.6%</td></tr>
+          <tr><th scope="row">14B</th><td>2.78</td><td>1.41</td><td>64.8%</td><td>35.6%</td></tr></tbody></table></div>
+        </details>
+        <details class="paper-detail"><summary>How stable is the lead on the leaderboard?</summary>
+          <p>Gemini 3.8 Flash led GPT-5.6 Sol by 3.34 composite points. Resampling films 10,000 times gave a 95% interval of 2.84 to 3.86 points (Table 25).</p><p>We also checked whether formatting errors hid usable answers. For Qwen3 235B in Vietnamese, 8.5% of responses failed the initial structure check. Repairing the syntax recovered all of them without changing the predicted labels (Table 18).</p>
+        </details>
+      </div>
+    </section>
     <section class="content-section" id="data">
       <div class="section-label">Data</div>
       <div class="section-body">
         <h2>Dataset and sources</h2>
+        <details class="paper-detail"><summary>From 6,186 candidate films to 1,012 films in six languages</summary>
+          <p>We validated 4,274 links, found agreement on film IDs for 2,831 and retained 2,322 with the required metadata. Of these, 1,231 had subtitles in all six languages and 1,012 also had ratings from all ten countries (Table 3).</p><p>Even for the same films, the number of tokens a model must process varies with the subtitle language and tokenizer.</p><div class="paper-table"><table><caption>Table 9 · Tokens in formatted subtitle inputs</caption><thead><tr><th scope="col">Language</th><th scope="col">Median</th><th scope="col">95th percentile</th><th scope="col">Maximum</th></tr></thead>
+          <tbody><tr><th scope="row">English</th><td>41,759</td><td>68,833</td><td>144,268</td></tr>
+          <tr><th scope="row">Arabic</th><td>38,536</td><td>65,023</td><td>98,701</td></tr>
+          <tr><th scope="row">Indonesian</th><td>39,739</td><td>64,760</td><td>120,034</td></tr>
+          <tr><th scope="row">Persian</th><td>43,916</td><td>73,731</td><td>112,920</td></tr>
+          <tr><th scope="row">Romanian</th><td>39,676</td><td>65,542</td><td>129,799</td></tr>
+          <tr><th scope="row">Vietnamese</th><td>42,374</td><td>70,575</td><td>108,761</td></tr></tbody></table></div>
+        </details>
         <p>The dataset joins IMDb metadata and national ratings, Common Sense Media age guidance, Kids-in-Mind language-content metadata, and subtitles from OpenSubtitles with SubDL recovery. Construction checks timing, coverage, encoding, language, and content, followed by manual review. A typical subtitle input is roughly 40,000 to 45,000 prompt tokens; some exceed 100,000.</p>
-        <h3 class="subsection-heading">Prior film knowledge matters</h3>
-        <p>Titles, years, cast, and reference answers are withheld from standard inputs, but models may still recognize familiar films. In a separate 50-film probe, title/year-only narrative scores stayed close to subtitle-only scores for several models, and genre F1 was 2.5 to 11.0 percentage points higher for all five tested models.</p>
         <aside class="care-note"><p><strong>Research use.</strong> Translation quality and subtitle coverage can affect comparisons across languages. We evaluate safety evidence on English subtitles. The benchmark is intended for non-commercial research, subject to each provider’s redistribution rules. Human reviewers should make safety decisions.</p></aside>
         <div class="resource-links">
           <a class="project-button" href="https://arxiv.org/abs/2609.36218" target="_blank" rel="noopener noreferrer">Paper on arXiv</a>

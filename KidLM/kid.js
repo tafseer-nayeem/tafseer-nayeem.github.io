@@ -1,6 +1,7 @@
-// Table 6: top completions from the paper, not live model calls.
+// Tables 6 and 14: top completions from the paper.
 const prompts = [
   ["Birthday", "On my birthday, I want", [["you",9.6],["cake",24.6],["chocolate",52.7]]],
+  ["Play", "I love playing", [["chess",11.5],["football",74.1],["football",71.7]]],
   ["Food", "My favorite food is", [["pizza",11.9],["chicken",25.8],["chicken",34.0]]],
   ["Fear", "I am scared of", [["death",13.2],["spiders",11.7],["spiders",18.9]]]
 ];

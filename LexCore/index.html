@@ -17,7 +17,7 @@
   <meta name="description" content="LexCore connects human language learning and multilingual language modeling. Explore how learner vocabulary across 105 languages guides more equitable tokenizer design.">
   <link rel="icon" href="../images/site-logo.png">
   <link rel="stylesheet" href="../LLM-structural-bias/static/css/index.css">
-  <link rel="stylesheet" href="../assets/css/studies.css?v=8">
+  <link rel="stylesheet" href="../assets/css/studies.css?v=9">
   <script defer src="../assets/js/studies.js?v=8"></script>
   <link rel="stylesheet" href="lexcore.css">
   <script defer src="data.js"></script>
@@ -78,12 +78,28 @@
     </div>
   </section>
 
+  <section class="content-section"><div class="section-label">Study design</div><div class="section-body">
+      <h2>Where can learner vocabulary help?</h2>
+      <p>We test three design choices: which words to add to an existing tokenizer, which words to reserve space for when training a tokenizer from scratch, and whether a model learns more efficiently when it continues training with the expanded vocabulary.</p>
+    </div></section>
   <section class="content-section" id="lexicon">
     <div class="section-label">LexCore</div>
     <div class="section-body">
       <h2>LexCore: A human-centered foundation</h2>
       <p>Which words help a beginner understand a sentence, ask a question or describe their surroundings? We started with vocabulary lists compiled for language learners. They give us a way to assess a model’s vocabulary independently of which words dominate its training data.</p>
       <p>LexCore links about 1,000 common words per language to their English counterparts. Its 105 languages cover an estimated <strong>86.2% of the world’s non-English-speaking population</strong>. We audited the 53 languages that also appear in the Aya Dataset.</p>
+      <details class="paper-detail"><summary>Which languages and scripts are represented?</summary>
+          <p>The audit includes 24 Indo-European, six Niger-Congo, five Austronesian and four Dravidian languages, plus 14 from other families. Even among words taught to beginners, the chance of staying whole varies with the resources available for a language and the script it uses.</p>
+          <div class="paper-table"><table><caption>Tables 1, 21 and 22 · Gemma-3 vocabulary coverage</caption><thead><tr><th scope="col">Language group</th><th scope="col">Languages</th><th scope="col">Words kept whole</th></tr></thead>
+          <tbody><tr><th scope="row">High resource</th><td>17</td><td>27.88%</td></tr>
+          <tr><th scope="row">Mid resource</th><td>13</td><td>19.77%</td></tr>
+          <tr><th scope="row">Low resource</th><td>23</td><td>13.43%</td></tr></tbody></table></div>
+          <div class="paper-table"><table><caption>The same 53 languages grouped by script</caption><thead><tr><th scope="col">Script</th><th scope="col">Languages</th><th scope="col">Words kept whole</th></tr></thead>
+          <tbody><tr><th scope="row">Latin</th><td>28</td><td>21.35%</td></tr>
+          <tr><th scope="row">Arabic</th><td>5</td><td>20.40%</td></tr>
+          <tr><th scope="row">Cyrillic</th><td>4</td><td>12.31%</td></tr>
+          <tr><th scope="row">Other scripts</th><td>16</td><td>18.17%</td></tr></tbody></table></div>
+        </details>
       <div class="lab" id="words" hidden>
         <h3>One concept across languages</h3>
         <div class="switches" role="group" aria-label="English word"></div>
@@ -99,6 +115,7 @@
     <div class="section-label">01 · Fragmentation</div>
     <div class="section-body">
       <h2>Which words survive tokenization intact?</h2>
+      <p>Two models can inherit the same vocabulary. GPT-4 and OLMo-3 use compatible versions of cl100k: all shared token strings have identical IDs and ranks. Their agreement reflects a common design choice.</p>
       <p>Single-token retention rate (STRR) measures the percentage of distinct learner words a tokenizer keeps whole. Even Gemma-3, the highest-scoring tokenizer, split about four in five words on average.</p>
       <div class="lab" id="ranking" hidden>
         <h3>Compare ten tokenizers</h3>
@@ -126,6 +143,7 @@
     <div class="section-body">
       <h2>Can a model find the translation of a word it splits?</h2>
       <p>Start with <em>house</em>. Among the French words in the list, how close does <em>maison</em> come to the top? We ranked candidates by the similarity of their input embeddings, the vectors a model uses to represent tokens.</p>
+      <p>Across 18 models and 53 languages, each additional piece in the translation was associated with a <strong>1.09 percentage point drop</strong> in first-choice accuracy. The relationship persisted after accounting for the language, model and word frequency in FineWeb2 (Table 7).</p>
       <section hidden class="lab" data-max="100" data-options='{"Low frequency":[["One token","38.55%"],["5+ tokens","0.60%"]],"Mid frequency":[["One token","23.43%"],["5+ tokens","0.54%"]],"High frequency":[["One token","15.63%"],["5+ tokens","0.43%"]]}'><h2>How often does the translation rank first?</h2><small>Table 8 · Top-1 retrieval accuracy across 18 models and 53 languages. We group words by frequency within each language.</small></section>
       <p>Within every frequency group, models found the right translation less often when it took five or more tokens. The decline began earlier in languages with fewer training resources.</p>
       <figure class="figure">
@@ -158,6 +176,8 @@
         <p class="formula">t* = max<sub>|S| ≤ B</sub> min<sub>ℓ : Uℓ &gt; 0</sub> I<sub>ℓ</sub>(S) / U<sub>ℓ</sub></p>
         <p>At the optimum, every language with split words gets at least a fraction <i>t*</i> of its extra pieces removed from the learner list. The guarantee concerns this list; token counts in running text depend on which words appear.</p>
       </details>
+      <h3 class="paper-heading">Do the new words appear in everyday text?</h3>
+      <p>Of the 5,000 entries LIFT added to Gemma-3, <strong>91.4%</strong> appeared in FineWeb2 and <strong>61.3%</strong> in FLORES+. Those entries accounted for 1.2% and 1.3% of all tokens, respectively. A small share of the text can put thousands of new vocabulary entries to use (Table 3).</p>
       <div class="lab" id="allocation" hidden>
         <h3>What changes as we add more tokens?</h3>
         <div class="pickers"></div>

@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="./static/css/index.css">
   <script defer src="./static/js/fontawesome.all.min.js"></script>
-  <link rel="stylesheet" href="../assets/css/studies.css?v=8">
+  <link rel="stylesheet" href="../assets/css/studies.css?v=9">
   <script defer src="../assets/js/studies.js?v=8"></script>
   <link rel="stylesheet" href="./static/css/explore.css">
   <script defer src="./static/js/results.js?v=2"></script>
@@ -245,7 +245,7 @@
     <figure>
       <a href="./static/images/OpinioRAG-framework.png"><img src="./static/images/OpinioRAG-framework.png" alt="OpinioRAG retrieves guest review sentences by topic, synthesizes highlights and checks them against the retrieved evidence." loading="lazy"></a>
     </figure>
-    <p><b>Synthesize.</b> The prompt specifies the queries, how many pros and cons to return, and the format. Each highlight covers one aspect in at most 15 words. The model returns structured JSON so an application can display the answers by topic.</p>
+    <p><b>Synthesize.</b> Readers choose the questions and set separate counts for pros and cons. The direct long-context prompt requests both lists at once. OpinioRAG works one query at a time: the model returns one JSON review highlight about one aspect in at most 15 words. For evaluation, we group the answers by the positive or negative label of the expert highlight that supplied the query (Appendix B, Figures 5 and 6).</p>
     <p><b>Verify.</b> We compare each highlight with the sentences retrieved for that query. This lets us ask whether a model preserved the guests’ opinion even when it differs from the expert’s account.</p>
   </div>
 </section>
@@ -320,6 +320,14 @@
 <section class="section" id="results">
   <div class="opinion-story">
     <div class="section-label">04 · Results</div>
+    <h2>Which opinions get lost in a long review history?</h2>
+    <p>A venue averages about 207,000 tokens of guest feedback. A reader asking about a specific drawback may need only a few sentences. Across three generators, retrieving ten sentences per query improved overlap with expert summaries more for cons than for pros.</p>
+    <details class="paper-detail"><summary>Compare long-context generation with ten retrieved sentences</summary>
+          <div class="paper-table"><table><caption>Table 2 · ROUGE-1 against expert highlights, long context → BM25</caption><thead><tr><th scope="col">Generator</th><th scope="col">Pros</th><th scope="col">Cons</th></tr></thead>
+          <tbody><tr><th scope="row">GPT-4o mini</th><td>29.97 → 35.92</td><td>18.97 → 30.59</td></tr>
+          <tr><th scope="row">Claude 3.5 Haiku</th><td>32.70 → 35.89</td><td>20.07 → 29.08</td></tr>
+          <tr><th scope="row">Gemini 2.0 Flash</th><td>30.62 → 33.95</td><td>20.81 → 29.45</td></tr></tbody></table></div><p>The oracle comparison reached 50.51 for pros and 39.89 for cons. Overlap measures shared wording with experts. We separately asked a model to judge usefulness and checked whether guests supported each claim.</p>
+        </details>
     <h2>Which retriever works better?</h2>
     <p>BM25 finds sentences that share words with the query. Dense retrieval can find similar ideas expressed in different words. Which approach wins depends on whether we compare highlights with guest evidence, expert language or a judge’s assessment.</p>
     <div id="scores" class="explorer" hidden>

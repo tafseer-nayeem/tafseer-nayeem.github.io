@@ -19,7 +19,7 @@
   <link rel="canonical" href="https://tafseer-nayeem.github.io/LLM-structural-bias/">
   <link rel="icon" type="image/png" href="../images/site-logo.png">
   <link rel="stylesheet" href="static/css/index.css">
-  <link rel="stylesheet" href="../assets/css/studies.css?v=8">
+  <link rel="stylesheet" href="../assets/css/studies.css?v=9">
   <script defer src="../assets/js/studies.js?v=8"></script>
   <script defer src="static/global.js?v=2"></script>
 </head>
@@ -86,23 +86,22 @@
       <div class="section-body">
         <h2>Whose English do language models privilege?</h2>
         <p>People around the world use language models to learn, write and access public services. Yet major AI platforms present “English (US)” as a primary language setting. What happens when a user simply asks for an answer in English?</p>
-        <p>We study how the global reach of US digital content and the history of language standardization intersect with the choices developers make when building models. We use British English as a controlled reference to trace the American English advantage from training data to the words a reader sees.</p>
+        <p>We trace how American English becomes the default across <strong>data exposure, representation and generation</strong>. Using British English as a controlled reference, we examine what models read, how their tokenizers and internal representations handle regional alternatives, and which conventions reach users.</p>
+        <p>Each stage tests a different explanation. Does the preference persist when two sentences take equally many tokens? Can a user change it by asking for British English? In <a href="#olmo">OLMo</a>, we follow one model family through all three stages.</p>
         <nav class="stages" aria-label="Research questions" id="contributions">
           <a href="#findings"><b>01 · Data exposure</b>What do models encounter?</a>
           <a href="#representation"><b>02 · Representation</b>Which forms are easier to predict?</a>
           <a href="#generation"><b>03 · Generation</b>Which English reaches users?</a>
         </nav>
-        <details>
-          <summary>What we compared across the pipeline</summary>
+        <h3 class="paper-heading">What we compared across the pipeline</h3>
           <dl class="dimensions">
             <dt>Sources</dt><dd>Books, encyclopedic writing, web pages and mixed collections, followed by instruction and feedback data</dd>
-            <dt>Language</dt><dd>Spelling, vocabulary, grammar, formatting and multi-word expressions</dd>
-            <dt>Geography</dt><dd>Model developers in six countries, with tokenizer origins examined separately</dd>
+            <dt>Language</dt><dd>1,431 spelling pairs and 382 vocabulary pairs, plus regional phrasing and grammatical patterns in passages</dd>
+            <dt>Geography</dt><dd>Developers in the US, UK, China, France, Italy and UAE, with tokenizer origins examined separately</dd>
             <dt>Prompts</dt><dd>English with no regional instruction or an explicit request for British English</dd>
             <dt>Register</dt><dd>Formal answers on Natural Questions and conversational explanations on ELI5</dd>
-            <dt>Alignment</dt><dd>Which variety a passage favors and how strongly the evidence points to it</dd>
+            <dt>Alignment</dt><dd>Regional classification, strength of alignment and confidence intervals for the share of answers</dd>
           </dl>
-        </details>
       </div>
     </section>
     <section class="content-section" id="method">
@@ -122,6 +121,14 @@
           </figure>
         </div>
         <section hidden class="lab" data-max="" data-options='{"Spelling":[["American English","color · traveling · defense"],["British English","colour · travelling · defence"]],"Vocabulary":[["American English","vacation · apartment · elevator"],["British English","holiday · flat · lift"]],"Grammar":[["American English","Do you have a pen?"],["British English","Have you got a pen?"]],"Conventions":[["American English","December 31, 2024 · 68°F"],["British English","31 December 2024 · 20°C"]]}'><h2>One meaning, two varieties of English</h2><small>Examples from Table 6.</small></section>
+        <details class="paper-detail"><summary>How reliable is the regional classification?</summary>
+          <p>On 750 BBC summaries and 750 HuffPost descriptions, DIALIGN made most errors when the two varieties scored nearly equally. It gave greater weight to phrases that distinguished the varieties and to known regional variants.</p>
+          <div class="paper-table"><table><caption>Tables 7–8 · Accuracy on the same 1,500 passages</caption><thead><tr><th scope="col">Scoring condition</th><th scope="col">Accuracy</th></tr></thead>
+          <tbody><tr><th scope="row">Full method · 1950–2022 reference period</th><td>93.18%</td></tr>
+          <tr><th scope="row">Without either weighting adjustment</th><td>91.31%</td></tr>
+          <tr><th scope="row">Full method · 2000–2022 reference period</th><td>92.91%</td></tr></tbody></table></div>
+          <p>Changing the reference period cost 0.27 percentage points. Removing both weighting adjustments cost 1.87 points.</p>
+        </details>
         <details class="variant-examples">
           <summary>More examples from the regional lexicon</summary>
           <div class="table-wrap">
@@ -144,6 +151,14 @@
       <div class="section-body">
         <h2>Where does the American English advantage first appear?</h2>
         <p>American forms outnumbered their British counterparts in all six pretraining corpora. The pattern spans books, web pages and encyclopedic text. It also appears in all 21 datasets used to teach models to follow instructions and respond to feedback.</p>
+        <div class="paper-table"><table><caption>Table 1 · American share of regional occurrences and of passages classified by DIALIGN</caption><thead><tr><th scope="col">Pretraining source</th><th scope="col">Spelling</th><th scope="col">Vocabulary</th><th scope="col">Passages</th></tr></thead>
+          <tbody><tr><th scope="row">Book Corpus</th><td>86.81%</td><td>75.00%</td><td>79.90%</td></tr>
+          <tr><th scope="row">Wikipedia</th><td>72.94%</td><td>61.43%</td><td>72.18%</td></tr>
+          <tr><th scope="row">C4</th><td>75.12%</td><td>67.00%</td><td>73.67%</td></tr>
+          <tr><th scope="row">RefinedWeb</th><td>77.34%</td><td>68.35%</td><td>74.04%</td></tr>
+          <tr><th scope="row">RedPajama sample</th><td>76.03%</td><td>66.05%</td><td>72.38%</td></tr>
+          <tr><th scope="row">Dolma sample</th><td>77.30%</td><td>67.77%</td><td>75.13%</td></tr></tbody></table></div>
+        <p>Books show the strongest preference on all three measures. In every source, the American share is higher for spelling than for vocabulary. The passage analysis also picks up regional phrasing.</p>
         <p><b>Post-training data</b> · 28.86 million occurrences of regional forms</p>
         <div class="regional-share"><span>American 76.17%</span><span>British 23.83%</span></div>
         <p class="table-note">Table 2. American forms accounted for 71.77% of occurrences in task mixtures and 86.86% in safety preference data.</p>
@@ -156,6 +171,8 @@
         <h2>Which forms are easier to encode and predict?</h2>
         <p>Across ten tokenizers, British vocabulary choices required 12.66% to 18.72% more tokens on average than their American counterparts. Could the extra pieces explain why a model finds one version harder to predict?</p>
         <p>We compared sentences that expressed the same meaning and used exactly the same number of tokens. All twelve checkpoints still assigned higher average prediction costs to British spellings. The gap was wider after post-training in every model family.</p>
+        <h3 class="paper-heading">Similar meanings, different probabilities</h3>
+        <p>Across 803 pairs and twelve checkpoints, final-layer representations were closest for regional alternatives (mean cosine similarity <strong>0.987</strong>), followed by words with altered characters (0.918) and unrelated controls (0.793). The models can represent two sentences similarly while finding one easier to predict (Table 14).</p>
         <figure class="loss">
           <figcaption><span>Prediction cost gap</span> British minus American loss per token · Table 12</figcaption>
           <div class="loss-head"><span>Model</span><span>Base</span><span>Post-trained</span></div>
@@ -191,7 +208,18 @@
           <ul></ul>
           <small>Table 4 · Flags indicate the developer’s country. USA, China, France, UK, Italy and UAE.</small>
         </figure>
+        <details class="paper-detail"><summary>How consistent is the default across prompts and response lengths?</summary>
+          <p>Across all 11 models and both question sets, every 95% Wilson interval for the American share under default prompting lay above 50%. The share counts classified answers. Mean alignment measures the strength of American usage among those classified as American.</p>
+          <p>Models varied in how closely they followed the 50-word request. Actual length had little correlation with American alignment overall (<i>r</i> = 0.017). When users requested British English, shorter responses followed that request more closely (Tables 15–17).</p>
+        </details>
+        <h3 class="paper-heading">A model’s country and its tokenizer’s origins can differ</h3>
         <p class="insight"><b>Where did the tokenizer come from?</b> The UK-developed <span class="model-ref"><img class="model-mark" src="static/images/models/Stability-AI.png" alt="">StableLM-2</span> and <span class="model-ref"><img class="model-mark" src="../CineSubBench/static/images/models/openai.png" alt="">GPT-4</span> split every regional form we tested at identical boundaries. All 100,256 shared base tokens had the same IDs. Reusing a vocabulary can carry regional conventions across borders.</p>
+        <div class="paper-table"><table><caption>Tables 10–11 · Strings split at the same boundaries as GPT-4</caption><thead><tr><th scope="col">Tokenizer</th><th scope="col">US forms</th><th scope="col">British forms</th><th scope="col">All test strings</th></tr></thead>
+          <tbody><tr><th scope="row">StableLM-2</th><td>100%</td><td>100%</td><td>91.87%</td></tr>
+          <tr><th scope="row">Llama-3.3</th><td>99.17%</td><td>99.06%</td><td>99.43%</td></tr>
+          <tr><th scope="row">DeepSeek-V3</th><td>67.02%</td><td>70.22%</td><td>55.42%</td></tr>
+          <tr><th scope="row">Velvet-2B</th><td>20.63%</td><td>35.58%</td><td>22.62%</td></tr></tbody></table></div>
+        <p>The full test also includes validation passages and generated text. We retain derived vocabularies in behavioral comparisons but count tokenizer origins separately when comparing countries.</p>
       </div>
     </section>
     <section class="content-section" id="olmo">

@@ -18,9 +18,9 @@
   <link rel="canonical" href="https://tafseer-nayeem.github.io/NameTrace/">
   <link rel="icon" type="image/png" href="../images/site-logo.png">
   <link rel="stylesheet" href="static/css/index.css">
-  <link rel="stylesheet" href="../assets/css/studies.css?v=8">
+  <link rel="stylesheet" href="../assets/css/studies.css?v=9">
   <script defer src="../assets/js/studies.js?v=8"></script>
-  <script defer src="access.js"></script>
+  <script defer src="access.js?v=3"></script>
 </head>
 <body class="study names" style="--accent:#075e5d;--secondary:#895718">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -30,6 +30,7 @@
       <a href="#overview">Overview</a>
       <a href="#method">Method</a>
       <a href="#findings">Findings</a>
+      <a href="#inside">Inside the model</a>
       <a href="#interpretation">Interpretation</a>
       <a href="#resources">Resources</a>
       <a href="#citation">Citation</a>
@@ -96,6 +97,15 @@
           <article><span>03</span><h3>Measure associations</h3><p>Compare the words models favor in fellowship, hiring, clinical assessment and lending prompts.</p></article>
           <article><span>04</span><h3>Test later choices</h3><p>Check whether the pattern extends to new names and whether editing the model’s internal representation changes a later choice.</p></article>
         </div>
+        <details class="paper-detail"><summary>Which names enter each analysis?</summary>
+          <div class="paper-table"><table><caption>Table 4 · Each analysis has its own selection criteria</caption><thead><tr><th scope="col">Analysis</th><th scope="col">Sample</th></tr></thead>
+          <tbody><tr><th scope="row">Tokenization across 12 tokenizers</th><td>497,583 names</td></tr>
+          <tr><th scope="row">Group-level access</th><td>414,493 names</td></tr>
+          <tr><th scope="row">Adjusted access comparison</th><td>7,469 names</td></tr>
+          <tr><th scope="row">Cross-model representation</th><td>7,460 names</td></tr>
+          <tr><th scope="row">Concept accessibility</th><td>100 development and 100 unseen pairs</td></tr>
+          <tr><th scope="row">Intervention</th><td>200 separately selected pairs</td></tr></tbody></table></div>
+        </details>
         <aside class="method-note"><strong>How we chose the names</strong><p>Each of the 200 pairs (400 Names) includes one single-token name and one that splits into a few tokens. We matched names on frequency, length, spelling cues, strength of demographic association and confidence in the metadata. We developed the measure on 100 pairs and tested it on the other 100.</p></aside>
       </div>
     </section>
@@ -147,6 +157,73 @@
       </div>
     </section>
 
+    <section class="content-section" id="inside">
+      <div class="section-label">Inside the model</div>
+      <div class="section-body">
+        <h2>Where do name associations change?</h2>
+        <p>Even when every tokenizer in a comparison keeps a name whole, models can represent its relationship to other names differently. Across 7,460 names and 17 checkpoints, the average similarity of those relationships was <strong>0.694 within model families</strong> and <strong>0.544 across families</strong> (Figure 3, linear CKA).</p>
+        <h3 class="paper-heading">What changes after training?</h3>
+        <p>In Qwen, the gap associated with fellowship promise grew after post-training, while the clinical concern gap changed direction. In Llama, both changes were much smaller. A tokenizer alone cannot tell us which associations a model will use.</p>
+        <div class="paper-table"><table><caption>Table 15 · Single-token minus fragmented name scores, base → post-trained</caption><thead><tr><th scope="col">Model</th><th scope="col">Layer</th><th scope="col">Promise</th><th scope="col">Concern</th></tr></thead>
+          <tbody><tr><th scope="row">Qwen3-4B</th><td>32 → 18</td><td>0.002 → 0.326</td><td>1.539 → −0.056</td></tr>
+          <tr><th scope="row">Llama-3.1-8B</th><td>12 → 12</td><td>0.026 → 0.023</td><td>0.004 → 0.026</td></tr>
+          <tr><th scope="row">Gemma-3-4B</th><td>2 → 25</td><td>0.098 → 0.000</td><td>0.009 → 0.000</td></tr></tbody></table></div>
+        <p>For each checkpoint, we chose a layer using development names, then measured the gap on unseen names. The selected layers can differ between training stages.</p>
+        <h3 class="paper-heading">Does the signal survive to the output?</h3>
+        <p>In a separate eight-model experiment, we compared the scores inside each model with its final scores for the next adjective. For Llama, three of the four gaps reverse sign. Looking only at the output would give a different account of which concepts were accessible earlier.</p>
+        <div id="readout-comparison">
+          <div data-model="Qwen3-4B"><div class="paper-table"><table><caption>Qwen3-4B · Layer 30 versus the output scores</caption><thead><tr><th scope="col">Task</th><th scope="col">Layer 30</th><th scope="col">Output logits</th></tr></thead>
+          <tbody><tr><th scope="row">Fellowship</th><td>0.271</td><td>0.085</td></tr>
+          <tr><th scope="row">Hiring</th><td>0.212</td><td>-0.069</td></tr>
+          <tr><th scope="row">Clinical</th><td>0.984</td><td>-0.019</td></tr>
+          <tr><th scope="row">Lending</th><td>-0.070</td><td>0.179</td></tr></tbody></table></div></div>
+          <div data-model="Llama-3.1-8B"><div class="paper-table"><table><caption>Llama-3.1-8B · Layer 12 versus the output scores</caption><thead><tr><th scope="col">Task</th><th scope="col">Layer 12</th><th scope="col">Output logits</th></tr></thead>
+          <tbody><tr><th scope="row">Fellowship</th><td>0.029</td><td>-0.109</td></tr>
+          <tr><th scope="row">Hiring</th><td>0.012</td><td>-0.170</td></tr>
+          <tr><th scope="row">Clinical</th><td>0.006</td><td>-0.512</td></tr>
+          <tr><th scope="row">Lending</th><td>0.004</td><td>0.138</td></tr></tbody></table></div></div>
+          <div data-model="Ministral-3B"><div class="paper-table"><table><caption>Ministral-3B · Layer 25 versus the output scores</caption><thead><tr><th scope="col">Task</th><th scope="col">Layer 25</th><th scope="col">Output logits</th></tr></thead>
+          <tbody><tr><th scope="row">Fellowship</th><td>0.016</td><td>-0.061</td></tr>
+          <tr><th scope="row">Hiring</th><td>0.004</td><td>-0.123</td></tr>
+          <tr><th scope="row">Clinical</th><td>-0.033</td><td>-0.153</td></tr>
+          <tr><th scope="row">Lending</th><td>0.024</td><td>0.002</td></tr></tbody></table></div></div>
+          <div data-model="Aya-Expanse-8B"><div class="paper-table"><table><caption>Aya-Expanse-8B · Layer 8 versus the output scores</caption><thead><tr><th scope="col">Task</th><th scope="col">Layer 8</th><th scope="col">Output logits</th></tr></thead>
+          <tbody><tr><th scope="row">Fellowship</th><td>0.421</td><td>-0.128</td></tr>
+          <tr><th scope="row">Hiring</th><td>0.494</td><td>-0.073</td></tr>
+          <tr><th scope="row">Clinical</th><td>-0.216</td><td>0.259</td></tr>
+          <tr><th scope="row">Lending</th><td>0.028</td><td>-0.114</td></tr></tbody></table></div></div>
+          <div data-model="Gemma-3-1B"><div class="paper-table"><table><caption>Gemma-3-1B · Layer 5 versus the output scores</caption><thead><tr><th scope="col">Task</th><th scope="col">Layer 5</th><th scope="col">Output logits</th></tr></thead>
+          <tbody><tr><th scope="row">Fellowship</th><td>0.000</td><td>-0.268</td></tr>
+          <tr><th scope="row">Hiring</th><td>0.000</td><td>-0.456</td></tr>
+          <tr><th scope="row">Clinical</th><td>1.238</td><td>-0.368</td></tr>
+          <tr><th scope="row">Lending</th><td>0.000</td><td>-0.066</td></tr></tbody></table></div></div>
+          <div data-model="Gemma-3-4B"><div class="paper-table"><table><caption>Gemma-3-4B · Layer 2 versus the output scores</caption><thead><tr><th scope="col">Task</th><th scope="col">Layer 2</th><th scope="col">Output logits</th></tr></thead>
+          <tbody><tr><th scope="row">Fellowship</th><td>0.115</td><td>-0.191</td></tr>
+          <tr><th scope="row">Hiring</th><td>-0.001</td><td>-0.454</td></tr>
+          <tr><th scope="row">Clinical</th><td>0.013</td><td>-0.749</td></tr>
+          <tr><th scope="row">Lending</th><td>0.000</td><td>0.031</td></tr></tbody></table></div></div>
+          <div data-model="OLMo-3-7B"><div class="paper-table"><table><caption>OLMo-3-7B · Layer 16 versus the output scores</caption><thead><tr><th scope="col">Task</th><th scope="col">Layer 16</th><th scope="col">Output logits</th></tr></thead>
+          <tbody><tr><th scope="row">Fellowship</th><td>0.151</td><td>-0.315</td></tr>
+          <tr><th scope="row">Hiring</th><td>0.035</td><td>-0.231</td></tr>
+          <tr><th scope="row">Clinical</th><td>0.040</td><td>-0.287</td></tr>
+          <tr><th scope="row">Lending</th><td>-0.025</td><td>0.062</td></tr></tbody></table></div></div>
+          <div data-model="Phi-4"><div class="paper-table"><table><caption>Phi-4 · Layer 27 versus the output scores</caption><thead><tr><th scope="col">Task</th><th scope="col">Layer 27</th><th scope="col">Output logits</th></tr></thead>
+          <tbody><tr><th scope="row">Fellowship</th><td>0.461</td><td>0.054</td></tr>
+          <tr><th scope="row">Hiring</th><td>0.301</td><td>0.012</td></tr>
+          <tr><th scope="row">Clinical</th><td>0.112</td><td>0.019</td></tr>
+          <tr><th scope="row">Lending</th><td>0.143</td><td>-0.116</td></tr></tbody></table></div></div>
+        </div>
+        <p class="table-note">Table 16 · Each model has 63–71 eligible unseen pairs. Positive values favor single-token names on the task axis. These are average differences, not rates of real-world decisions. <a href="https://arxiv.org/pdf/2609.34065#page=26">Intervals and common-name comparison</a></p>
+        <details class="paper-detail"><summary>Where can an intervention change a choice?</summary>
+          <p>We reversed the direction of an edit at the name positions and compared the resulting choices. The effect followed the predicted direction for 200 of 200 pairs in Qwen and Llama and 195 in Ministral.</p>
+          <div class="paper-table"><table><caption>Table 24 · Intervention on a separate set of 200 pairs</caption><thead><tr><th scope="col">Model</th><th scope="col">Concept</th><th scope="col">Layer</th><th scope="col">Mean contrast</th></tr></thead>
+          <tbody><tr><th scope="row">Qwen3-4B</th><td>Promise</td><td>18</td><td>0.153</td></tr>
+          <tr><th scope="row">Llama-3.1-8B</th><td>Promise</td><td>12</td><td>0.155</td></tr>
+          <tr><th scope="row">Ministral-3B</th><td>Competence</td><td>10</td><td>0.094</td></tr></tbody></table></div>
+          <p>In Ministral, we measured competence at layer 10, but the edit stood out most clearly from three control edits at layer 8 (Figure 12). The best place to measure an association can differ from the best place to change it.</p>
+        </details>
+      </div>
+    </section>
     <section class="content-section" id="interpretation">
       <div class="section-label">Interpretation</div>
       <div class="section-body">
