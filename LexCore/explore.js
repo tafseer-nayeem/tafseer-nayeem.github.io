@@ -104,7 +104,7 @@ function compareBudgets() {
     'Average token count per language. Lower means more compact text.',
     'Extra tokens relative to English, averaged across target languages.',
     'Lower values indicate a more even distribution of token costs across languages.',
-    'The largest token premium over English among the languages tested.',
+    'The largest token premium over English among the languages in this comparison.',
     'Average number of tokens per byte of web text.',
     'Fewer pieces per word means less fragmentation.',
     'Lower values indicate more even token costs per byte across languages.',

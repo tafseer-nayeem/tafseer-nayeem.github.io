@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>KidLM: Advancing Language Models for Children – Early Insights and Future Directions</title>
-  <meta name="description" content="Compare KidLM and KidLM+, two masked language models trained on English texts written for children. Explore the corpus, Stratified Masking and grade-level results.">
+  <meta name="description" content="KidLM explores how texts written for and by children and a training method called Stratified Masking shape vocabulary, social associations and predictions about children’s interests.">
   <link rel="canonical" href="https://tafseer-nayeem.github.io/KidLM/">
   <link rel="icon" href="../images/site-logo.png">
   <meta property="og:title" content="KidLM: Advancing Language Models for Children – Early Insights and Future Directions">
-  <meta property="og:description" content="EMNLP 2024 Best Resource Paper Award · Compare how three models complete the same sentence.">
+  <meta property="og:description" content="EMNLP 2024 Best Resource Paper Award · Designing language models for young readers through corpus selection and Stratified Masking.">
   <meta property="og:url" content="https://tafseer-nayeem.github.io/KidLM/">
   <meta property="og:type" content="article">
   <meta property="og:image" content="https://tafseer-nayeem.github.io/KidLM/preview.png">
@@ -71,14 +71,15 @@
     <div class="section-body">
       <h2>What would it take to build language models with children in mind?</h2>
       <p>Adults provide much of the feedback used to train language models. A child reading a story or sharing a fear may need different words, a different tone and different safeguards. How can we build those needs into training?</p>
-      <p>We consider <strong>who wrote the text</strong> and <strong>whom it was written for</strong>. With stories, news for young readers and children’s own reviews, we study three goals: making language easier to understand, reducing harmful stereotypes and responding appropriately to children’s interests and emotions.</p>
+      <p>We study two choices: whose language a model learns from and which words it practices predicting. The <strong>KidLM corpus</strong> includes writing for children and by children. <strong>Stratified Masking</strong> changes how often the model practices different kinds of words.</p>
+      <p>We examine how these choices affect the model’s ability to predict grade-level text, simplify words without changing meaning and complete prompts about social groups, interests and feelings.</p>
       <p>Consider a birthday wish. Given the same missing word, RoBERTa suggested <em>you</em>. After training on children’s reading material, KidLM suggested <em>cake</em> and KidLM+ suggested <em>chocolate</em>.</p>
       <div class="lab" id="probes" hidden>
         <div class="switches" role="group" aria-label="Prompt"></div>
         <div aria-live="polite" id="answers"></div>
         <small>Tables 6 and 14 · Most likely completion and its probability. These predictions reflect associations learned from text, not a survey of children.</small>
       </div>
-      <p>KidLM and KidLM+ share a starting checkpoint and a corpus. What changes is how often the model has to reconstruct different kinds of words.</p>
+      <p>KidLM and KidLM+ start from the same model and use the same corpus, so we can compare how their masking strategies affect predictions.</p>
     </div>
   </section>
   <section class="content-section" id="corpus">
@@ -143,7 +144,7 @@
       <h2>Which training strategy works better?</h2>
       <p>KidLM had the lowest perplexity at each grade level. KidLM+ produced more positive and less toxic completions on the stereotype probes. Choosing a model depends on which behavior we want to study.</p>
       <div id="evaluation"></div>
-      <p>We evaluated 40 held-out Newsela documents per grade. A separate test examined completions about 151 social groups across eight categories. These tests measure specific behaviors; child-facing materials still need human review.</p>
+      <p>We evaluated 40 held-out Newsela documents per grade. We also analyzed completions about 151 social groups across eight categories.</p>
       <h3 class="paper-heading">When does a simpler word change the meaning?</h3>
       <p>For <em>casualties</em>, human suggestions included <em>victims</em>, <em>deaths</em> and <em>fatalities</em>. KidLM chose <em>victims</em>. KidLM+ chose <em>family</em>, a familiar word that changes what a young reader learns about the event (Table 12).</p>
       <details class="paper-detail"><summary>Compare stereotype probes across eleven models</summary>

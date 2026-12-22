@@ -81,9 +81,9 @@
       <div class="section-label">Overview</div>
       <div class="section-body">
         <h2>How well do models understand a film across languages and cultures?</h2>
-        <p>A brief exchange at the start of a film may only make sense after a revelation an hour later. Film tests whether a model can follow relationships, infer motives and connect distant events. A screenplay often supplies speaker names and stage directions. Subtitle timestamps tell us when people spoke, leaving the model to work out who said what and why it mattered.</p>
-        <p>A family might watch the film with translated subtitles, look for a spoiler-free account of the story and consult a local age rating. How well does a model follow the same story across languages and interpret it for audiences in different countries?</p>
-        <p>Our <strong>MultiX</strong> design brings three comparisons to the same 1,012 films: <strong>seven tasks</strong>, <strong>six subtitle languages</strong> and <strong>ten national rating systems</strong>. Subtitles give all nine models the same text input for each track, including models that cannot process a full-length video.</p>
+        <p>Film brings long-form storytelling, social reasoning and cultural judgment into the same evaluation. A remark in the opening scene may only make sense an hour later. Subtitles tell us when someone spoke, but models often have to infer who spoke, what they wanted and how events connect.</p>
+        <p>How consistently can a model follow the same story across languages? Can it explain a content warning using dialogue from the film or anticipate how different countries rate it for younger viewers?</p>
+        <p><strong>CineSubBench</strong> evaluates nine models on the same 1,012 films. Its <strong>MultiX</strong> design spans seven tasks, six subtitle languages and ten national rating systems. Using subtitles lets us compare models through the same text, including those that cannot process full-length video.</p>
         <div class="takeaway"><strong>From premise to synopsis</strong><p>Models often capture the premise of a film. Retelling the full story is harder: a synopsis can leave out a turning point and introduce an event that never happened.</p></div>
       </div>
     </section>
@@ -213,7 +213,7 @@
       <div class="section-body">
         <h2>How closely do models follow the film?</h2>
         <p>In <em>Carol</em> (2015), a department store encounter begins a relationship between Carol and Therese. Gemini preserved that relationship. Llama 4 Scout introduced a taxi ride and a romance with a man, changing the central story and earning 1 out of 5 (Figure 19).</p>
-        <p>Titles, years, cast, and reference answers are withheld from standard inputs, but models may still recognize familiar films. In a separate 50-film probe, title/year-only narrative scores stayed close to subtitle-only scores for several models, and genre F1 was 2.5 to 11.0 percentage points higher for all five tested models.</p>
+        <p>Titles, years, cast, and reference answers are withheld from standard inputs, but models may still recognize familiar films. In a separate 50-film probe, title/year-only narrative scores stayed close to subtitle-only scores for several models, and genre F1 was 2.5 to 11.0 percentage points higher for all five models in the study.</p>
         <details class="paper-detail"><summary>Do rating errors make a film seem suitable for older or younger viewers?</summary>
           <p>When GPT-5.6 Sol missed the local rating, it recommended a stricter category in 90% of errors in France and 95.3% in Germany. Yet its accuracy was 21.1 percentage points below the most common rating in France and 8.7 points above it in Germany. A similar tendency to overestimate restrictions has different consequences under each rating system (Table 45).</p>
         </details>

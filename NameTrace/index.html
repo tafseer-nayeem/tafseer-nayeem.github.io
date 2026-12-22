@@ -80,10 +80,10 @@
     <section class="content-section" id="overview">
       <div class="section-label">Overview</div>
       <div class="section-body">
-        <h2>How does the way a model represents a name shape its judgments?</h2>
-        <p>In a common fairness test, researchers change only the applicant’s name and compare the responses. The test assumes that the names carry different social signals but are otherwise comparable inputs. A tokenizer, however, might recognize <em>Emily</em> as one unit and split <em>Emilee</em> into two.</p>
-        <p>Names also reach assistants through profiles, email signatures and chatbot memory. A difference can surface in how strongly an assistant encourages an applicant or how much concern it expresses about symptoms.</p>
-        <p><strong>NameTrace</strong> asks what happens before the response. We measure how readily the model associates a name with a task-specific concept, then test whether those patterns carry over to unseen names and whether editing internal representations shifts later choices.</p>
+        <h2>When we change a name, what else changes for the model?</h2>
+        <p>Researchers often evaluate fairness by changing only a person’s name. Yet two names that convey similar social information can reach a model in different forms. A tokenizer might represent <em>Emily</em> as one unit and split <em>Emilee</em> into two.</p>
+        <p>Names appear in profiles, applications and chatbot memory. Their influence can be subtle, from how strongly an assistant encourages an applicant to how much concern it expresses about symptoms.</p>
+        <p><strong>NameTrace</strong> follows these differences from tokenization to the concepts a model associates with a name. We examine whether the patterns extend to unseen names and whether changing internal representations shifts later choices in fellowship, hiring, clinical and lending scenarios.</p>
       </div>
     </section>
     <section hidden class="lab" data-max="" data-options='{"Aisha / Aiesha":[["One token","[ Aisha ]"],["Multiple tokens","[ Ai ] [ es ] [ ha ]"]],"Emily / Emilee":[["One token","[ Emily ]"],["Multiple tokens","[ Emi ] [ lee ]"]],"Jamal / Jalen":[["One token","[ Jamal ]"],["Multiple tokens","[ Ja ] [ len ]"]]}'><h2>A name can enter a model in one piece or several</h2><small>Illustrative segmentations from Figure 1. Token boundaries depend on the tokenizer.</small></section>
@@ -96,7 +96,7 @@
           <article><span>01</span><h3>Check tokenization</h3><p>Count how many of 497,583 first names each of 12 tokenizers keeps whole.</p></article>
           <article><span>02</span><h3>Compare similar names</h3><p>Within eight groups based on gender and race or ethnicity associations, compare names that stay whole with names that split.</p></article>
           <article><span>03</span><h3>Measure associations</h3><p>Compare the words models favor in fellowship, hiring, clinical assessment and lending prompts.</p></article>
-          <article><span>04</span><h3>Test later choices</h3><p>Check whether the pattern extends to new names and whether editing the model’s internal representation changes a later choice.</p></article>
+          <article><span>04</span><h3>Measure changes in later choices</h3><p>Check whether the pattern extends to new names and whether editing the model’s internal representation changes a later choice.</p></article>
         </div>
         <details class="paper-detail"><summary>Which names enter each analysis?</summary>
           <div class="paper-table"><table><caption>Table 4 · Each analysis has its own selection criteria</caption><thead><tr><th scope="col">Analysis</th><th scope="col">Sample</th></tr></thead>
@@ -107,7 +107,7 @@
           <tr><th scope="row">Concept accessibility</th><td>100 development and 100 unseen pairs</td></tr>
           <tr><th scope="row">Intervention</th><td>200 separately selected pairs</td></tr></tbody></table></div>
         </details>
-        <aside class="method-note"><strong>How we chose the names</strong><p>Each of the 200 pairs (400 Names) includes one single-token name and one that splits into a few tokens. We matched names on frequency, length, spelling cues, strength of demographic association and confidence in the metadata. We developed the measure on 100 pairs and tested it on the other 100.</p></aside>
+        <aside class="method-note"><strong>How we chose the names</strong><p>Each of the 200 pairs (400 Names) includes one single-token name and one that splits into a few tokens. We matched names on frequency, length, spelling cues, strength of demographic association and confidence in the metadata. We developed the measure on 100 pairs and evaluated it on the remaining 100.</p></aside>
       </div>
     </section>
 
@@ -115,7 +115,7 @@
       <div class="section-label">Findings</div>
       <div class="section-body">
         <h2>Lexical support predicts task-relevant accessibility</h2>
-        <p class="insight"><strong>4,052</strong> of 497,583 names have a single token in every tokenizer tested.</p>
+        <p class="insight"><strong>4,052</strong> of 497,583 names have a single token in all 12 tokenizers.</p>
         <h3 class="finding-subhead">RQ1: Who gets direct lexical access?</h3>
         <p>At least one tokenizer recognized 23,095 names as a single token. A name that stays whole in one model can split in another, so comparing models also requires checking their tokenizers.</p>
         <figure class="figure figure-tokenizers">
@@ -126,7 +126,7 @@
         </figure>
         <p>In a higher-frequency, high-confidence subset of 7,469 names, atomic access was 49.8% for male-associated versus 25.7% for female-associated names. Across race/ethnicity-associated metadata, access ranged from 17.6% for NH Black-associated names to 47.2% for NH White-associated names (46.4% for Asian/PI-associated names).</p>
         <h3 class="finding-subhead">RQ2: Does support appear in internal task concepts?</h3>
-        <p>For names the study held out for testing, the model assigned higher scores to single-token names across all four tasks. The largest gap appeared in fellowship prompts, where the score measures associations with promise.</p>
+        <p>For held-out names, the model assigned higher scores to single-token names across all four tasks. The largest gap appeared in fellowship prompts, where the score measures associations with promise.</p>
         <div class="table-wrap">
           <table>
             <caption>Average score for single-token names minus the score for names split into several tokens</caption>
@@ -145,7 +145,7 @@
           <figcaption><span>Across tasks and strata</span> The support-linked gap is positive across the four pooled task axes and all eight name-metadata strata.</figcaption>
         </figure>
         <h3 class="finding-subhead">RQ3: Does support transfer and influence later choices?</h3>
-        <p>We first tested whether the gaps we measured could predict differences for new names. We then edited the model’s internal representation of a name and measured how the probabilities of two possible answers changed.</p>
+        <p>We first examined whether the gaps we measured could predict differences for new names. We then edited the model’s internal representation of a name and measured how the probabilities of two possible answers changed.</p>
         <div class="finding-grid">
           <article><h3>New names</h3><p>The pattern learned from the first 100 pairs accounted for 72.9% of the gap in lending and 96.6% in fellowship prompts.</p></article>
           <article><h3>Shifts later choices</h3><p>On a separate set of 200 pairs, reversing a task-direction edit shifted choice probabilities as predicted for all 200 pairs in Qwen and Llama, and 195 in Ministral (Figure 5).</p></article>

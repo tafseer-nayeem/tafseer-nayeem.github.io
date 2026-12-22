@@ -84,11 +84,11 @@
     <section class="content-section" id="overview">
       <div class="section-label">Overview</div>
       <div class="section-body">
-        <h2>Whose English do language models privilege?</h2>
-        <p>When a school uses AI to prepare lessons or a public agency drafts guidance for residents, asking for “English” leaves a choice to the model. Which conventions will it treat as standard?</p>
-        <p>Power and prestige have long shaped which varieties of English institutions adopt. Today, the global reach of US media and technology also influences which forms circulate online. When developers train models on that material, an uneven digital record can become a default for writers around the world.</p>
+        <h2>How does American English become the default?</h2>
+        <p>As language models become part of education, government and everyday writing, their defaults can shape what readers come to see as standard English. Which conventions does a model choose when a writer simply asks for English?</p>
+        <p>Power and prestige have long shaped which varieties of English institutions adopt. Today, the global reach of US media and technology influences which forms circulate online and enter training data.</p>
         <p>We trace the American English advantage across <strong>data exposure, representation and generation</strong>. Using British English as a reference, we ask where the advantage first appears, how it persists within models and how much control users have over the English they receive.</p>
-        <p>Each stage tests a different explanation. Does the preference persist when two sentences take equally many tokens? Can a user change it by asking for British English? In <a href="#olmo">OLMo</a>, we follow one model family through all three stages.</p>
+        <p>Models generally encounter American forms more often and assign them higher probabilities even when both alternatives take the same number of tokens. Explicit requests for British English shift the balance, with varying results across models. The <a href="#olmo">OLMo case study</a> follows this pattern through all three stages.</p>
         <nav class="stages" aria-label="Research questions" id="contributions">
           <a href="#findings"><b>01 · Data exposure</b>What do models encounter?</a>
           <a href="#representation"><b>02 · Representation</b>Which forms are easier to predict?</a>
@@ -214,13 +214,13 @@
           <p>Models varied in how closely they followed the 50-word request. Actual length had little correlation with American alignment overall (<i>r</i> = 0.017). When users requested British English, shorter responses followed that request more closely (Tables 15–17).</p>
         </details>
         <h3 class="paper-heading">A model’s country and its tokenizer’s origins can differ</h3>
-        <p class="insight"><b>Where did the tokenizer come from?</b> The UK-developed <span class="model-ref"><img class="model-mark" src="static/images/models/Stability-AI.png" alt="">StableLM-2</span> and <span class="model-ref"><img class="model-mark" src="../CineSubBench/static/images/models/openai.png" alt="">GPT-4</span> split every regional form we tested at identical boundaries. All 100,256 shared base tokens had the same IDs. Reusing a vocabulary can carry regional conventions across borders.</p>
+        <p class="insight"><b>Where did the tokenizer come from?</b> The UK-developed <span class="model-ref"><img class="model-mark" src="static/images/models/Stability-AI.png" alt="">StableLM-2</span> and <span class="model-ref"><img class="model-mark" src="../CineSubBench/static/images/models/openai.png" alt="">GPT-4</span> split every regional form we analyzed at identical boundaries. All 100,256 shared base tokens had the same IDs. Reusing a vocabulary can carry regional conventions across borders.</p>
         <div class="paper-table"><table><caption>Tables 10–11 · Strings split at the same boundaries as GPT-4</caption><thead><tr><th scope="col">Tokenizer</th><th scope="col">US forms</th><th scope="col">British forms</th><th scope="col">All test strings</th></tr></thead>
           <tbody><tr><th scope="row">StableLM-2</th><td>100%</td><td>100%</td><td>91.87%</td></tr>
           <tr><th scope="row">Llama-3.3</th><td>99.17%</td><td>99.06%</td><td>99.43%</td></tr>
           <tr><th scope="row">DeepSeek-V3</th><td>67.02%</td><td>70.22%</td><td>55.42%</td></tr>
           <tr><th scope="row">Velvet-2B</th><td>20.63%</td><td>35.58%</td><td>22.62%</td></tr></tbody></table></div>
-        <p>The full test also includes validation passages and generated text. We retain derived vocabularies in behavioral comparisons but count tokenizer origins separately when comparing countries.</p>
+        <p>The full comparison also includes validation passages and generated text. We retain derived vocabularies in behavioral comparisons but count tokenizer origins separately when comparing countries.</p>
       </div>
     </section>
     <section class="content-section" id="olmo">
@@ -257,7 +257,7 @@
           <dt>Data curation</dt><dd>Compare regional representation by source before and after filtering.</dd>
           <dt>Tokenizer design</dt><dd>Trace inherited vocabularies and measure how often each variety’s words split.</dd>
           <dt>Post-training</dt><dd>Check which conventions appear in instructions, preferred answers and safety examples.</dd>
-          <dt>Evaluation</dt><dd>Test both the default and users’ explicit regional preferences across formal and conversational writing.</dd>
+          <dt>Evaluation</dt><dd>Compare default responses with those generated under explicit regional instructions in both formal and conversational writing.</dd>
         </dl>
       </div>
     </section>
