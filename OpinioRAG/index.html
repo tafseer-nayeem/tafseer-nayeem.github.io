@@ -158,8 +158,9 @@
       <div><strong>6</strong> generation models</div>
     </div>
     <h2>How can AI summarize reviews around what each reader cares about?</h2>
-    <p>Two readers can look at the same reviews and need different answers. In OpinioRAG, users choose the topics, set a length limit for each highlight, and <strong>independently specify the number of pros and cons</strong> in the structured output.</p>
-    <p>Each query guides which review sentences OpinioRAG retrieves. The system organizes the highlights into separate lists of pros and cons, then checks each claim against the reviews.</p>
+    <p>A hotel may have thousands of reviews, yet a traveler might read only a handful. A summary of the most popular amenities can still miss the detail that decides the booking: does the shuttle stop at the airport, and does it run at night?</p>
+    <p>In <strong>OpinioRAG</strong>, readers choose the topics, set a length limit for each highlight and <strong>independently specify the number of pros and cons</strong>.</p>
+    <p>Our training-free approach retrieves evidence for each query, generates structured highlights and checks them against guest reviews. The check asks whether the summary preserved both how guests felt and the specific experience they described.</p>
     <h3>Polo Towers Suites, Las Vegas</h3>
     <p><b>Example request:</b> “Give me two pros, one about the rooftop pool and one about shuttle service, and one con about pool size. Keep each highlight to 15 words or fewer.”</p>
     <p>Compare six models’ highlights for these topics and an additional query about housekeeping. Does each answer address the question and preserve the reviewer’s opinion?</p>
@@ -254,7 +255,7 @@
   <div class="opinion-story">
     <div class="section-label">02 · Dataset</div>
     <h2>OpinioBank: linking guests and experts</h2>
-    <p>OpinioBank links TripAdvisor reviews to Oyster experts’ pros and cons. An average venue has roughly 1,500 reviews spanning 10,500 sentences. Its expert summary has just under 12 highlights.</p>
+    <p>Few review datasets connect thousands of guest accounts to both an expert summary and the questions readers ask. OpinioBank links TripAdvisor reviews to Oyster experts’ pros and cons. An average venue has roughly 1,500 reviews spanning 10,500 sentences. Its expert summary has just under 12 highlights.</p>
     <p>We annotated each expert highlight with a query and checked that it appeared in guest reviews. Across 5,975 annotations, we found 1,456 distinct queries. A broad request like “room” and a specific one like “room coffeemakers” call for different evidence.</p>
     <h3>Where do the reviews come from?</h3>
     <p>Europe and Asia-Pacific account for nearly two thirds of the venues. Hotels and resorts dominate, alongside restaurants and casinos.</p>

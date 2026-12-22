@@ -65,9 +65,9 @@
     <div class="section-label">Overview</div>
     <div class="section-body">
       <h2>Can human language learning guide multilingual model design?</h2>
-      <p>People learning a language build connections between unfamiliar words and concepts they already know. An English speaker learning French might connect <em>maison</em> to <em>house</em>. How readily can a model recover that connection?</p>
-      <p><strong>LexCore</strong> draws on foundational vocabulary from 105 languages to study how tokenization affects access to word meanings. We test whether models can retrieve translations for the words learners encounter early.</p>
-      <p>Our <strong>LIFT</strong> algorithm uses that vocabulary to decide which words to add to a tokenizer. With limited space, it prioritizes languages that would otherwise benefit least.</p>
+      <p>Many efforts to improve multilingual models start with continued pretraining or instruction tuning. By then, the tokenizer has already decided which words stay whole. What if the words people learn first helped guide that decision?</p>
+      <p>When learning a <strong>second language (L2)</strong>, people often connect a new word to a meaning they know through their <strong>first language (L1)</strong>. An English speaker learning French might connect <em>maison</em> to <em>house</em>. That connection inspires our test: given a target word, can we retrieve its English translation from the model’s word representations, even when the tokenizer splits the word?</p>
+      <p><strong>LexCore</strong> brings together foundational learner vocabulary from 105 languages. We use English as the reference for comparing translations. Our <strong>LIFT</strong> algorithm uses the learner lists to expand an existing tokenizer, giving priority to languages that would otherwise benefit least.</p>
       <nav class="pathway" aria-label="Four stages of the study">
         <a href="#coverage">Fragmentation</a><a href="#grounding">Lexical grounding</a><a href="#lift">LIFT</a><a href="#results">Downstream impact</a>
       </nav>
@@ -163,7 +163,7 @@
     <div class="section-label">03 · LIFT</div>
     <div class="section-body">
       <h2>Which words deserve a place in the vocabulary?</h2>
-      <p>Choosing words that save the most tokens overall can concentrate the benefits in a few languages. LIFT makes <strong>linguistic equity</strong> part of the selection rule: with a limited number of new slots, how much can we reduce splitting in the language that benefits least?</p>
+      <p>When the same message takes more tokens in one language, it occupies more of the context window and can cost more and take longer to process. Choosing words that save the most tokens overall can concentrate the benefits in a few languages. LIFT makes <strong>linguistic equity</strong> part of the selection rule: with a limited number of new slots, how much can we reduce splitting in the language that benefits least?</p>
       <ol class="steps">
         <li><b>Identify</b>Find the learner words that the existing tokenizer splits.</li>
         <li><b>Measure</b>A word split into four tokens contributes three extra pieces. Add up those pieces for each language.</li>

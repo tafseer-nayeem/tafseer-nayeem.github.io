@@ -70,7 +70,8 @@
     <div class="section-label">Predictions</div>
     <div class="section-body">
       <h2>What would it take to build language models with children in mind?</h2>
-      <p>Children encounter language in stories, news written for young readers and reviews they write themselves. We study how the choice of reading material and the words a model practices predicting affect its predictions across grade levels and the social associations it learns.</p>
+      <p>Adults provide much of the feedback used to train language models. A child reading a story or sharing a fear may need different words, a different tone and different safeguards. How can we build those needs into training?</p>
+      <p>We consider <strong>who wrote the text</strong> and <strong>whom it was written for</strong>. With stories, news for young readers and children’s own reviews, we study three goals: making language easier to understand, reducing harmful stereotypes and responding appropriately to children’s interests and emotions.</p>
       <p>Consider a birthday wish. Given the same missing word, RoBERTa suggested <em>you</em>. After training on children’s reading material, KidLM suggested <em>cake</em> and KidLM+ suggested <em>chocolate</em>.</p>
       <div class="lab" id="probes" hidden>
         <div class="switches" role="group" aria-label="Prompt"></div>
@@ -159,8 +160,8 @@
           <tr><th scope="row">KidLM</th><td>27.67</td><td>65.29</td></tr>
           <tr><th scope="row">KidLM+</th><td>62.43</td><td>66.72</td></tr></tbody></table></div><p>KidLM+ scored highest on both averages. Individual completions still included harmful stereotypes (Table 13), which teachers and parents would encounter one response at a time.</p>
         </details>
-      <h3>Can a familiar word change the meaning?</h3>
-      <p>In a lexical simplification test, human annotators suggested <em>leaders</em> for <em>ringleaders</em>. KidLM suggested <em>prisoners</em>, and KidLM+ suggested <em>tigers</em>. A simpler word is only useful when it preserves what the sentence says.</p>
+      <h3>What should educators check?</h3>
+      <p>A model that predicts grade-level text well can still change a story’s meaning or repeat a stereotype. For classroom use, check the wording, the meaning and the assumptions a response makes about the child reading it.</p>
     </div>
   </section>
   <section class="content-section" id="resources">

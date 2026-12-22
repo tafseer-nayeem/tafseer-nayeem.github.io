@@ -81,8 +81,9 @@
       <div class="section-label">Overview</div>
       <div class="section-body">
         <h2>How does the way a model represents a name shape its judgments?</h2>
-        <p>When researchers change an applicant’s name to test for bias, they may also change how the model processes the application. A tokenizer might recognize <em>Emily</em> as one unit and split <em>Emilee</em> into two.</p>
-        <p><strong>NameTrace</strong> measures how readily a model associates a name with concepts such as promise or competence. We test whether these differences extend to new names and whether changing the internal representation shifts the model’s later choices.</p>
+        <p>In a common fairness test, researchers change only the applicant’s name and compare the responses. The test assumes that the names carry different social signals but are otherwise comparable inputs. A tokenizer, however, might recognize <em>Emily</em> as one unit and split <em>Emilee</em> into two.</p>
+        <p>Names also reach assistants through profiles, email signatures and chatbot memory. A difference can surface in how strongly an assistant encourages an applicant or how much concern it expresses about symptoms.</p>
+        <p><strong>NameTrace</strong> asks what happens before the response. We measure how readily the model associates a name with a task-specific concept, then test whether those patterns carry over to unseen names and whether editing internal representations shifts later choices.</p>
       </div>
     </section>
     <section hidden class="lab" data-max="" data-options='{"Aisha / Aiesha":[["One token","[ Aisha ]"],["Multiple tokens","[ Ai ] [ es ] [ ha ]"]],"Emily / Emilee":[["One token","[ Emily ]"],["Multiple tokens","[ Emi ] [ lee ]"]],"Jamal / Jalen":[["One token","[ Jamal ]"],["Multiple tokens","[ Ja ] [ len ]"]]}'><h2>A name can enter a model in one piece or several</h2><small>Illustrative segmentations from Figure 1. Token boundaries depend on the tokenizer.</small></section>
@@ -170,6 +171,7 @@
           <tr><th scope="row">Gemma-3-4B</th><td>2 → 25</td><td>0.098 → 0.000</td><td>0.009 → 0.000</td></tr></tbody></table></div>
         <p>For each checkpoint, we chose a layer using development names, then measured the gap on unseen names. The selected layers can differ between training stages.</p>
         <h3 class="paper-heading">Does the signal survive to the output?</h3>
+        <p>In a clinical assessment, <em>worried</em> signals greater concern even though it expresses negative sentiment. We weight adjectives by how strongly they express the concept in each task and use the model’s own probabilities to score them. This lets us measure the association at intermediate layers without a reference answer or an external judge.</p>
         <p>In a separate eight-model experiment, we compared the scores inside each model with its final scores for the next adjective. For Llama, three of the four gaps reverse sign. Looking only at the output would give a different account of which concepts were accessible earlier.</p>
         <div id="readout-comparison">
           <div data-model="Qwen3-4B"><div class="paper-table"><table><caption>Qwen3-4B · Layer 30 versus the output scores</caption><thead><tr><th scope="col">Task</th><th scope="col">Layer 30</th><th scope="col">Output logits</th></tr></thead>
