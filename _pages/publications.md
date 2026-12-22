@@ -151,7 +151,7 @@ author_profile: true
     <h3 class="pub-title">
       <a href="/LexCore/">Back to the Roots? Rethinking Multilingual LLMs through Foundational Learner Vocabulary</a>
     </h3>
-    <div class="pub-meta">Published at <b>ICLR 2027</b></div>
+    <div class="pub-meta">Accepted at <b>ICLR 2027</b></div>
     <div class="pub-authors"><span class="me">Mir Tafseer Nayeem</span> and Davood Rafiei</div>
     <div class="pub-links">
       <a href="/LexCore/">Website</a>
@@ -175,7 +175,7 @@ author_profile: true
     <h3 class="pub-title">
       <a href="https://arxiv.org/abs/2604.04204">How Does &quot;English (US)&quot; Become the Default? Triangulating Structural Bias Across the LLM Pipeline</a>
     </h3>
-    <div class="pub-meta">Published at <b>ICLR 2027</b></div>
+    <div class="pub-meta">Accepted at <b>ICLR 2027</b></div>
     <div class="pub-authors"><span class="me">Mir Tafseer Nayeem</span> and Davood Rafiei</div>
     <div class="pub-links">
       <a href="https://arxiv.org/abs/2604.04204">Paper</a>
