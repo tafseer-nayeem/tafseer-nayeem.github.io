@@ -57,7 +57,7 @@ author_profile: true
       <span>Google Scholar</span>
       <strong>Scholar profile</strong>
     </a>
-    <a class="cv-contact-card" href="https://huggingface.co/tafseer-nayeem">
+    <a class="cv-contact-card" href="https://huggingface.co/tafseer-nayeem/collections">
       <span>Hugging Face</span>
       <strong>tafseer-nayeem</strong>
     </a>

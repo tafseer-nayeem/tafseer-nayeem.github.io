@@ -44,7 +44,7 @@ redirect_from:
     <a class="action action-primary" href="/publications/">Publications</a>
     <a class="action" href="/cv/">CV</a>
     <a class="action" href="https://scholar.google.com/citations?hl=en&amp;user=qoeylgEAAAAJ&amp;view_op=list_works&amp;sortby=pubdate">Google Scholar</a>
-    <a class="action" href="https://huggingface.co/tafseer-nayeem">Hugging Face</a>
+    <a class="action" href="https://huggingface.co/tafseer-nayeem/collections">Hugging Face</a>
   </nav>
 </section>
 
