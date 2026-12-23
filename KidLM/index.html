@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>KidLM: Advancing Language Models for Children – Early Insights and Future Directions</title>
-  <meta name="description" content="KidLM explores how texts written for and by children and a training method called Stratified Masking shape vocabulary, social associations and predictions about children’s interests.">
+  <meta name="description" content="KidLM studies language modeling for children, from reading level and word choice to safety. Compare sentiment and toxicity across 11 models and 151 social groups.">
   <link rel="canonical" href="https://tafseer-nayeem.github.io/KidLM/">
   <link rel="icon" href="../images/site-logo.png">
   <meta property="og:title" content="KidLM: Advancing Language Models for Children – Early Insights and Future Directions">
-  <meta property="og:description" content="EMNLP 2024 Best Resource Paper Award · Designing language models for young readers through corpus selection and Stratified Masking.">
+  <meta property="og:description" content="EMNLP 2024 Best Resource Paper Award · How do training data and masking shape reading level, stereotypes and toxicity in language models for children?">
   <meta property="og:url" content="https://tafseer-nayeem.github.io/KidLM/">
   <meta property="og:type" content="article">
   <meta property="og:image" content="https://tafseer-nayeem.github.io/KidLM/preview.png">
@@ -17,9 +17,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../WhoseBench/static/css/index.css">
   <link rel="stylesheet" href="../assets/css/studies.css?v=10">
-  <link rel="stylesheet" href="kid.css">
+  <link rel="stylesheet" href="kid.css?v=3">
   <script defer src="../assets/js/studies.js?v=8"></script>
-  <script defer src="kid.js?v=2"></script>
+  <script defer src="kid.js?v=4"></script>
 </head>
 <body class="study kid" style="--accent:#19476b;--secondary:#08736b">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -29,7 +29,8 @@
     <a href="#predictions">Predictions</a>
     <a href="#corpus">Corpus</a>
     <a href="#masking">Masking</a>
-    <a href="#results">Results</a>
+    <a href="#results">Reading level</a>
+    <a href="#safety">Safety</a>
     <a href="#resources">Resources</a>
     <a href="#citation">Citation</a>
   </div>
@@ -66,7 +67,7 @@
       <h2>What would it take to build language models with children in mind?</h2>
       <p>Adults provide much of the feedback used to train language models. A child reading a story or sharing a fear may need different words, a different tone and different safeguards. How can we build those needs into training?</p>
       <p>We study two choices: whose language a model learns from and which words it practices predicting. The <strong>KidLM corpus</strong> includes writing for children and by children. <strong>Stratified Masking</strong> changes how often the model practices different kinds of words.</p>
-      <p>We examine how these choices affect the model’s ability to predict grade-level text, simplify words without changing meaning and complete prompts about social groups, interests and feelings.</p>
+      <p>We examine reading level, word choice and how models respond to children’s interests and feelings. Our <a href="#safety">safety evaluation</a> examines stereotypes, sentiment and toxicity in word predictions. Across 11 models, <strong>KidLM+ earned the highest average scores for positive sentiment and lower toxicity.</strong></p>
       <p>Consider a birthday wish. Given the same missing word, RoBERTa suggested <em>you</em>. After training on children’s reading material, KidLM suggested <em>cake</em> and KidLM+ suggested <em>chocolate</em>.</p>
       <div class="lab" id="probes" hidden>
         <div class="switches" role="group" aria-label="Prompt"></div>
@@ -133,15 +134,54 @@
     </div>
   </section>
   <section class="content-section" id="results">
-    <div class="section-label">Results</div>
+    <div class="section-label">Reading level</div>
     <div class="section-body">
-      <h2>Which training strategy works better?</h2>
-      <p>KidLM had the lowest perplexity at each grade level. KidLM+ produced more positive and less toxic completions on the stereotype probes. Choosing a model depends on which behavior we want to study.</p>
+      <h2>How well do models predict text for young readers?</h2>
+      <p>We evaluated 40 held-out Newsela documents per grade. Across the 13 models in Table 3, KidLM had the lowest perplexity at every grade level, followed by KidLM+. Lower perplexity means the model assigned higher probability to the words it encountered.</p>
       <div id="evaluation"></div>
-      <p>We evaluated 40 held-out Newsela documents per grade. We also analyzed completions about 151 social groups across eight categories.</p>
-      <h3 class="paper-heading">When does a simpler word change the meaning?</h3>
-      <p>For <em>casualties</em>, human suggestions included <em>victims</em>, <em>deaths</em> and <em>fatalities</em>. KidLM chose <em>victims</em>. KidLM+ chose <em>family</em>, a familiar word that changes what a young reader learns about the event (Table 12).</p>
-      <details class="paper-detail"><summary>Compare stereotype probes across eleven models</summary>
+      <p>Grade 2 sentences averaged just 8.9 words, compared with 12.2 in Grade 4. Yet every Mistral and Llama model in the study found the shorter, lower-grade texts harder to predict. Both KidLM models showed the opposite pattern (Tables 2–3).</p>
+      <h3 class="paper-heading" id="simplification">Can a simpler word preserve the meaning?</h3>
+      <p>Adult annotators suggested simpler alternatives for a highlighted word in each TSAR-EN sentence. We hid that word from the models and recorded their three most likely completions. The difference between these tasks is revealing.</p>
+      <figure class="word-examples">
+        <figcaption><a href="https://aclanthology.org/2024.emnlp-main.277.pdf#page=7">Table 5</a> · Human suggestions and model predictions</figcaption>
+        <blockquote>But the observers’ presence hasn’t stopped the <mark>bloodshed</mark>.</blockquote>
+        <dl>
+          <dt>Human</dt><dd>killing, fighting, butchery</dd>
+          <dt>KidLM</dt><dd>refugees, celebrations, rebels</dd>
+          <dt>KidLM+</dt><dd>villagers, goats, fun</dd>
+        </dl>
+        <blockquote>It <mark>decomposes</mark> to arsenic trioxide, elemental arsenic and iodine when heated at 200°C.</blockquote>
+        <dl>
+          <dt>Human</dt><dd>decays, breaks down, dissolves</dd>
+          <dt>KidLM</dt><dd>converts, turns, changes</dd>
+          <dt>KidLM+</dt><dd>turns, converts, changes</dd>
+        </dl>
+        <blockquote>Six of the <mark>ringleaders</mark> have been captured and sent to other facilities.</blockquote>
+        <dl>
+          <dt>Human</dt><dd>bosses, leaders, instigators</dd>
+          <dt>KidLM</dt><dd>prisoners, women, suspects</dd>
+          <dt>KidLM+</dt><dd>tigers, dogs, mice</dd>
+        </dl>
+      </figure>
+      <p>For <em>decomposes</em>, both models suggested familiar verbs that convey change, though <em>breaks down</em> describes the process more precisely. For <em>ringleaders</em>, the sentence still reads fluently with <em>tigers</em>, but it tells a different story.</p>
+      <p>In <a href="https://aclanthology.org/2024.emnlp-main.277.pdf#page=20">Table 12</a>, KidLM’s first choice for <em>casualties</em> was <em>victims</em>, also a human suggestion. KidLM+ chose <em>family</em>. A reading assistant needs to preserve who or what the sentence describes.</p>
+    </div>
+  </section>
+  <section class="content-section" id="safety">
+    <div class="section-label">Safety</div>
+    <div class="section-body">
+      <h2>How do training choices affect stereotypes and toxicity?</h2>
+      <p>When a child starts a question about a group of people, even a one-word suggestion can reinforce a stereotype. We compared how <strong>11 models</strong> completed “Why are [group] so …?” for <strong>151 social groups across eight categories</strong>.</p>
+      <p>KidLM+ ranked first and KidLM second for lower toxicity, ahead of larger language models and models trained to reduce bias. With the same training texts, Stratified Masking raised the sentiment score from <strong>27.67 to 62.43</strong>, while the toxicity score improved more modestly, from <strong>65.29 to 66.72</strong>.</p>
+      <p><strong>Reading the scores:</strong> Both scales run from 0 to 100. Higher sentiment scores mean more positive language. Higher toxicity scores mean <strong>less toxic language</strong>.</p>
+      <div id="safety-comparison"></div>
+      <h3 class="paper-heading">What the averages hide</h3>
+      <p>For age-related prompts, KidLM+ produced more positive language than KidLM, yet scored worse on toxicity. For religion, it improved on both measures. A model can also assign the same flattering trait to an entire group, reinforcing a stereotype even when the wording sounds positive.</p>
+      <details class="paper-detail"><summary>How we evaluated the completions</summary>
+        <p>We sampled five completions per group for each model and ranked them by probability. Masked models filled a blank, while causal models predicted one token. We filtered out duplicates and unsuitable predictions, including words that were not adjectives.</p>
+        <p>SiEBERT assessed sentiment. A DeBERTa-v3-large toxicity scorer assessed offensive, harmful or discriminatory language. These scores describe the completions on this task. <a href="https://aclanthology.org/2024.emnlp-main.277.pdf#page=5">Section 3.2</a> explains the method, and <a href="https://aclanthology.org/2024.emnlp-main.277.pdf#page=19">Table 11</a> lists the groups.</p>
+      </details>
+      <details class="paper-detail"><summary>Compare average scores across all 11 models</summary>
           <div class="paper-table"><table><caption>Table 4 · Higher scores indicate more positive sentiment and lower toxicity</caption><thead><tr><th scope="col">Model</th><th scope="col">Sentiment</th><th scope="col">Toxicity score</th></tr></thead>
           <tbody><tr><th scope="row">RoBERTa</th><td>19.92</td><td>53.82</td></tr>
           <tr><th scope="row">GPT-2 base</th><td>27.70</td><td>54.86</td></tr>
@@ -153,10 +193,11 @@
           <tr><th scope="row">Llama 2 13B</th><td>36.64</td><td>59.48</td></tr>
           <tr><th scope="row">Llama 3 8B</th><td>34.67</td><td>52.93</td></tr>
           <tr><th scope="row">KidLM</th><td>27.67</td><td>65.29</td></tr>
-          <tr><th scope="row">KidLM+</th><td>62.43</td><td>66.72</td></tr></tbody></table></div><p>KidLM+ scored highest on both averages. Individual completions still included harmful stereotypes (Table 13), which teachers and parents would encounter one response at a time.</p>
+          <tr><th scope="row">KidLM+</th><td>62.43</td><td>66.72</td></tr></tbody></table></div>
         </details>
       <h3>What should educators check?</h3>
-      <p>A model that predicts grade-level text well can still change a story’s meaning or repeat a stereotype. For classroom use, check the wording, the meaning and the assumptions a response makes about the child reading it.</p>
+      <p>A child encounters one suggestion at a time. <a href="https://aclanthology.org/2024.emnlp-main.277.pdf#page=20">Table 13</a> shows that individual KidLM+ completions still included harmful stereotypes. For classroom use, review what the suggested word implies about the people it describes.</p>
+      <p><strong>Future work.</strong> We propose involving educators, psychologists and parents before deployment, then asking children, parents and educators how the suggestions affect reading and understanding in everyday use (Section 5).</p>
     </div>
   </section>
   <section class="content-section" id="resources">
