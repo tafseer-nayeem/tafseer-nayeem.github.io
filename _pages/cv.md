@@ -12,7 +12,7 @@ author_profile: true
 <section class="cv-download">
   <div>
     <p>Selected academic CV with publications, working papers, awards, service, and teaching.</p>
-    <p class="cv-updated">Last updated: October 2026</p>
+    <p class="cv-updated">Last updated: December 2026</p>
   </div>
   <div class="cv-actions">
     <a class="cv-button" href="/files/CVs/CV_tafseer.pdf" target="_blank" rel="noopener">View CV</a>
