@@ -57,6 +57,7 @@ html {scroll-padding-top:calc(var(--nav-height, 76px) + 8px)}
   border:1px solid var(--accent);
   border-radius:6px;
 }
+.study .project-button .project-icon-invert {filter:brightness(0) invert(1)}
 .study .project-button .project-icon {
   display:inline-flex;
   align-items:center;
