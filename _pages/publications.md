@@ -60,31 +60,6 @@ author_profile: true
 
 <div class="pub-item">
   <div class="pub-left">
-    <a href="https://arxiv.org/abs/2609.34065" aria-label="NameTrace paper" class="thumb-wrap">
-      <img src="/images/publication/NameTrace-Preprint2026.webp" srcset="/images/publication/thumbs/NameTrace-Preprint2026-320.webp 320w, /images/publication/NameTrace-Preprint2026.webp 720w" width="720" height="352"
-           alt="NameTrace overview of lexical name support and concept accessibility"
-           loading="lazy" decoding="async"
-           sizes="(max-width: 640px) calc(100vw - 48px), 132px">
-    </a>
-    <span class="conf-badge-blue pub-preprint-badge">arXiv</span>
-  </div>
-  <div class="pub-right">
-    <h3 class="pub-title">
-      <a href="https://arxiv.org/abs/2609.34065">Who Gets a Token, and What Does It Carry? Unequal Name Support and Concept Access in Large Language Models</a>
-    </h3>
-    <div class="pub-meta">Preprint (2026)</div>
-    <div class="pub-authors"><span class="me">Mir Tafseer Nayeem</span> and Davood Rafiei</div>
-    <div class="pub-links">
-      <a href="https://arxiv.org/abs/2609.34065">Paper</a>
-      <a href="/NameTrace/">Website</a>
-      <a href="https://github.com/tafseer-nayeem/NameTrace">Code</a>
-      <a href="https://huggingface.co/datasets/tafseer-nayeem/NameTrace">Dataset</a>
-    </div>
-  </div>
-</div>
-
-<div class="pub-item">
-  <div class="pub-left">
     <a href="https://arxiv.org/abs/2609.36218" aria-label="CineSubBench paper" class="thumb-wrap">
       <img src="/images/publication/CineSubBench-Preprint2026.webp" srcset="/images/publication/thumbs/CineSubBench-Preprint2026-320.webp 320w, /images/publication/CineSubBench-Preprint2026.webp 720w" width="720" height="473"
            alt="CineSubBench overview of multilingual film subtitle evaluation"
@@ -104,6 +79,31 @@ author_profile: true
       <a href="/CineSubBench/">Website</a>
       <a href="https://github.com/tafseer-nayeem/CineSubBench">Code</a>
       <a href="https://huggingface.co/datasets/tafseer-nayeem/CineSubBench">Dataset</a>
+    </div>
+  </div>
+</div>
+
+<div class="pub-item">
+  <div class="pub-left">
+    <a href="https://arxiv.org/abs/2609.34065" aria-label="NameTrace paper" class="thumb-wrap">
+      <img src="/images/publication/NameTrace-Preprint2026.webp" srcset="/images/publication/thumbs/NameTrace-Preprint2026-320.webp 320w, /images/publication/NameTrace-Preprint2026.webp 720w" width="720" height="352"
+           alt="NameTrace overview of lexical name support and concept accessibility"
+           loading="lazy" decoding="async"
+           sizes="(max-width: 640px) calc(100vw - 48px), 132px">
+    </a>
+    <span class="conf-badge-blue pub-preprint-badge">arXiv</span>
+  </div>
+  <div class="pub-right">
+    <h3 class="pub-title">
+      <a href="https://arxiv.org/abs/2609.34065">Who Gets a Token, and What Does It Carry? Unequal Name Support and Concept Access in Large Language Models</a>
+    </h3>
+    <div class="pub-meta">Preprint (2026)</div>
+    <div class="pub-authors"><span class="me">Mir Tafseer Nayeem</span> and Davood Rafiei</div>
+    <div class="pub-links">
+      <a href="https://arxiv.org/abs/2609.34065">Paper</a>
+      <a href="/NameTrace/">Website</a>
+      <a href="https://github.com/tafseer-nayeem/NameTrace">Code</a>
+      <a href="https://huggingface.co/datasets/tafseer-nayeem/NameTrace">Dataset</a>
     </div>
   </div>
 </div>
