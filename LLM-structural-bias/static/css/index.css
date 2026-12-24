@@ -161,7 +161,7 @@ main { padding-top: 1rem; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 
-/* Structural bias study. The base styles above are shared with LexCore. */
+/* Structural bias study. The base styles above are shared with LexCore-LIFT. */
 .english .stat-strip {grid-template-columns:repeat(6,1fr);max-width:995px}
 .english .stat-strip li {display:flex;padding:4px 6px;text-align:center;align-items:center;gap:3px}
 .english .section-body {min-width:0}

@@ -139,7 +139,7 @@ author_profile: true
 
 <div class="pub-item">
   <div class="pub-left">
-    <a href="/LexCore/" aria-label="Back to the Roots? project" class="thumb-wrap">
+    <a href="/LexCore-LIFT/" aria-label="Back to the Roots? project" class="thumb-wrap">
       <img src="/images/publication/LexCore-ICLR2027.webp" srcset="/images/publication/thumbs/LexCore-ICLR2027-320.webp 320w, /images/publication/LexCore-ICLR2027.webp 720w" width="720" height="382"
            alt="LexCore learner vocabulary and four stages of the study: tokenizer fragmentation, lexical grounding, LIFT, and downstream evaluation"
            loading="lazy" decoding="async"
@@ -155,7 +155,7 @@ author_profile: true
     <div class="pub-authors"><span class="me">Mir Tafseer Nayeem</span> and Davood Rafiei</div>
     <div class="pub-links">
       <a href="https://arxiv.org/abs/2612.33806">Paper</a>
-      <a href="/LexCore/">Website</a>
+      <a href="/LexCore-LIFT/">Website</a>
       <a href="https://github.com/tafseer-nayeem/LexCore-LIFT">Code</a>
       <a href="https://huggingface.co/datasets/tafseer-nayeem/LexCore">Dataset</a>
       <a href="https://github.com/tafseer-nayeem/LexCore-LIFT/tree/main/LexCore">LexCore Lexicon</a>
