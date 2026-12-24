@@ -106,7 +106,7 @@ redirect_from:
       <ul class="research-work" aria-label="Selected work on evaluation">
         <li><a href="/WhoseBench/">WhoseBench</a><span>Preprint 2026</span></li>
         <li><a href="https://aclanthology.org/2025.emnlp-main.1472/">Fair Narratives</a><span>EMNLP 2025</span></li>
-        <li><a href="https://arxiv.org/abs/2508.09716">Chart Deception</a><span>IEEE VIS 2025</span><a class="research-work-award" href="https://ieeevis.org/year/2025/info/awards/best-paper-awards" aria-label="Chart Deception: Best Short Paper Award at IEEE VIS 2025"><i class="fas fa-trophy" aria-hidden="true"></i> Best Short Paper</a></li>
+        <li><a href="https://ieeexplore.ieee.org/document/11298756">Chart Deception</a><span>IEEE VIS 2025</span><a class="research-work-award" href="https://ieeevis.org/year/2025/info/awards/best-paper-awards" aria-label="Chart Deception: Best Short Paper Award at IEEE VIS 2025"><i class="fas fa-trophy" aria-hidden="true"></i> Best Short Paper</a></li>
         <li><a href="https://aclanthology.org/2026.findings-acl.1746/">Lost in Translation</a><span>ACL 2026</span></li>
       </ul>
     </div>
@@ -137,7 +137,7 @@ redirect_from:
     </li>
     <li class="news-award">
       <time>Sep 2025</time>
-      <p><a href="https://arxiv.org/abs/2508.09716">ChartDeception</a> received the <strong>Best Short Paper Award</strong> at <a href="https://ieeevis.org/year/2025/info/awards/best-paper-awards">IEEE VIS 2025</a>.</p>
+      <p><a href="https://ieeexplore.ieee.org/document/11298756">ChartDeception</a> received the <strong>Best Short Paper Award</strong> at <a href="https://ieeevis.org/year/2025/info/awards/best-paper-awards">IEEE VIS 2025</a>.</p>
     </li>
     <li class="news-award">
       <time>Nov 2024</time>

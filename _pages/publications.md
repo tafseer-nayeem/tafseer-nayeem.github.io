@@ -539,7 +539,7 @@ author_profile: true
 
 <div class="pub-item">
   <div class="pub-left">
-    <a href="https://arxiv.org/abs/2508.09716" aria-label="Chart Deception paper" class="thumb-wrap">
+    <a href="https://ieeexplore.ieee.org/document/11298756" aria-label="Chart Deception paper" class="thumb-wrap">
       <img
         src="/images/publication/VisDeception-VIS2025.webp" srcset="/images/publication/thumbs/VisDeception-VIS2025-320.webp 320w, /images/publication/VisDeception-VIS2025.webp 720w" width="720" height="427"
         alt="The Perils of Chart Deception thumbnail" loading="lazy" decoding="async"
@@ -550,7 +550,7 @@ author_profile: true
 
   <div class="pub-right">
     <h3 class="pub-title">
-      <a href="https://arxiv.org/abs/2508.09716">
+      <a href="https://ieeexplore.ieee.org/document/11298756">
         The Perils of Chart Deception: How Misleading Visualizations Affect Vision-Language Models
       </a>
     </h3>
@@ -569,7 +569,7 @@ author_profile: true
       Mizanur Rahman, <span class="me">Mir Tafseer Nayeem</span>, and Enamul Hoque
     </div>
     <div class="pub-links">
-      <a href="https://arxiv.org/abs/2508.09716">Paper</a>
+      <a href="https://ieeexplore.ieee.org/document/11298756">Paper</a>
       <a href="https://github.com/vis-nlp/visDeception">Code</a>
       <a href="https://www.yorku.ca/laps/newsroom/2025/12/01/professor-enamul-hoque-prince-and-team-win-best-paper-award-at-ieee-vis/">Media Coverage</a>
     </div>
