@@ -95,7 +95,7 @@ author_profile: true
   </div>
   <div class="pub-right">
     <h3 class="pub-title">
-      <a href="https://arxiv.org/abs/2609.36218">CineSubBench: Evaluating LLMs on Long-Form Narrative and Cultural Understanding from Multilingual Movie Subtitles</a>
+      <a href="https://arxiv.org/abs/2609.36218">CineSubBench: Evaluating How LLMs Understand Films Across Tasks, Languages, and Cultures</a>
     </h3>
     <div class="pub-meta">Preprint (2026)</div>
     <div class="pub-authors"><span class="me">Mir Tafseer Nayeem</span>, Susmoy Chakraborty, and Davood Rafiei</div>
