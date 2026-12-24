@@ -52,7 +52,7 @@ author_profile: true
     <div class="pub-authors"><span class="me">Mir Tafseer Nayeem</span> and Davood Rafiei</div>
     <div class="pub-links">
       <a href="https://arxiv.org/abs/2610.19268">Paper</a>
-      <a href="/WhoseBench/">Website</a>
+      <a href="/WhoseBench/">Project Page</a>
       <a href="https://github.com/tafseer-nayeem/WhoseBench">Code</a>
     </div>
   </div>
@@ -76,7 +76,7 @@ author_profile: true
     <div class="pub-authors"><span class="me">Mir Tafseer Nayeem</span>, Susmoy Chakraborty, and Davood Rafiei</div>
     <div class="pub-links">
       <a href="https://arxiv.org/abs/2609.36218">Paper</a>
-      <a href="/CineSubBench/">Website</a>
+      <a href="/CineSubBench/">Project Page</a>
       <a href="https://github.com/tafseer-nayeem/CineSubBench">Code</a>
       <a href="https://huggingface.co/datasets/tafseer-nayeem/CineSubBench">Dataset</a>
     </div>
@@ -101,7 +101,7 @@ author_profile: true
     <div class="pub-authors"><span class="me">Mir Tafseer Nayeem</span> and Davood Rafiei</div>
     <div class="pub-links">
       <a href="https://arxiv.org/abs/2609.34065">Paper</a>
-      <a href="/NameTrace/">Website</a>
+      <a href="/NameTrace/">Project Page</a>
       <a href="https://github.com/tafseer-nayeem/NameTrace">Code</a>
       <a href="https://huggingface.co/datasets/tafseer-nayeem/NameTrace">Dataset</a>
     </div>
@@ -155,7 +155,7 @@ author_profile: true
     <div class="pub-authors"><span class="me">Mir Tafseer Nayeem</span> and Davood Rafiei</div>
     <div class="pub-links">
       <a href="https://arxiv.org/abs/2612.33806">Paper</a>
-      <a href="/LexCore-LIFT/">Website</a>
+      <a href="/LexCore-LIFT/">Project Page</a>
       <a href="https://github.com/tafseer-nayeem/LexCore-LIFT">Code</a>
       <a href="https://huggingface.co/datasets/tafseer-nayeem/LexCore">Dataset</a>
       <a href="https://github.com/tafseer-nayeem/LexCore-LIFT/tree/main/LexCore">LexCore Lexicon</a>
@@ -181,7 +181,7 @@ author_profile: true
     <div class="pub-authors"><span class="me">Mir Tafseer Nayeem</span> and Davood Rafiei</div>
     <div class="pub-links">
       <a href="https://arxiv.org/abs/2604.04204">Paper</a>
-      <a href="/LLM-structural-bias/">Website</a>
+      <a href="/LLM-structural-bias/">Project Page</a>
       <a href="https://github.com/tafseer-nayeem/LLM-structural-bias/">Code</a>
       <a href="https://huggingface.co/datasets/tafseer-nayeem/ame-bre-structural-bias">Dataset</a>
     </div>
@@ -394,7 +394,7 @@ author_profile: true
     <div class="pub-authors"><span class="me">Mir Tafseer Nayeem</span> and Davood Rafiei</div>
     <div class="pub-links">
       <a href="https://arxiv.org/abs/2509.00285">Paper</a>
-      <a href="/OpinioRAG/">Website</a>
+      <a href="/OpinioRAG/">Project Page</a>
     </div>
   </div>
 </div>
@@ -667,7 +667,7 @@ author_profile: true
       <span class="me">Mir Tafseer Nayeem</span> and Davood Rafiei
     </div>
     <div class="pub-links">
-      <a href="/KidLM/">Website</a>
+      <a href="/KidLM/">Project Page</a>
       <a href="https://github.com/tafseer-nayeem/KidLM">Code</a>
       <a href="https://huggingface.co/datasets/tafseer-nayeem/KidLM-corpus">Corpus</a>
       <a href="https://huggingface.co/collections/tafseer-nayeem/kidlm-672e5afcdc68cedc1c5df812">Models &amp; Collection</a>
