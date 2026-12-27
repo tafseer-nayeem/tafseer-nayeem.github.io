@@ -59,7 +59,11 @@ redirect_from:
         </svg> Modeling
       </h2>
       <p class="research-pillar-question">Whose language can a model learn to represent equitably?</p>
-      <p class="research-pillar-summary">People of different ages and linguistic backgrounds write the texts that language models learn from. Yet tokenization and training can favor some languages, dialects, and names over others. I develop datasets, algorithms, and training methods to systematically understand and reduce these disparities at scale.</p>
+      <p class="research-pillar-summary">People of different ages and linguistic backgrounds write the texts that language models learn from. Yet tokenization and training can favor some languages, dialects, and names over others.</p>
+      <details class="research-approach">
+        <summary aria-label="My approach: Modeling">My approach <i class="fas fa-plus" aria-hidden="true"></i></summary>
+        <p class="research-pillar-summary">I develop datasets, algorithms, and training methods to systematically understand and reduce these disparities at scale.</p>
+      </details>
       <ul class="research-work" aria-label="Selected work on modeling">
         <li><a href="/KidLM/">KidLM</a><span>EMNLP 2024</span><a class="research-work-award" href="https://2024.emnlp.org/program/best_papers/" aria-label="KidLM: Best Resource Paper Award at EMNLP 2024"><i class="fas fa-trophy" aria-hidden="true"></i> Best Resource Paper</a></li>
         <li><a href="/LexCore-LIFT/">LexCore-LIFT</a><span>ICLR 2027</span></li>
@@ -81,7 +85,11 @@ redirect_from:
         </svg> Applications
       </h2>
       <p class="research-pillar-question">How can AI applications better serve diverse people and communities?</p>
-      <p class="research-pillar-summary">People’s experiences, preferences, language, culture, and age shape how they create and use information. I develop retrieval and generation methods that use this context to select relevant evidence, adapt content and format, and assess cultural and age appropriateness to meet the needs of different audiences.</p>
+      <p class="research-pillar-summary">People’s experiences, preferences, language, culture, and age shape how they create and use information.</p>
+      <details class="research-approach">
+        <summary aria-label="My approach: Applications">My approach <i class="fas fa-plus" aria-hidden="true"></i></summary>
+        <p class="research-pillar-summary">I develop retrieval and generation methods that use this context to select relevant evidence, adapt content and format, and assess cultural and age appropriateness to meet the needs of different audiences.</p>
+      </details>
       <ul class="research-work" aria-label="Selected work on applications">
         <li><a href="/OpinioRAG/">OpinioRAG</a><span>COLM 2025</span></li>
         <li><a href="/CineSubBench/" title="CineSubBench: Evaluating How LLMs Understand Films Across Tasks, Languages, and Cultures">CineSubBench</a><span>Preprint 2026</span></li>
@@ -102,7 +110,11 @@ redirect_from:
         </svg> Responsible Evaluation
       </h2>
       <p class="research-pillar-question">What do benchmark scores miss about users and their contexts?</p>
-      <p class="research-pillar-summary">Benchmarks can obscure whose data, perspectives, and judgments define success. I audit gaps between benchmark contributors and intended users, evaluate AI judges across languages, and investigate how socioeconomic context and deceptive visualizations influence model behavior and human interpretation.</p>
+      <p class="research-pillar-summary">Benchmarks can obscure whose data, perspectives, and judgments define success.</p>
+      <details class="research-approach">
+        <summary aria-label="My approach: Responsible Evaluation">My approach <i class="fas fa-plus" aria-hidden="true"></i></summary>
+        <p class="research-pillar-summary">I audit gaps between benchmark contributors and intended users, evaluate AI judges across languages, and investigate how socioeconomic context and deceptive visualizations influence model behavior and human interpretation.</p>
+      </details>
       <ul class="research-work" aria-label="Selected work on evaluation">
         <li><a href="/WhoseBench/">WhoseBench</a><span>Preprint 2026</span></li>
         <li><a href="https://aclanthology.org/2025.emnlp-main.1472/">Fair Narratives</a><span>EMNLP 2025</span></li>
@@ -214,6 +226,24 @@ redirect_from:
 </div>
 
 <script>
+const approaches = document.querySelectorAll('.research-approach');
+window.addEventListener('beforeprint', function() {
+  approaches.forEach(function(section) {
+    if (!section.open) {
+      section.dataset.printOnly = '';
+      section.open = true;
+    }
+  });
+});
+window.addEventListener('afterprint', function() {
+  approaches.forEach(function(section) {
+    if ('printOnly' in section.dataset) {
+      section.open = false;
+      delete section.dataset.printOnly;
+    }
+  });
+});
+
 document.querySelectorAll('.news-toggle').forEach(function(button) {
   button.addEventListener('click', function() {
     var target = document.getElementById(button.getAttribute('aria-controls'));
