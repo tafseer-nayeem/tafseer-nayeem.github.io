@@ -56,12 +56,12 @@ redirect_from:
           <path d="M9 11v6l15 6 15-6v-6M24 11v12m0 0-12 10m12-10 12 10"/>
           <g fill="white"><rect x="3" y="3" width="12" height="8" rx="2"/><rect x="18" y="3" width="12" height="8" rx="2"/><rect x="33" y="3" width="12" height="8" rx="2"/><circle cx="12" cy="33" r="4"/><circle cx="36" cy="33" r="4"/></g>
           <circle cx="24" cy="23" r="4" fill="currentColor"/>
-        </svg> Modeling
+        </svg> User-Centric Language Modeling
       </h2>
       <p class="research-pillar-question">Whose language can a model learn to represent equitably?</p>
       <p class="research-pillar-summary">People of different ages and linguistic backgrounds write the texts that language models learn from. Yet tokenization and training can favor some languages, dialects, and names over others.</p>
       <details class="research-approach">
-        <summary aria-label="My approach: Modeling">My approach <i class="fas fa-plus" aria-hidden="true"></i></summary>
+        <summary aria-label="My approach: User-Centric Language Modeling">My approach <i class="fas fa-plus" aria-hidden="true"></i></summary>
         <p class="research-pillar-summary">I develop datasets, algorithms, and training methods to systematically understand and reduce these disparities at scale.</p>
       </details>
       <ul class="research-work" aria-label="Selected work on modeling">
@@ -82,12 +82,12 @@ redirect_from:
           <circle cx="10" cy="20" r="5" fill="white"/><path d="M2 36v-2a8 7 0 0 1 16 0v2Z"/>
           <path fill="white" d="M23 3h18q4 0 4 4v13q0 4-4 4H29l-8 6v-6q-3 0-3-4V8q0-5 5-5Z"/>
           <path d="M24 10h15m-15 7h9"/>
-        </svg> Applications
+        </svg> User-Centric AI Applications
       </h2>
       <p class="research-pillar-question">How can AI applications better serve diverse people and communities?</p>
       <p class="research-pillar-summary">People’s experiences, preferences, language, culture, and age shape how they create and use information.</p>
       <details class="research-approach">
-        <summary aria-label="My approach: Applications">My approach <i class="fas fa-plus" aria-hidden="true"></i></summary>
+        <summary aria-label="My approach: User-Centric AI Applications">My approach <i class="fas fa-plus" aria-hidden="true"></i></summary>
         <p class="research-pillar-summary">Across e-commerce, film, news, and scientific literature, I develop retrieval and generation methods that use this context to select relevant evidence, adapt content and format, and assess cultural and age appropriateness to meet the needs of different audiences.</p>
       </details>
       <ul class="research-work" aria-label="Selected work on applications">
@@ -107,12 +107,12 @@ redirect_from:
           <rect x="5" y="4" width="29" height="31" rx="4" fill="white"/>
           <path stroke-width="4" d="M12 26v-8m7 8V11m7 15V15"/>
           <circle cx="34" cy="27" r="10" fill="white"/><path d="m29 27 4 4 6-8"/>
-        </svg> Responsible Evaluation
+        </svg> Responsible AI Evaluation
       </h2>
       <p class="research-pillar-question">What do benchmark scores miss about users and their contexts?</p>
       <p class="research-pillar-summary">Benchmarks can obscure whose data, perspectives, and judgments define success.</p>
       <details class="research-approach">
-        <summary aria-label="My approach: Responsible Evaluation">My approach <i class="fas fa-plus" aria-hidden="true"></i></summary>
+        <summary aria-label="My approach: Responsible AI Evaluation">My approach <i class="fas fa-plus" aria-hidden="true"></i></summary>
         <p class="research-pillar-summary">I audit gaps between benchmark contributors and intended users, evaluate AI judges across languages, and investigate how socioeconomic context and deceptive visualizations influence model behavior and human interpretation.</p>
       </details>
       <ul class="research-work" aria-label="Selected work on evaluation">
