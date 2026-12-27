@@ -88,7 +88,7 @@ redirect_from:
       <p class="research-pillar-summary">People’s experiences, preferences, language, culture, and age shape how they create and use information.</p>
       <details class="research-approach">
         <summary aria-label="My approach: Applications">My approach <i class="fas fa-plus" aria-hidden="true"></i></summary>
-        <p class="research-pillar-summary">I develop retrieval and generation methods that use this context to select relevant evidence, adapt content and format, and assess cultural and age appropriateness to meet the needs of different audiences.</p>
+        <p class="research-pillar-summary">Across e-commerce, film, news, and scientific literature, I develop retrieval and generation methods that use this context to select relevant evidence, adapt content and format, and assess cultural and age appropriateness to meet the needs of different audiences.</p>
       </details>
       <ul class="research-work" aria-label="Selected work on applications">
         <li><a href="/OpinioRAG/">OpinioRAG</a><span>COLM 2025</span></li>
