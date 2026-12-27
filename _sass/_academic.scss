@@ -320,7 +320,7 @@ a:hover {
 .academic-home {
   --model: #345c82;
   --application: #007764;
-  --evaluation: #62458c;
+  --evaluation: #60466f;
 }
 
 body:has(.academic-home) {
@@ -531,8 +531,8 @@ body:has(.academic-home) {
 
 .research-pillar-evaluation {
   --accent: var(--evaluation);
-  --tint: #faf7ff;
-  --edge: #a38bbc;
+  --tint: #fbf8fc;
+  --edge: #ad99b7;
 }
 
 .research-pillar:hover,
